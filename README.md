@@ -10,6 +10,9 @@ Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas
 - Setiap opsi menampilkan penjelasan, termasuk alasan mengapa distraktor tidak tepat.
 - Navigasi soal, progress, skor akhir, serta fitur meninjau jawaban.
 - Progres tersimpan pada browser/perangkat yang digunakan.
+- **Buku Saku Geografi** dengan 100 kartu ringkasan dalam tujuh kategori silabus.
+- Pencarian kata kunci, filter bab, dan chip "ingat cepat" yang dapat diklik.
+- Buku Saku dapat dibuka dari halaman utama maupun saat siswa mengerjakan kuis.
 - Tidak membutuhkan database, server, framework, atau API eksternal.
 
 ## Menjalankan di komputer
@@ -38,6 +41,7 @@ Lalu buka `http://localhost:8000`.
 - Tutor tidak dapat melihat rekap jawaban seluruh siswa secara terpusat. Untuk mengumpulkan hasil kelas, diperlukan backend atau integrasi formulir/database terpisah.
 - Penilaian memberi 1 poin jika jawaban satu soal tepat seluruhnya. Untuk pilihan ganda kompleks, siswa harus memilih seluruh kunci yang benar dan tidak memilih opsi yang salah. Tidak ada nilai parsial.
 - Website tidak memuat pustaka JavaScript, API, gambar, atau font eksternal.
+- Buku Saku disusun dari cakupan silabus Geografi Kelas XII Semester 1 dan pola materi pada soal persiapan SAS yang diberikan. Sejumlah istilah pendukung dan penjelasan ringkas dipakai untuk membantu mengingat konsep. Kata kunci adalah petunjuk belajar, bukan rumus bahwa sebuah istilah selalu menghasilkan satu jawaban. Tetap baca konteks soal dan ikuti penekanan guru/buku teks yang digunakan di kelas.
 
 ## Struktur file
 
@@ -45,3 +49,4 @@ Lalu buka `http://localhost:8000`.
 - `styles.css`: desain responsif untuk desktop dan ponsel.
 - `app.js`: logika kuis, penilaian, navigasi, dan penyimpanan lokal.
 - `quiz-data.js`: 40 soal, kunci, dan pembahasan setiap opsi.
+- `buku-saku-data.js`: ringkasan kata kunci, konsep, penjelasan, dan jebakan konsep untuk buku saku.
