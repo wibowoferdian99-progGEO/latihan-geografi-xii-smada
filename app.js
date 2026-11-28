@@ -189,7 +189,7 @@
   const WB_CODE_ALIASES = {KOS:'XKX',KSV:'XKX'};
   const worldMapState = {
     geojson:null, geoPromise:null, data:null, dataPromise:null,
-    selectedIso:'DEU', layer:'imf', features:[], dataError:false
+    selectedIso:'IDN', layer:'imf', features:[], dataError:false
   };
   function worldFetchJson(url) {
     return fetch(url).then(function(response) {
@@ -335,7 +335,7 @@
       return '<option value="'+clean(mapFeatureName(feature))+'"></option>';
     }).join('');
     updateWorldMapColours();
-    if (!worldMapState.selectedIso && features.some(function(f){return mapFeatureIso(f)==='DEU';})) {
+    if (!worldMapState.selectedIso && features.some(function(f){return mapFeatureIso(f)==='IDN';})) {
       worldMapState.selectedIso='DEU';
     }
     if (worldMapState.selectedIso) renderWorldCountryPanel(worldMapState.selectedIso);
