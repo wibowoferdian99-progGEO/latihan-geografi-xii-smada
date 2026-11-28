@@ -154,7 +154,7 @@
             <option value="wb">Kelompok pendapatan World Bank</option>
           </select>
           <label class="world-control-label" for="world-country-search">Cari negara</label>
-          <input id="world-country-search" class="world-map-search" type="search" list="world-country-options" placeholder="Misalnya: Germany, Indonesia, Japan..." autocomplete="off">
+          <input id="world-country-search" class="world-map-search" type="search" list="world-country-options" placeholder="Misalnya: Jerman, Indonesia, Jepang..." autocomplete="off">
           <datalist id="world-country-options"></datalist>
         </div>
         <div class="world-map-layout">
@@ -241,9 +241,50 @@
     const code=adm && adm !== '-99' ? adm : (eh && eh !== '-99' ? eh : p.ISO_A3);
     return String(code || '').toUpperCase();
   }
+  const COUNTRY_NAME_ID_OVERRIDES = {
+    CI:'Pantai Gading', CZ:'Ceko', NL:'Belanda', GB:'Inggris', US:'Amerika Serikat',
+    KR:'Korea Selatan', KP:'Korea Utara', CD:'Republik Demokratik Kongo', CG:'Republik Kongo',
+    AE:'Uni Emirat Arab', RU:'Rusia', TR:'Turki', BO:'Bolivia', BN:'Brunei Darussalam',
+    LA:'Laos', MM:'Myanmar', MK:'Makedonia Utara', MD:'Moldova', LK:'Sri Lanka',
+    TL:'Timor-Leste', CV:'Cabo Verde', VA:'Vatikan', VN:'Vietnam', JP:'Jepang',
+    DE:'Jerman', FR:'Prancis', ES:'Spanyol', IT:'Italia', GR:'Yunani', HU:'Hungaria',
+    PL:'Polandia', SE:'Swedia', NO:'Norwegia', FI:'Finlandia', DK:'Denmark',
+    CH:'Swiss', AT:'Austria', BE:'Belgia', PT:'Portugal', IE:'Irlandia', IS:'Islandia',
+    EG:'Mesir', MA:'Maroko', DZ:'Aljazair', TN:'Tunisia', NG:'Nigeria', ET:'Etiopia',
+    ZA:'Afrika Selatan', KE:'Kenya', NZ:'Selandia Baru', AU:'Australia', CN:'Tiongkok',
+    IN:'India', PK:'Pakistan', BD:'Bangladesh', NP:'Nepal', SA:'Arab Saudi', QA:'Qatar',
+    SG:'Singapura', MY:'Malaysia', PH:'Filipina', KH:'Kamboja', MX:'Meksiko', BR:'Brasil',
+    AR:'Argentina', CL:'Cile', CO:'Kolombia', PE:'Peru', EC:'Ekuador', IR:'Iran',
+    SY:'Suriah', TZ:'Tanzania'
+  };
+  const COUNTRY_REGION_ID = {
+    EAS:'Asia Timur dan Pasifik', ECS:'Eropa dan Asia Tengah',
+    LCN:'Amerika Latin dan Karibia', MEA:'Timur Tengah dan Afrika Utara',
+    NAC:'Amerika Utara', SAS:'Asia Selatan', SSF:'Afrika Sub-Sahara'
+  };
+  const COUNTRY_INCOME_ID = {
+    HIC:'Pendapatan tinggi', UMC:'Pendapatan menengah atas',
+    LMC:'Pendapatan menengah bawah', LIC:'Pendapatan rendah'
+  };
+  const COUNTRY_NAME_DISPLAY = (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function')
+    ? new Intl.DisplayNames(['id'], {type:'region'}) : null;
   function mapFeatureName(feature) {
     const p=feature.properties || {};
     return p.ADMIN || p.NAME_EN || p.NAME || 'Wilayah tidak diketahui';
+  }
+  function mapFeatureNameId(feature) {
+    const p=feature.properties || {};
+    const iso2=String((p.ISO_A2 && p.ISO_A2!=='-99' ? p.ISO_A2 : (p.ISO_A2_EH || ''))).toUpperCase();
+    if (COUNTRY_NAME_ID_OVERRIDES[iso2]) return COUNTRY_NAME_ID_OVERRIDES[iso2];
+    if (COUNTRY_NAME_DISPLAY && iso2 && iso2!=='-99') {
+      const localized=COUNTRY_NAME_DISPLAY.of(iso2);
+      if (localized && localized!==iso2) return localized;
+    }
+    return mapFeatureName(feature);
+  }
+  function worldBankRegionId(meta, feature) {
+    const id=meta && meta.region ? meta.region.id : '';
+    return COUNTRY_REGION_ID[id] || (feature.properties && feature.properties.CONTINENT) || 'Tidak tersedia';
   }
   function mapProjection(point) {
     const lon=Math.max(-180,Math.min(180,Number(point[0])));
@@ -293,8 +334,8 @@
     const box=$('world-map-legend');
     if (!box) return;
     const items=worldMapState.layer==='imf'
-      ? [['imf-advanced','Advanced economy (IMF)'],['imf-emerging','Emerging & developing (IMF)'],['unclassified','Tidak diklasifikasikan']]
-      : [['wb-high','High income'],['wb-upper','Upper-middle income'],['wb-lower','Lower-middle income'],['wb-low','Low income'],['unclassified','Data tidak tersedia']];
+      ? [['imf-advanced','Negara maju (IMF)'],['imf-emerging','Negara berkembang dan emerging (IMF)'],['unclassified','Tidak diklasifikasikan']]
+      : [['wb-high','Pendapatan tinggi'],['wb-upper','Pendapatan menengah atas'],['wb-lower','Pendapatan menengah bawah'],['wb-low','Pendapatan rendah'],['unclassified','Data tidak tersedia']];
     box.innerHTML=items.map(function(item) {
       return '<span class="world-legend-item"><i class="world-swatch '+item[0]+'"></i>'+item[1]+'</span>';
     }).join('');
@@ -307,9 +348,9 @@
     });
     worldMapState.features=features;
     const paths=features.map(function(feature) {
-      const iso=mapFeatureIso(feature), name=mapFeatureName(feature), d=mapGeometryPath(feature.geometry);
+      const iso=mapFeatureIso(feature), nameEn=mapFeatureName(feature), nameId=mapFeatureNameId(feature), d=mapGeometryPath(feature.geometry);
       if (!d) return '';
-      return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(name)+'" d="'+d+'" fill-rule="evenodd" tabindex="0" role="button" aria-label="Pilih '+clean(name)+'"><title>'+clean(name)+'</title></path>';
+      return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(nameId)+'" data-name-en="'+clean(nameEn)+'" d="'+d+'" fill-rule="evenodd" tabindex="0" role="button" aria-label="Pilih '+clean(nameId)+'"><title>'+clean(nameId)+'</title></path>';
     }).join('');
     svg.innerHTML='<rect x="0" y="0" width="1000" height="500" class="world-ocean"/><g class="world-country-layer">'+paths+'</g>';
     if (!svg.dataset.bound) {
@@ -332,7 +373,8 @@
     worldMapLegend();
     const options=$('world-country-options');
     if (options) options.innerHTML=features.map(function(feature) {
-      return '<option value="'+clean(mapFeatureName(feature))+'"></option>';
+      const nameId=mapFeatureNameId(feature), nameEn=mapFeatureName(feature);
+      return '<option value="'+clean(nameId)+'"></option><option value="'+clean(nameEn)+'"></option>';
     }).join('');
     updateWorldMapColours();
     if (!worldMapState.selectedIso && features.some(function(f){return mapFeatureIso(f)==='IDN';})) {
@@ -372,16 +414,16 @@
     if (!panel) return;
     const feature=worldMapState.features.find(function(f){return mapFeatureIso(f)===iso;});
     if (!feature) return;
-    const name=mapFeatureName(feature);
+    const name=mapFeatureNameId(feature);
     const wbCode=getWorldBankCode(iso);
     const meta=worldMapState.data && worldMapState.data.countries[wbCode];
     const metrics=worldMapState.data && worldMapState.data.metrics[wbCode] || {};
-    const imf=IMF_ADVANCED.has(iso) ? 'Advanced economy' : (IMF_NOT_MONITORED.has(iso) ? 'Tidak masuk klasifikasi IMF' : 'Emerging market & developing economy');
-    const income=meta && meta.incomeLevel && meta.incomeLevel.value ? meta.incomeLevel.value : 'Data klasifikasi pendapatan belum tersedia';
-    const region=meta && meta.region && meta.region.value ? meta.region.value : (feature.properties && feature.properties.CONTINENT) || 'Tidak tersedia';
+    const imf=IMF_ADVANCED.has(iso) ? 'Negara maju (IMF)' : (IMF_NOT_MONITORED.has(iso) ? 'Tidak masuk klasifikasi IMF' : 'Negara berkembang dan emerging (IMF)');
+    const income=meta && meta.incomeLevel && meta.incomeLevel.id ? (COUNTRY_INCOME_ID[meta.incomeLevel.id] || meta.incomeLevel.value || 'Tidak tersedia') : 'Data klasifikasi pendapatan belum tersedia';
+    const region=worldBankRegionId(meta,feature);
     const dataLoading=!worldMapState.data && !worldMapState.dataError;
     const warning=worldMapState.dataError ? 'Data World Bank belum berhasil dimuat. Periksa koneksi internet, lalu muat ulang halaman.' : (dataLoading ? 'Sedang mengambil indikator terbaru dari World Bank...' : '');
-    panel.innerHTML='<div class="world-panel-kicker">PROFIL NEGARA</div><h5>'+clean(name)+'</h5><div class="world-panel-meta"><span>'+clean(iso)+'</span><span>'+clean(region)+'</span></div><div class="world-classification-row"><div><small>Klasifikasi IMF</small><b>'+clean(imf)+'</b></div><div><small>Kelompok pendapatan World Bank</small><b>'+clean(income)+'</b></div></div>'+(warning?'<div class="world-data-warning">'+clean(warning)+'</div>':'')+'<div class="world-metric-grid">'+worldMetricCard('GDP total',metrics.gdp,'money-total')+worldMetricCard('GDP per kapita',metrics.gdpPerCapita,'money-pc')+worldMetricCard('Jumlah penduduk',metrics.population,'population')+worldMetricCard('Usia harapan hidup',metrics.life,'life')+'</div><div class="world-panel-note">GDP dan GDP per kapita dinyatakan dalam US$ harga berlaku. Angka per kapita adalah rata-rata ekonomi per penduduk, bukan median pendapatan atau ukuran pemerataan.</div>';
+    panel.innerHTML='<div class="world-panel-kicker">PROFIL NEGARA</div><h5>'+clean(name)+'</h5><div class="world-panel-meta"><span>'+clean(iso)+'</span><span>'+clean(region)+'</span></div><div class="world-classification-row"><div><small>Klasifikasi IMF</small><b>'+clean(imf)+'</b></div><div><small>Kelompok pendapatan World Bank</small><b>'+clean(income)+'</b></div></div>'+(warning?'<div class="world-data-warning">'+clean(warning)+'</div>':'')+'<div class="world-metric-grid">'+worldMetricCard('PDB total',metrics.gdp,'money-total')+worldMetricCard('PDB per kapita',metrics.gdpPerCapita,'money-pc')+worldMetricCard('Jumlah penduduk',metrics.population,'population')+worldMetricCard('Usia harapan hidup',metrics.life,'life')+'</div><div class="world-panel-note">PDB dan PDB per kapita dinyatakan dalam US$ harga berlaku. Angka per kapita adalah rata-rata ekonomi per penduduk, bukan median pendapatan atau ukuran pemerataan.</div>';
   }
   function initWorldMap() {
     const svg=$('world-map-svg');
@@ -401,14 +443,15 @@
         event.preventDefault();
         const query=search.value.trim().toLocaleLowerCase();
         const found=worldMapState.features.find(function(f) {
-          const name=mapFeatureName(f).toLocaleLowerCase();
+          const nameEn=mapFeatureName(f).toLocaleLowerCase();
+          const nameId=mapFeatureNameId(f).toLocaleLowerCase();
           const iso=mapFeatureIso(f).toLocaleLowerCase();
-          return name===query || iso===query || name.indexOf(query)===0 || name.indexOf(query)>=0;
+          return nameEn===query || nameId===query || iso===query || nameEn.indexOf(query)===0 || nameEn.indexOf(query)>=0 || nameId.indexOf(query)===0 || nameId.indexOf(query)>=0;
         });
         if (found) selectWorldCountry(mapFeatureIso(found));
         else {
           const status=$('world-map-status');
-          if (status) status.textContent='Negara tidak ditemukan. Coba nama resmi bahasa Inggris atau kode ISO tiga huruf.';
+          if (status) status.textContent='Negara tidak ditemukan. Coba nama Indonesia, nama internasional, atau kode ISO tiga huruf.';
         }
       });
     }
