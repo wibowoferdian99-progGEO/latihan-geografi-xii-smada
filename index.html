@@ -12,7 +12,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="GeoReady beranda"><span class="brand-mark">G</span><span>Geo<span class="brand-light">Ready</span></span></a>
-    <div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div>
+    <div class="top-actions"><button id="top-guide-btn" class="top-guide-link" type="button">Buku Saku <span aria-hidden="true">↗</span></button><div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div></div>
   </header>
 
   <main class="shell">
@@ -35,6 +35,7 @@
           <label for="student-name" class="field-label">Nama siswa <span>(opsional)</span></label>
           <input id="student-name" class="name-input" type="text" maxlength="50" placeholder="Masukkan nama..." autocomplete="name">
           <button id="start-btn" class="btn btn-primary btn-wide">Mulai mengerjakan <span aria-hidden="true">→</span></button>
+          <button id="guide-btn" class="btn btn-guide btn-wide" type="button"><span aria-hidden="true">▤</span> Buka Buku Saku Geografi</button>
           <div class="privacy-note"><span>⌑</span> Progres tersimpan di perangkat ini, bukan dikirim ke server.</div>
         </div>
       </div>
@@ -44,10 +45,40 @@
       </div>
     </section>
 
+    <section id="guide-screen" class="guide-screen hidden" aria-label="Buku Saku Geografi">
+      <div class="guide-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PANDUAN KILAT · KELAS XII</div>
+          <h1>Buku Saku <em>Geografi.</em></h1>
+          <p class="guide-lead">Cari kata kunci dalam soal, kenali konsep yang dimaksud, lalu cek alasan dan jebakan jawabannya.</p>
+        </div>
+        <div class="guide-heading-actions">
+          <button id="guide-back-btn" class="btn btn-outline" type="button">← Kembali</button>
+          <button id="guide-practice-btn" class="btn btn-primary" type="button">Ke latihan soal →</button>
+        </div>
+      </div>
+      <div class="guide-search-card">
+        <label for="guide-search" class="field-label">Cari kata kunci, istilah, atau topik</label>
+        <div class="guide-search-wrap"><span aria-hidden="true">⌕</span><input id="guide-search" class="guide-search" type="search" placeholder="Contoh: homogen, backwash, gemeinschaft, buffer..." autocomplete="off"></div>
+        <div class="guide-search-hint">Coba masukkan kata yang muncul pada soal. Hasil akan menyaring petunjuk, konsep, penjelasan, dan jebakan.</div>
+      </div>
+      <div class="guide-quick-section">
+        <div class="guide-section-head"><div><div class="card-kicker">INGAT CEPAT</div><h2>Kata kunci yang sering muncul</h2></div><span class="guide-mini-note">Pilih untuk mencari</span></div>
+        <div id="guide-quickkeys" class="guide-quickkeys"></div>
+      </div>
+      <div class="guide-library">
+        <div class="guide-section-head"><div><div class="card-kicker">RINGKASAN SILABUS</div><h2>Jelajahi buku saku</h2></div><span id="guide-result-count" class="guide-result-count"></span></div>
+        <div id="guide-categories" class="guide-categories"></div>
+        <div id="guide-entries" class="guide-entries"></div>
+        <div id="guide-empty" class="guide-empty hidden">Tidak ditemukan kata kunci yang cocok. Coba istilah lain atau pilih kategori berbeda.</div>
+      </div>
+      <div class="guide-footer-note"><b>Catatan belajar:</b> kata kunci membantu mengenali konsep, bukan menggantikan membaca konteks soal. Satu istilah dapat muncul dalam konteks berbeda. Perhatikan kalimat sebelum memilih jawaban.</div>
+    </section>
+
     <section id="quiz-screen" class="quiz-screen hidden" aria-label="Area kuis">
       <div class="quiz-heading">
         <div><div class="eyebrow"><span class="eyebrow-line"></span> LATIHAN BERLANGSUNG</div><h2>Asesmen Geografi <span>Kelas XII</span></h2></div>
-        <button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button>
+        <div class="quiz-heading-actions"><button id="quiz-guide-btn" class="btn btn-guide-small" type="button">Buku Saku</button><button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button></div>
       </div>
       <div class="progress-wrap">
         <div class="progress-label"><span id="progress-text">Soal 1 dari 40</span><span id="answered-text">0 terjawab</span></div>
@@ -96,6 +127,7 @@
     <footer class="footer"><span>GEO<span class="brand-light">READY</span> · MEDIA LATIHAN GEOGRAFI</span><span>Disusun untuk pembelajaran mandiri · Kelas XII</span></footer>
   </main>
   <script src="quiz-data.js"></script>
+  <script src="buku-saku-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
