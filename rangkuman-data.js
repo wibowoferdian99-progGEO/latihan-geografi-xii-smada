@@ -152,6 +152,9 @@ window.GEO_SUMMARY = [
 "points":[
 ["Negara maju","Umumnya memiliki produktivitas, pendapatan dan kualitas hidup tinggi, teknologi berkembang, infrastruktur kuat, serta sektor industri/jasa bernilai tambah."],
 ["Negara berkembang","Masih menghadapi tantangan produktivitas, pemerataan, kualitas SDM, infrastruktur, dan peningkatan nilai tambah. Kondisi tiap negara beragam."],
+["Klasifikasi IMF","World Economic Outlook membagi ekonomi ke advanced economies dan emerging market and developing economies. Klasifikasi ini bersifat analitis, bukan batas universal yang kaku."],
+["Kelompok pendapatan World Bank","Membagi negara/ekonomi menjadi low income, lower-middle income, upper-middle income, dan high income berdasarkan GNI per kapita metode Atlas."],
+["GDP total dan GDP per kapita","GDP total menggambarkan ukuran output ekonomi; GDP per kapita membagi GDP dengan jumlah penduduk. Keduanya tidak langsung menjelaskan pemerataan pendapatan atau kualitas hidup seluruh warga."],
 ["Pasar bebas","Pengurangan hambatan perdagangan agar arus barang dan jasa antarnegara lebih terbuka."],
 ["Peluang pasar bebas","Akses pasar yang lebih luas, pilihan barang, investasi, efisiensi, transfer pengetahuan, dan teknologi."],
 ["Tantangan pasar bebas","Persaingan produk impor, tekanan bagi usaha yang kurang produktif, ketergantungan, serta risiko ketimpangan manfaat."],
