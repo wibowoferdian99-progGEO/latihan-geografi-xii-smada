@@ -10,7 +10,9 @@ window.GEO_SUMMARY = [
 ["Wilayah fungsional/nodal","Terbentuk karena hubungan pusat kegiatan dengan wilayah belakangnya, terlihat dari arus orang, barang, jasa, dan informasi."],
 ["Tata ruang","Terdiri atas struktur ruang (pusat permukiman dan jaringan prasarana) serta pola ruang (kawasan lindung dan budi daya)."],
 ["RTRW, RDTR, RTBL","RTRW memberi arahan umum; RDTR merinci pemanfaatan ruang dan zonasi; RTBL memandu tata bangunan dan lingkungan."],
+["Skala rencana tata ruang","RTRW Nasional mengarahkan tingkat negara; RTRW Provinsi mengatur tingkat provinsi dan keterkaitan wilayah; RTRW Kabupaten/Kota mengatur arahan pemanfaatan ruang setempat."],
 ["Metode klasifikasi wilayah","Tentukan tujuan, pilih indikator (fisik, sosial, ekonomi, administrasi, atau fungsi), tentukan batas, kelompokkan data, lalu evaluasi hasil klasifikasi."],
+["Klasifikasi dan delimitasi","Klasifikasi mengelompokkan wilayah berdasarkan indikator; delimitasi menentukan batas wilayah hasil pengelompokan."],
 ["Permasalahan tata ruang","Konflik pemanfaatan lahan, alih fungsi lahan, tumpang tindih izin, ketidaksesuaian kegiatan dengan zonasi, dan lemahnya pengawasan."],
 ["Pembangunan sesuai ruang","Periksa kesesuaian lokasi dengan rencana tata ruang, daya dukung, risiko, dan kepentingan masyarakat."]
 ],
@@ -41,6 +43,7 @@ window.GEO_SUMMARY = [
 "points":[
 ["Pertumbuhan ekonomi","Kenaikan output barang dan jasa, lazimnya dilihat melalui PDB riil atau PDRB riil."],
 ["Pembangunan","Perubahan yang lebih luas pada kualitas hidup, kesempatan, kesehatan, pendidikan, produktivitas, dan pemerataan."],
+["Pembangunan berkelanjutan","Menyeimbangkan dimensi ekonomi, sosial, dan lingkungan agar kebutuhan saat ini terpenuhi tanpa merusak kemampuan generasi mendatang."],
 ["IPM","Mengukur tiga dimensi: kesehatan, pendidikan, dan standar hidup layak."],
 ["Kesehatan","Diukur dengan umur harapan hidup saat lahir."],
 ["Pendidikan","Diukur dengan harapan lama sekolah (HLS) dan rata-rata lama sekolah (RLS)."],
@@ -82,9 +85,11 @@ window.GEO_SUMMARY = [
 ["Hoyt","Model sektor: fungsi kota membentuk irisan/sektor yang berkembang mengikuti koridor transportasi."],
 ["Harris-Ullman","Model inti berganda: kota memiliki beberapa pusat kegiatan, bukan hanya satu CBD."],
 ["Pola permukiman desa","Dapat memusat (mengelompok), memanjang mengikuti jalan/sungai/pantai, atau tersebar mengikuti kondisi lahan dan sumber daya."],
+["Struktur desa","Terdiri atas permukiman, lahan pertanian/perkebunan, fasilitas sosial, pusat layanan, jaringan jalan, dan unsur lingkungan yang saling terkait."],
 ["Faktor interaksi desa-kota","Komplementaritas (saling melengkapi), transferabilitas (kemudahan perpindahan), dan tidak adanya kesempatan antara yang lebih dekat/menarik."],
 ["Model gravitasi","Interaksi cenderung makin kuat jika jumlah penduduk/aktivitas kedua wilayah besar dan makin lemah jika jarak atau hambatan makin besar."],
 ["Titik henti Reilly","Memperkirakan batas pengaruh dua pusat berdasarkan ukuran penduduk dan jaraknya. Kota yang lebih besar cenderung memiliki daerah pengaruh lebih luas."],
+["Kesempatan antara (intervening opportunity)","Interaksi dengan pusat yang lebih jauh dapat berkurang bila tersedia pusat alternatif yang lebih dekat dan mampu memenuhi kebutuhan."],
 ["Pemerataan desa-kota","Perkuat jalan dan transportasi, pendidikan, kesehatan, internet, pasar, pengolahan hasil lokal, dan pusat layanan di luar kota besar."],
 ["Dampak interaksi","Positif: pasar, akses layanan, teknologi, dan peluang kerja. Negatif: urbanisasi berlebih, kemacetan, kawasan kumuh, alih fungsi lahan, dan ketergantungan desa."]
 ],
@@ -97,9 +102,9 @@ window.GEO_SUMMARY = [
 "summary":"Peta menyajikan informasi keruangan dengan simbol dan skala. Penginderaan jauh memperoleh informasi objek tanpa kontak langsung melalui sensor pada wahana. SIG mengelola data bereferensi lokasi untuk dianalisis dan disajikan menjadi informasi yang membantu pengambilan keputusan.",
 "points":[
 ["Peta","Representasi permukaan bumi pada bidang datar dengan skala, simbol, orientasi, legenda, dan sumber informasi."],
-["Skala","Perbandingan jarak pada peta dengan jarak sebenarnya. Samakan satuan sebelum menghitung."],
+["Skala","Perbandingan jarak pada peta dengan jarak sebenarnya. Untuk skala 1:M, jarak sebenarnya = jarak peta × M setelah satuan disamakan."],
 ["Unsur peta","Judul, skala, legenda, simbol, orientasi, garis koordinat, inset, sumber, dan tahun pembuatan membantu membaca peta."],
-["Peta jaringan transportasi","Jalan dapat dibaca sebagai garis dengan hierarki; simpang sebagai titik; terminal, stasiun, pelabuhan, dan bandara sebagai simpul pelayanan."],
+["Peta jaringan transportasi","Jalan dapat dibaca sebagai garis dengan hierarki; simpang sebagai titik; terminal, stasiun, pelabuhan, dan bandara sebagai simpul pelayanan. SIG dapat menilai aksesibilitas dan rute."],
 ["Tata guna lahan","Kenali perbedaan permukiman, sawah, perkebunan, hutan, industri, perdagangan, dan kawasan lindung melalui bentuk, pola, tekstur, situs, dan asosiasi."],
 ["Penginderaan jauh","Memperoleh informasi objek tanpa kontak langsung melalui perekaman energi oleh sensor."],
 ["Sensor","Instrumen yang merekam energi pantulan atau pancaran objek."],
@@ -125,6 +130,7 @@ window.GEO_SUMMARY = [
 ["Trilateral","Kerja sama yang melibatkan tiga negara."],
 ["ASEAN","Organisasi kerja sama negara-negara Asia Tenggara di bidang ekonomi, sosial-budaya, politik, dan keamanan."],
 ["APEC","Forum kerja sama ekonomi Asia Pasifik."],
+["Kerja sama Indonesia","Dapat berlangsung melalui diplomasi, perdagangan, investasi, pendidikan, teknologi, keamanan, dan kerja sama penanganan bencana."],
 ["Regional","Kerja sama berdasarkan kawasan tertentu, misalnya ASEAN di Asia Tenggara dan APEC di Asia Pasifik."],
 ["Regionalisasi","Pengelompokan wilayah dunia berdasarkan kedekatan geografis, kesamaan karakter, atau kepentingan bersama; dapat menjadi dasar pembentukan kerja sama kawasan."],
 ["WTO","Forum dan kerangka aturan perdagangan multilateral dunia."],
@@ -133,7 +139,8 @@ window.GEO_SUMMARY = [
 ["Kepentingan nasional","Kerja sama perlu memberi manfaat bagi rakyat, menjaga kedaulatan, memperkuat kapasitas nasional, dan tidak mengabaikan integritas wilayah."],
 ["Ketahanan nasional","Kemampuan bangsa menghadapi tantangan dan ancaman dalam berbagai bidang, dengan menjaga kedaulatan dan keutuhan wilayah."],
 ["Peluang posisi silang","Perdagangan, pelayaran, diplomasi, investasi, dan kerja sama maritim."],
-["Risiko posisi strategis","Penyelundupan, konflik kepentingan, tekanan geopolitik, illegal fishing, serta tantangan pengawasan perbatasan."]
+["Risiko posisi strategis","Penyelundupan, konflik kepentingan, tekanan geopolitik, illegal fishing, serta tantangan pengawasan perbatasan."],
+["Ketahanan wilayah","Dipengaruhi ketahanan pangan, energi, ekonomi, sosial-budaya, pertahanan-keamanan, serta kemampuan menjaga keutuhan dan layanan di seluruh wilayah."]
 ],
 "visual":"indonesia","visualTitle":"Letak silang Indonesia","visualDesc":"Indonesia berada di antara dua benua dan dua samudra. Visual ini skematis, bukan peta untuk menentukan koordinat.",
 "takeaway":"Bilateral = dua negara; multilateral = banyak negara; regional = kawasan. Geopolitik menghubungkan kondisi geografis dengan strategi dan kepentingan negara.",
@@ -146,6 +153,8 @@ window.GEO_SUMMARY = [
 ["Negara maju","Umumnya memiliki produktivitas, pendapatan dan kualitas hidup tinggi, teknologi berkembang, infrastruktur kuat, serta sektor industri/jasa bernilai tambah."],
 ["Negara berkembang","Masih menghadapi tantangan produktivitas, pemerataan, kualitas SDM, infrastruktur, dan peningkatan nilai tambah. Kondisi tiap negara beragam."],
 ["Pasar bebas","Pengurangan hambatan perdagangan agar arus barang dan jasa antarnegara lebih terbuka."],
+["Peluang pasar bebas","Akses pasar yang lebih luas, pilihan barang, investasi, efisiensi, transfer pengetahuan, dan teknologi."],
+["Tantangan pasar bebas","Persaingan produk impor, tekanan bagi usaha yang kurang produktif, ketergantungan, serta risiko ketimpangan manfaat."],
 ["FTA","Tarif/hambatan perdagangan antaranggota dikurangi; tiap anggota masih dapat memiliki tarif eksternal sendiri."],
 ["Customs Union","FTA ditambah kebijakan tarif eksternal bersama terhadap negara nonanggota."],
 ["Common Market","Customs union ditambah mobilitas faktor produksi, seperti tenaga kerja dan modal."],
