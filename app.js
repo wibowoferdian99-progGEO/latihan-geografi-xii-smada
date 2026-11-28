@@ -159,9 +159,15 @@
         </div>
         <div class="world-map-layout">
           <div class="world-map-stage">
+            <div class="world-map-toolbar" aria-label="Kontrol zoom peta">
+              <button id="world-zoom-in" class="world-map-zoom-button" type="button" aria-label="Perbesar peta" title="Perbesar">+</button>
+              <button id="world-zoom-out" class="world-map-zoom-button" type="button" aria-label="Perkecil peta" title="Perkecil">−</button>
+              <button id="world-zoom-reset" class="world-map-reset-button" type="button" title="Tampilkan seluruh dunia">Seluruh dunia</button>
+              <span id="world-zoom-level" class="world-map-zoom-level">100%</span>
+            </div>
             <div id="world-map-loading" class="world-map-loading">Memuat batas negara dunia...</div>
-            <svg id="world-map-svg" class="world-map-svg" viewBox="0 0 1000 500" role="img" aria-label="Peta dunia interaktif dengan batas negara. Klik negara untuk melihat informasi."></svg>
-            <div id="world-map-status" class="world-map-status">Menyiapkan peta dan data statistik...</div>
+            <svg id="world-map-svg" class="world-map-svg" viewBox="0 0 1000 500" role="img" aria-label="Peta dunia interaktif. Gunakan tombol zoom, roda mouse, atau gerakan pinch untuk memperbesar."></svg>
+            <div id="world-map-status" class="world-map-status">Gunakan tombol +/−, scroll, atau pinch di layar sentuh untuk memperbesar peta.</div>
           </div>
           <aside id="world-country-panel" class="world-country-panel">
             <div class="world-country-empty"><span class="world-country-globe">◎</span><b>Pilih sebuah negara</b><p>Pilih langsung pada peta atau gunakan kolom pencarian.</p></div>
@@ -171,12 +177,12 @@
         <div class="world-map-notes">
           <p><b>Cara membaca:</b> kelompok IMF membedakan advanced economies dan emerging market and developing economies. Kelompok pendapatan World Bank membagi negara menjadi high, upper-middle, lower-middle, dan low income. Keduanya bukan klasifikasi yang sama.</p>
           <p><b>Catatan indikator:</b> GDP dan GDP per kapita menggunakan US$ harga berlaku (current US$), bukan PPP. Setiap indikator menampilkan tahun terbaru yang tersedia, sehingga tahunnya dapat berbeda antarindikator dan antarnegara. GDP per kapita adalah rata-rata output per penduduk, bukan ukuran pemerataan atau pendapatan median.</p>
-          <p class="world-map-attribution">Batas negara: Natural Earth, GeoJSON Atlas (CC0), skala global 1:110m. Peta ini menunjukkan batas negara pada tingkat nasional, bukan batas provinsi/state. Statistik: World Bank, World Development Indicators. Klasifikasi advanced/emerging: IMF World Economic Outlook, daftar kelompok negara April 2026. Batas wilayah mengikuti dataset peta dan tidak dimaksudkan untuk menyatakan posisi atas sengketa batas.</p>
+          <p class="world-map-attribution">Batas negara: Natural Earth, GeoJSON Atlas (CC0), skala global 1:50m. Peta ini menunjukkan batas negara pada tingkat nasional, bukan batas provinsi/state. Statistik: World Bank, World Development Indicators. Klasifikasi advanced/emerging: IMF World Economic Outlook, daftar kelompok negara April 2026. Batas wilayah mengikuti dataset peta dan tidak dimaksudkan untuk menyatakan posisi atas sengketa batas.</p>
           <div class="world-map-source-links"><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data</a><a href="https://www.imf.org/-/media/files/publications/weo/2026/april/english/statsappendix.pdf" target="_blank" rel="noopener noreferrer">IMF WEO, April 2026, Table B</a><a href="https://github.com/BenPortner/geojson-atlas" target="_blank" rel="noopener noreferrer">Natural Earth GeoJSON (CC0)</a></div>
         </div>
       </div>`;
   }
-  const WORLD_GEOJSON_URL = 'https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/110m/ne_110m_admin_0_countries.geojson';
+  const WORLD_GEOJSON_URL = 'https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/50m/ne_50m_admin_0_countries.geojson';
   const WORLD_BANK_API = 'https://api.worldbank.org/v2';
   const WORLD_INDICATORS = {
     gdp: 'NY.GDP.MKTP.CD',
@@ -189,7 +195,8 @@
   const WB_CODE_ALIASES = {KOS:'XKX',KSV:'XKX'};
   const worldMapState = {
     geojson:null, geoPromise:null, data:null, dataPromise:null,
-    selectedIso:'IDN', layer:'imf', features:[], dataError:false
+    selectedIso:'IDN', layer:'imf', features:[], dataError:false,
+    view:{scale:1,x:0,y:0}, activePointers:new Map(), gesture:null, ignoreClickUntil:0
   };
   function worldFetchJson(url) {
     return fetch(url).then(function(response) {
@@ -340,6 +347,156 @@
       return '<span class="world-legend-item"><i class="world-swatch '+item[0]+'"></i>'+item[1]+'</span>';
     }).join('');
   }
+  function clampWorldMapView() {
+    const v=worldMapState.view;
+    v.scale=Math.max(1,Math.min(18,v.scale));
+    v.x=Math.max(1000*(1-v.scale),Math.min(0,v.x));
+    v.y=Math.max(500*(1-v.scale),Math.min(0,v.y));
+  }
+  function updateWorldMapZoomLabel() {
+    const label=$('world-zoom-level');
+    if (label) label.textContent=Math.round(worldMapState.view.scale*100)+'%';
+  }
+  function applyWorldMapTransform() {
+    const group=$('world-country-layer');
+    if (!group) return;
+    clampWorldMapView();
+    const v=worldMapState.view;
+    group.setAttribute('transform','translate('+v.x.toFixed(2)+' '+v.y.toFixed(2)+') scale('+v.scale.toFixed(4)+')');
+    updateWorldMapZoomLabel();
+  }
+  function worldMapLocalPoint(event,svg) {
+    const rect=svg.getBoundingClientRect();
+    return {
+      x:Math.max(0,Math.min(1000,(event.clientX-rect.left)/Math.max(1,rect.width)*1000)),
+      y:Math.max(0,Math.min(500,(event.clientY-rect.top)/Math.max(1,rect.height)*500))
+    };
+  }
+  function zoomWorldMapAt(factor,x,y) {
+    const v=worldMapState.view;
+    const next=Math.max(1,Math.min(18,v.scale*factor));
+    const px=Number.isFinite(x)?x:500, py=Number.isFinite(y)?y:250;
+    const anchorX=(px-v.x)/v.scale, anchorY=(py-v.y)/v.scale;
+    v.scale=next;
+    v.x=px-anchorX*next;
+    v.y=py-anchorY*next;
+    applyWorldMapTransform();
+  }
+  function resetWorldMapZoom() {
+    worldMapState.view={scale:1,x:0,y:0};
+    applyWorldMapTransform();
+  }
+  function zoomWorldMapToFeature(feature) {
+    if (!feature || !feature.geometry) return;
+    let minLon=180,maxLon=-180,minLat=90,maxLat=-90;
+    function visit(value) {
+      if (!Array.isArray(value)) return;
+      if (value.length>=2 && typeof value[0]==='number' && typeof value[1]==='number') {
+        minLon=Math.min(minLon,value[0]); maxLon=Math.max(maxLon,value[0]);
+        minLat=Math.min(minLat,value[1]); maxLat=Math.max(maxLat,value[1]);
+        return;
+      }
+      value.forEach(visit);
+    }
+    visit(feature.geometry.coordinates);
+    if (minLon>maxLon || minLat>maxLat) return;
+    const left=((minLon+180)/360)*1000, right=((maxLon+180)/360)*1000;
+    const top=((90-Math.max(-89.5,maxLat))/180)*500, bottom=((90-Math.min(89.5,minLat))/180)*500;
+    const width=Math.max(2,right-left), height=Math.max(2,bottom-top);
+    const scale=Math.max(2,Math.min(18,860/width,390/height));
+    worldMapState.view={scale:scale,x:500-((left+right)/2)*scale,y:250-((top+bottom)/2)*scale};
+    applyWorldMapTransform();
+  }
+  function bindWorldMapInteractions(svg) {
+    if (!svg || svg.dataset.zoomBound) return;
+    svg.addEventListener('wheel',function(event) {
+      event.preventDefault();
+      const point=worldMapLocalPoint(event,svg);
+      zoomWorldMapAt(event.deltaY<0?1.18:1/1.18,point.x,point.y);
+    },{passive:false});
+    svg.addEventListener('pointerdown',function(event) {
+      if (event.pointerType==='mouse' && event.button!==0) return;
+      const point=worldMapLocalPoint(event,svg);
+      worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point});
+      if (svg.setPointerCapture) {
+        try { svg.setPointerCapture(event.pointerId); } catch(_error) {}
+      }
+      if (worldMapState.activePointers.size>=2) {
+        const pair=Array.from(worldMapState.activePointers.values()).slice(0,2);
+        const centerX=(pair[0].point.x+pair[1].point.x)/2;
+        const centerY=(pair[0].point.y+pair[1].point.y)/2;
+        const dx=pair[1].clientX-pair[0].clientX, dy=pair[1].clientY-pair[0].clientY;
+        worldMapState.gesture={
+          mode:'pinch',distance:Math.max(1,Math.hypot(dx,dy)),scale:worldMapState.view.scale,
+          anchorX:(centerX-worldMapState.view.x)/worldMapState.view.scale,
+          anchorY:(centerY-worldMapState.view.y)/worldMapState.view.scale,
+          moved:false
+        };
+      } else {
+        worldMapState.gesture={
+          mode:'pan',pointerId:event.pointerId,startX:point.x,startY:point.y,
+          originX:worldMapState.view.x,originY:worldMapState.view.y,moved:false
+        };
+      }
+    });
+    svg.addEventListener('pointermove',function(event) {
+      const record=worldMapState.activePointers.get(event.pointerId);
+      if (!record) return;
+      record.clientX=event.clientX; record.clientY=event.clientY; record.point=worldMapLocalPoint(event,svg);
+      const gesture=worldMapState.gesture;
+      if (!gesture) return;
+      if (worldMapState.activePointers.size>=2 && gesture.mode==='pinch') {
+        const pair=Array.from(worldMapState.activePointers.values()).slice(0,2);
+        const centerX=(pair[0].point.x+pair[1].point.x)/2;
+        const centerY=(pair[0].point.y+pair[1].point.y)/2;
+        const dx=pair[1].clientX-pair[0].clientX, dy=pair[1].clientY-pair[0].clientY;
+        const distance=Math.max(1,Math.hypot(dx,dy));
+        const next=Math.max(1,Math.min(18,gesture.scale*distance/gesture.distance));
+        worldMapState.view.scale=next;
+        worldMapState.view.x=centerX-gesture.anchorX*next;
+        worldMapState.view.y=centerY-gesture.anchorY*next;
+        gesture.moved=true;
+        applyWorldMapTransform();
+      } else if (worldMapState.activePointers.size===1 && gesture.mode==='pan' && worldMapState.view.scale>1.01) {
+        const dx=record.point.x-gesture.startX, dy=record.point.y-gesture.startY;
+        if (Math.abs(dx)+Math.abs(dy)>3) gesture.moved=true;
+        worldMapState.view.x=gesture.originX+dx;
+        worldMapState.view.y=gesture.originY+dy;
+        applyWorldMapTransform();
+      }
+    });
+    function finishPointer(event) {
+      const gesture=worldMapState.gesture;
+      if (gesture && gesture.moved) worldMapState.ignoreClickUntil=Date.now()+280;
+      worldMapState.activePointers.delete(event.pointerId);
+      if (worldMapState.activePointers.size===1) {
+        const entry=Array.from(worldMapState.activePointers.entries())[0];
+        const point=entry[1].point;
+        worldMapState.gesture={
+          mode:'pan',pointerId:entry[0],startX:point.x,startY:point.y,
+          originX:worldMapState.view.x,originY:worldMapState.view.y,moved:!!(gesture&&gesture.moved)
+        };
+      } else if (worldMapState.activePointers.size===0) {
+        worldMapState.gesture=null;
+      }
+    }
+    svg.addEventListener('pointerup',finishPointer);
+    svg.addEventListener('pointercancel',finishPointer);
+    svg.addEventListener('click',function(event) {
+      if (Date.now()<worldMapState.ignoreClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      const target=event.target.closest('path[data-iso]');
+      if (target) selectWorldCountry(target.dataset.iso);
+    });
+    const plus=$('world-zoom-in'), minus=$('world-zoom-out'), reset=$('world-zoom-reset');
+    if (plus) plus.addEventListener('click',function(){zoomWorldMapAt(1.5,500,250);});
+    if (minus) minus.addEventListener('click',function(){zoomWorldMapAt(1/1.5,500,250);});
+    if (reset) reset.addEventListener('click',resetWorldMapZoom);
+    svg.dataset.zoomBound='1';
+  }
   function drawWorldMap() {
     const svg=$('world-map-svg');
     if (!svg || !worldMapState.geojson) return;
@@ -352,20 +509,18 @@
       if (!d) return '';
       return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(nameId)+'" data-name-en="'+clean(nameEn)+'" d="'+d+'" fill-rule="evenodd" tabindex="0" role="button" aria-label="Pilih '+clean(nameId)+'"><title>'+clean(nameId)+'</title></path>';
     }).join('');
-    svg.innerHTML='<rect x="0" y="0" width="1000" height="500" class="world-ocean"/><g class="world-country-layer">'+paths+'</g>';
-    if (!svg.dataset.bound) {
-      svg.addEventListener('click',function(event) {
-        const target=event.target.closest('path[data-iso]');
-        if (target) selectWorldCountry(target.dataset.iso);
-      });
+    svg.innerHTML='<rect x="0" y="0" width="1000" height="500" class="world-ocean"/><g id="world-country-layer" class="world-country-layer">'+paths+'</g>';
+    if (!svg.dataset.keyboardBound) {
       svg.addEventListener('keydown',function(event) {
         const target=event.target.closest('path[data-iso]');
         if (target && (event.key==='Enter' || event.key===' ')) {
           event.preventDefault(); selectWorldCountry(target.dataset.iso);
         }
       });
-      svg.dataset.bound='1';
+      svg.dataset.keyboardBound='1';
     }
+    bindWorldMapInteractions(svg);
+    applyWorldMapTransform();
     const loading=$('world-map-loading');
     if (loading) loading.classList.add('hidden');
     const status=$('world-map-status');
@@ -378,7 +533,7 @@
     }).join('');
     updateWorldMapColours();
     if (!worldMapState.selectedIso && features.some(function(f){return mapFeatureIso(f)==='IDN';})) {
-      worldMapState.selectedIso='DEU';
+      worldMapState.selectedIso='IDN';
     }
     if (worldMapState.selectedIso) renderWorldCountryPanel(worldMapState.selectedIso);
   }
@@ -448,8 +603,10 @@
           const iso=mapFeatureIso(f).toLocaleLowerCase();
           return nameEn===query || nameId===query || iso===query || nameEn.indexOf(query)===0 || nameEn.indexOf(query)>=0 || nameId.indexOf(query)===0 || nameId.indexOf(query)>=0;
         });
-        if (found) selectWorldCountry(mapFeatureIso(found));
-        else {
+        if (found) {
+          selectWorldCountry(mapFeatureIso(found));
+          zoomWorldMapToFeature(found);
+        } else {
           const status=$('world-map-status');
           if (status) status.textContent='Negara tidak ditemukan. Coba nama Indonesia, nama internasional, atau kode ISO tiga huruf.';
         }
