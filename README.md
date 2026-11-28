@@ -17,7 +17,10 @@ Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas
 - **Rangkuman Materi** dalam delapan topik, dengan penjelasan ringkas, 91 butir konsep, dan diagram visual.
 - Visual mencakup wilayah formal/fungsional, prinsip Christaller K=3/K=4/K=7, tiga model struktur kota, tiga dimensi IPM, Industri 4.0 vs Society 5.0, alur penginderaan jauh, alur SIG, posisi silang Indonesia, dan tahapan integrasi ekonomi.
 - Contoh citra satelit nyata dari NASA Earth Observatory untuk perbandingan true colour dan false colour.
-- Tidak membutuhkan database, server, framework, atau API untuk kuis dan rangkuman. Satu gambar referensi NASA dimuat dari situs NASA saat bagian citra dibuka.
+- Peta dunia interaktif pada materi negara maju dan berkembang. Batas negara dapat diklik, dicari berdasarkan nama, dan diwarnai menurut klasifikasi IMF atau kelompok pendapatan World Bank.
+- Panel profil negara menampilkan GDP total, GDP per kapita, jumlah penduduk, dan usia harapan hidup, masing-masing dengan tahun observasinya.
+- Batas negara menggunakan GeoJSON Natural Earth 1:110m dari GeoJSON Atlas (CC0). Indikator statistik diambil langsung dari World Bank Indicators API saat halaman peta dibuka.
+- Tidak membutuhkan database atau server milik sendiri. Peta batas negara, statistik World Bank, dan satu gambar referensi NASA dimuat melalui koneksi internet saat fitur terkait dibuka.
 
 ## Menjalankan di komputer
 
@@ -55,5 +58,7 @@ Lalu buka `http://localhost:8000`.
 - `quiz-data.js`: 40 soal, kunci, dan pembahasan setiap opsi.
 - `buku-saku-data.js`: ringkasan kata kunci, konsep, penjelasan, dan jebakan konsep untuk buku saku.
 - `rangkuman-data.js`: ringkasan konsep dan pokok bahasan per bab untuk halaman Rangkuman Materi.
+- Peta dunia mengambil geometri dari `https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/110m/ne_110m_admin_0_countries.geojson`.
+- Statistik negara menggunakan indikator World Bank: `NY.GDP.MKTP.CD`, `NY.GDP.PCAP.CD`, `SP.POP.TOTL`, dan `SP.DYN.LE00.IN`.
 - `rangkuman-data.js`: ringkasan materi per bab dan pokok bahasan berdasarkan silabus.
 
