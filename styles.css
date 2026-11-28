@@ -112,3 +112,32 @@
 .world-country:focus-visible{outline:none;stroke:#163e30;stroke-width:2.8;filter:brightness(.92)}
 .world-map-svg:focus{outline:none}
 .world-map-svg path.world-country{-webkit-tap-highlight-color:transparent}
+
+
+/* Selected country is highlighted by its actual geographic boundary, never a
+   rectangular browser annotation. Keep the outline visible over all fill colours. */
+.world-country:focus,
+.world-country:focus-visible,
+.world-map-svg:focus{
+  outline:none !important;
+  outline-offset:0 !important;
+  box-shadow:none !important;
+}
+.world-country.selected{
+  stroke:#123d31 !important;
+  stroke-width:2.8 !important;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  paint-order:stroke fill;
+  filter:drop-shadow(0 0 1.4px rgba(255,255,255,.98)) !important;
+  opacity:1 !important;
+}
+.world-country.selected:focus,
+.world-country.selected:focus-visible{
+  outline:none !important;
+  stroke:#123d31 !important;
+  stroke-width:2.8 !important;
+}
+.world-map-svg path.world-country{
+  -webkit-tap-highlight-color:transparent;
+}
