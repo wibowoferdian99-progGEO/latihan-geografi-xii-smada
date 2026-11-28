@@ -431,10 +431,14 @@
       const point=worldMapLocalPoint(event,svg);
       const hit=event.target && event.target.closest ? event.target.closest('path[data-iso]') : null;
       worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point,iso:hit?hit.dataset.iso:null,element:hit});
-      if (svg.setPointerCapture) {
-        try { svg.setPointerCapture(event.pointerId); } catch(_error) {}
-      }
       if (worldMapState.activePointers.size>=2) {
+        // Capture only for a two-finger gesture. A normal tap keeps its native
+        // target so the browser click can still identify the exact country.
+        if (svg.setPointerCapture) {
+          worldMapState.activePointers.forEach(function(_record,pointerId) {
+            try { svg.setPointerCapture(pointerId); } catch(_error) {}
+          });
+        }
         const pair=Array.from(worldMapState.activePointers.values()).slice(0,2);
         const centerX=(pair[0].point.x+pair[1].point.x)/2;
         const centerY=(pair[0].point.y+pair[1].point.y)/2;
@@ -477,6 +481,9 @@
         // Small hand jitter during a tap should not turn a country click into a pan.
         if (!gesture.moved && Math.hypot(clientDx,clientDy)<7) return;
         gesture.moved=true;
+        if (!gesture.captured && svg.setPointerCapture) {
+          try { svg.setPointerCapture(event.pointerId); gesture.captured=true; } catch(_error) {}
+        }
         const dx=record.point.x-gesture.startX, dy=record.point.y-gesture.startY;
         worldMapState.view.x=gesture.originX+dx;
         worldMapState.view.y=gesture.originY+dy;
@@ -538,7 +545,7 @@
     const paths=features.map(function(feature) {
       const iso=mapFeatureIso(feature), nameEn=mapFeatureName(feature), nameId=mapFeatureNameId(feature), d=mapGeometryPath(feature.geometry);
       if (!d) return '';
-      return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(nameId)+'" data-name-en="'+clean(nameEn)+'" d="'+d+'" fill-rule="evenodd" tabindex="0" role="button" aria-label="Pilih '+clean(nameId)+'"><title>'+clean(nameId)+'</title></path>';
+      return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(nameId)+'" data-name-en="'+clean(nameEn)+'" d="'+d+'" fill-rule="evenodd" role="button" aria-label="Pilih '+clean(nameId)+'" style="outline:none"><title>'+clean(nameId)+'</title></path>';
     }).join('');
     svg.innerHTML='<rect x="0" y="0" width="1000" height="500" class="world-ocean"/><g id="world-country-layer" class="world-country-layer">'+paths+'</g>';
     if (!svg.dataset.keyboardBound) {
