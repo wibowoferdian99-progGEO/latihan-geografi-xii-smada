@@ -10,6 +10,8 @@ window.GEO_SUMMARY = [
 ["Wilayah fungsional/nodal","Terbentuk karena hubungan pusat kegiatan dengan wilayah belakangnya, terlihat dari arus orang, barang, jasa, dan informasi."],
 ["Tata ruang","Terdiri atas struktur ruang (pusat permukiman dan jaringan prasarana) serta pola ruang (kawasan lindung dan budi daya)."],
 ["RTRW, RDTR, RTBL","RTRW memberi arahan umum; RDTR merinci pemanfaatan ruang dan zonasi; RTBL memandu tata bangunan dan lingkungan."],
+["Metode klasifikasi wilayah","Tentukan tujuan, pilih indikator (fisik, sosial, ekonomi, administrasi, atau fungsi), tentukan batas, kelompokkan data, lalu evaluasi hasil klasifikasi."],
+["Permasalahan tata ruang","Konflik pemanfaatan lahan, alih fungsi lahan, tumpang tindih izin, ketidaksesuaian kegiatan dengan zonasi, dan lemahnya pengawasan."],
 ["Pembangunan sesuai ruang","Periksa kesesuaian lokasi dengan rencana tata ruang, daya dukung, risiko, dan kepentingan masyarakat."]
 ],
 "visual":"region","visualTitle":"Dua cara melihat sebuah wilayah","visualDesc":"Bandingkan dasar pembentukan wilayah, bukan sekadar nama atau ukuran daerah.",
@@ -25,7 +27,9 @@ window.GEO_SUMMARY = [
 ["Backwash effect","Dampak pengurasan ketika pusat menarik modal, tenaga kerja, dan sumber daya dari daerah pinggiran sehingga ketimpangan dapat meningkat."],
 ["Christaller K=3","Prinsip pasar: susunan pusat pelayanan mengutamakan jangkauan pasar."],
 ["Christaller K=4","Prinsip transportasi: susunan pelayanan mengutamakan efisiensi jaringan transportasi."],
-["Christaller K=7","Prinsip administrasi: wilayah pelayanan disusun agar berada dalam satu kesatuan administrasi."]
+["Christaller K=7","Prinsip administrasi: wilayah pelayanan disusun agar berada dalam satu kesatuan administrasi."],
+["Hierarki pusat pelayanan","Pusat berorde lebih tinggi melayani kebutuhan yang lebih khusus dan memiliki jangkauan lebih luas; pusat kecil melayani kebutuhan sehari-hari."],
+["Threshold dan range","Threshold adalah jumlah minimum konsumen agar layanan dapat bertahan. Range adalah jarak maksimum yang bersedia ditempuh konsumen untuk memperoleh layanan."]
 ],
 "visual":"christaller","visualTitle":"Teori tempat sentral · prinsip K=3, K=4, dan K=7","visualDesc":"Satu sel pusat ditambah bagian dari enam sel tetangga. Pecahan menggambarkan bagian wilayah sekitar yang diperhitungkan oleh satu pusat.",
 "takeaway":"K=3 pasar, K=4 transportasi, K=7 administrasi. Trickle-down menyebarkan manfaat; backwash menyedot sumber daya.",
@@ -41,6 +45,9 @@ window.GEO_SUMMARY = [
 ["Kesehatan","Diukur dengan umur harapan hidup saat lahir."],
 ["Pendidikan","Diukur dengan harapan lama sekolah (HLS) dan rata-rata lama sekolah (RLS)."],
 ["Standar hidup layak","Diukur dengan pengeluaran riil per kapita yang disesuaikan."],
+["Paradigma pembangunan","Bergeser dari fokus pertumbuhan ekonomi semata menuju pembangunan manusia, pemerataan, partisipasi, dan keberlanjutan."],
+["Pendekatan pembangunan","Top-down berangkat dari arahan otoritas di tingkat atas; bottom-up berangkat dari kebutuhan dan aspirasi masyarakat. Keduanya dapat dipadukan."],
+["Indikator pembangunan","Dapat dilihat dari indikator ekonomi, sosial, lingkungan, dan kewilayahan, misalnya PDRB, kemiskinan, pengangguran, IPM, akses layanan, dan kualitas lingkungan."],
 ["Kebahagiaan","Tidak hanya pendapatan, tetapi juga kepuasan hidup, perasaan, makna hidup, kesehatan, relasi sosial, rasa aman, dan lingkungan."]
 ],
 "visual":"ipm","visualTitle":"Tiga dimensi Indeks Pembangunan Manusia (IPM)","visualDesc":"IPM menggabungkan indikator kesehatan, pendidikan, dan standar hidup layak.",
@@ -73,7 +80,13 @@ window.GEO_SUMMARY = [
 ["Desa swasembada","Tahap lebih maju: sarana, lembaga, pendidikan, teknologi, dan kemandirian relatif lebih baik."],
 ["Burgess","Model konsentris: zona kota berkembang melingkar dari CBD."],
 ["Hoyt","Model sektor: fungsi kota membentuk irisan/sektor yang berkembang mengikuti koridor transportasi."],
-["Harris-Ullman","Model inti berganda: kota memiliki beberapa pusat kegiatan, bukan hanya satu CBD."]
+["Harris-Ullman","Model inti berganda: kota memiliki beberapa pusat kegiatan, bukan hanya satu CBD."],
+["Pola permukiman desa","Dapat memusat (mengelompok), memanjang mengikuti jalan/sungai/pantai, atau tersebar mengikuti kondisi lahan dan sumber daya."],
+["Faktor interaksi desa-kota","Komplementaritas (saling melengkapi), transferabilitas (kemudahan perpindahan), dan tidak adanya kesempatan antara yang lebih dekat/menarik."],
+["Model gravitasi","Interaksi cenderung makin kuat jika jumlah penduduk/aktivitas kedua wilayah besar dan makin lemah jika jarak atau hambatan makin besar."],
+["Titik henti Reilly","Memperkirakan batas pengaruh dua pusat berdasarkan ukuran penduduk dan jaraknya. Kota yang lebih besar cenderung memiliki daerah pengaruh lebih luas."],
+["Pemerataan desa-kota","Perkuat jalan dan transportasi, pendidikan, kesehatan, internet, pasar, pengolahan hasil lokal, dan pusat layanan di luar kota besar."],
+["Dampak interaksi","Positif: pasar, akses layanan, teknologi, dan peluang kerja. Negatif: urbanisasi berlebih, kemacetan, kawasan kumuh, alih fungsi lahan, dan ketergantungan desa."]
 ],
 "visual":"urban","visualTitle":"Tiga model struktur keruangan kota","visualDesc":"Perhatikan bentuk pola ruangnya. Ini sering menjadi cara tercepat mengenali teori pada soal bergambar.",
 "takeaway":"Gemeinschaft/paguyuban mengarah ke desa; gesellschaft/patembayan mengarah ke kota. Burgess = lingkaran, Hoyt = sektor, Harris-Ullman = banyak inti.",
@@ -85,6 +98,9 @@ window.GEO_SUMMARY = [
 "points":[
 ["Peta","Representasi permukaan bumi pada bidang datar dengan skala, simbol, orientasi, legenda, dan sumber informasi."],
 ["Skala","Perbandingan jarak pada peta dengan jarak sebenarnya. Samakan satuan sebelum menghitung."],
+["Unsur peta","Judul, skala, legenda, simbol, orientasi, garis koordinat, inset, sumber, dan tahun pembuatan membantu membaca peta."],
+["Peta jaringan transportasi","Jalan dapat dibaca sebagai garis dengan hierarki; simpang sebagai titik; terminal, stasiun, pelabuhan, dan bandara sebagai simpul pelayanan."],
+["Tata guna lahan","Kenali perbedaan permukiman, sawah, perkebunan, hutan, industri, perdagangan, dan kawasan lindung melalui bentuk, pola, tekstur, situs, dan asosiasi."],
 ["Penginderaan jauh","Memperoleh informasi objek tanpa kontak langsung melalui perekaman energi oleh sensor."],
 ["Sensor","Instrumen yang merekam energi pantulan atau pancaran objek."],
 ["Wahana/platform","Kendaraan pembawa sensor, misalnya satelit, pesawat, atau drone. Wahana berbeda dari sensor."],
@@ -92,7 +108,9 @@ window.GEO_SUMMARY = [
 ["Interpretasi citra","Gunakan rona, warna, ukuran, bentuk, pola, tekstur, situs, bayangan, dan asosiasi secara bersama."],
 ["SIG","Sistem untuk input, penyimpanan/pengelolaan, analisis, dan output data geografis."],
 ["Vektor vs raster","Vektor = titik, garis, poligon. Raster = sel/piksel, cocok untuk citra dan data kontinu."],
-["Overlay / buffer / network","Overlay menumpangsusunkan layer; buffer membuat zona jarak; network analysis mengkaji rute dan akses pada jaringan."]
+["Overlay / buffer / network","Overlay menumpangsusunkan layer; buffer membuat zona jarak; network analysis mengkaji rute dan akses pada jaringan."],
+["Analisis SIG untuk kesehatan","Gabungkan lokasi kasus penyakit, kepadatan penduduk, sanitasi, kualitas air/udara, topografi, dan lokasi fasilitas kesehatan untuk melihat pola serta wilayah prioritas."],
+["Analisis potensi wilayah","Tumpangsusunkan kemiringan lereng, tanah, curah hujan, penggunaan lahan, akses jalan, dan kedekatan pasar/fasilitas untuk menilai kesesuaian lokasi."]
 ],
 "visual":"remote-sig","visualTitle":"Bagaimana penginderaan jauh dan SIG bekerja?","visualDesc":"Sensor bukan wahana. Sensor adalah alat perekam, wahana adalah platform yang membawanya.",
 "takeaway":"Wahana membawa sensor. Penginderaan jauh merekam energi objek. SIG mengolah data lokasi: input → kelola → analisis → output. Vektor = titik/garis/poligon; raster = piksel.",
@@ -104,9 +122,15 @@ window.GEO_SUMMARY = [
 "points":[
 ["Bilateral","Kerja sama antara dua negara."],
 ["Multilateral","Kerja sama yang melibatkan lebih dari dua negara, sering melalui forum atau organisasi bersama."],
+["Trilateral","Kerja sama yang melibatkan tiga negara."],
+["ASEAN","Organisasi kerja sama negara-negara Asia Tenggara di bidang ekonomi, sosial-budaya, politik, dan keamanan."],
+["APEC","Forum kerja sama ekonomi Asia Pasifik."],
 ["Regional","Kerja sama berdasarkan kawasan tertentu, misalnya ASEAN di Asia Tenggara dan APEC di Asia Pasifik."],
+["Regionalisasi","Pengelompokan wilayah dunia berdasarkan kedekatan geografis, kesamaan karakter, atau kepentingan bersama; dapat menjadi dasar pembentukan kerja sama kawasan."],
 ["WTO","Forum dan kerangka aturan perdagangan multilateral dunia."],
 ["Geopolitik","Pengaruh letak, kondisi geografis, sumber daya, dan kekuatan wilayah terhadap strategi serta kepentingan negara."],
+["Posisi silang Indonesia","Di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik; strategis bagi pelayaran, perdagangan, diplomasi, dan kerja sama maritim."],
+["Kepentingan nasional","Kerja sama perlu memberi manfaat bagi rakyat, menjaga kedaulatan, memperkuat kapasitas nasional, dan tidak mengabaikan integritas wilayah."],
 ["Ketahanan nasional","Kemampuan bangsa menghadapi tantangan dan ancaman dalam berbagai bidang, dengan menjaga kedaulatan dan keutuhan wilayah."],
 ["Peluang posisi silang","Perdagangan, pelayaran, diplomasi, investasi, dan kerja sama maritim."],
 ["Risiko posisi strategis","Penyelundupan, konflik kepentingan, tekanan geopolitik, illegal fishing, serta tantangan pengawasan perbatasan."]
