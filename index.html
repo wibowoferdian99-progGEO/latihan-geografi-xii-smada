@@ -12,7 +12,7 @@
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="GeoReady beranda"><span class="brand-mark">G</span><span>Geo<span class="brand-light">Ready</span></span></a>
-    <div class="top-actions"><button id="top-guide-btn" class="top-guide-link" type="button">Buku Saku <span aria-hidden="true">↗</span></button><div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div></div>
+    <div class="top-actions"><button id="top-guide-btn" class="top-guide-link" type="button">Buku Saku</button><button id="top-summary-btn" class="top-guide-link" type="button">Rangkuman Materi</button><div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div></div>
   </header>
 
   <main class="shell">
@@ -36,6 +36,7 @@
           <input id="student-name" class="name-input" type="text" maxlength="50" placeholder="Masukkan nama..." autocomplete="name">
           <button id="start-btn" class="btn btn-primary btn-wide">Mulai mengerjakan <span aria-hidden="true">→</span></button>
           <button id="guide-btn" class="btn btn-guide btn-wide" type="button"><span aria-hidden="true">▤</span> Buka Buku Saku Geografi</button>
+          <button id="summary-btn" class="btn btn-summary btn-wide" type="button"><span aria-hidden="true">◫</span> Pelajari Rangkuman Materi</button>
           <div class="privacy-note"><span>⌑</span> Progres tersimpan di perangkat ini, bukan dikirim ke server.</div>
         </div>
       </div>
@@ -75,10 +76,36 @@
       <div class="guide-footer-note"><b>Catatan belajar:</b> kata kunci membantu mengenali konsep, bukan menggantikan membaca konteks soal. Satu istilah dapat muncul dalam konteks berbeda. Perhatikan kalimat sebelum memilih jawaban.</div>
     </section>
 
+    <section id="summary-screen" class="summary-screen hidden" aria-label="Rangkuman Materi Geografi">
+      <div class="summary-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> PANDUAN KONSEP · KELAS XII</div>
+          <h1>Rangkuman <em>Materi.</em></h1>
+          <p class="summary-lead">Pahami konsep inti melalui penjelasan singkat, diagram, dan contoh visual. Gunakan pencarian untuk menemukan topik yang sedang dipelajari.</p>
+        </div>
+        <div class="summary-heading-actions">
+          <button id="summary-back-btn" class="btn btn-outline" type="button">← Kembali</button>
+          <button id="summary-practice-btn" class="btn btn-primary" type="button">Ke latihan soal →</button>
+        </div>
+      </div>
+      <div class="summary-search-card">
+        <label for="summary-search" class="field-label">Cari topik atau istilah</label>
+        <div class="summary-search-wrap"><span aria-hidden="true">⌕</span><input id="summary-search" type="search" placeholder="Contoh: Christaller, IPM, SIG, interpretasi citra..." autocomplete="off"></div>
+        <div class="summary-search-help">Rangkuman memuat konsep, hubungan antarmateri, dan visual skematis. Beberapa ilustrasi bukan peta atau citra satelit asli.</div>
+      </div>
+      <div class="summary-materials">
+        <div class="guide-section-head"><div><div class="card-kicker">PETA MATERI</div><h2>Jelajahi rangkuman</h2></div><span id="summary-count" class="guide-result-count"></span></div>
+        <div id="summary-categories" class="summary-categories"></div>
+        <div id="summary-sections" class="summary-sections"></div>
+        <div id="summary-empty" class="guide-empty hidden">Topik tidak ditemukan. Coba kata kunci lain atau pilih Semua Materi.</div>
+      </div>
+      <div class="summary-method-note"><b>Cara belajar:</b> baca penjelasan singkat, amati diagram, lalu tutup rangkuman dan coba jelaskan kembali konsep dengan kata-katamu sendiri. Setelah itu, uji pemahaman lewat latihan soal.</div>
+    </section>
+
     <section id="quiz-screen" class="quiz-screen hidden" aria-label="Area kuis">
       <div class="quiz-heading">
         <div><div class="eyebrow"><span class="eyebrow-line"></span> LATIHAN BERLANGSUNG</div><h2>Asesmen Geografi <span>Kelas XII</span></h2></div>
-        <div class="quiz-heading-actions"><button id="quiz-guide-btn" class="btn btn-guide-small" type="button">Buku Saku</button><button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button></div>
+        <div class="quiz-heading-actions"><button id="quiz-guide-btn" class="btn btn-guide-small" type="button">Buku Saku</button><button id="quiz-summary-btn" class="btn btn-summary-small" type="button">Rangkuman</button><button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button></div>
       </div>
       <div class="progress-wrap">
         <div class="progress-label"><span id="progress-text">Soal 1 dari 40</span><span id="answered-text">0 terjawab</span></div>
@@ -128,6 +155,7 @@
   </main>
   <script src="quiz-data.js"></script>
   <script src="buku-saku-data.js"></script>
+  <script src="rangkuman-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
