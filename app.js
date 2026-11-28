@@ -144,7 +144,296 @@
   }
   function renderTradeVisual() {
     const steps=[{x:8,y:130,w:145,h:60,n:'1 · FTA',d:'Tarif internal turun',c:'#eaf2e8',tc:'#285941'},{x:171,y:100,w:145,h:90,n:'2 · Customs Union',d:'+ tarif eksternal bersama',c:'#e6edf4',tc:'#405d83'},{x:334,y:70,w:145,h:120,n:'3 · Pasar Bersama',d:'+ mobilitas faktor produksi',c:'#f4eddf',tc:'#8a6838'},{x:497,y:40,w:145,h:150,n:'4 · Uni Ekonomi',d:'+ koordinasi kebijakan',c:'#dcebe4',tc:'#285941'}];
-    return `<div class="summary-visual-card"><h4>Tahapan integrasi ekonomi · semakin dalam ke kanan</h4><svg viewBox="0 0 650 220" role="img" aria-label="FTA, customs union, common market, economic union"><g font-family="Arial,sans-serif">${steps.map(s=>`<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="10" fill="${s.c}" stroke="#d8e2d8"/><text x="${s.x+s.w/2}" y="${s.y+25}" text-anchor="middle" font-size="11" font-weight="700" fill="${s.tc}">${s.n}</text><text x="${s.x+s.w/2}" y="${s.y+46}" text-anchor="middle" font-size="9" fill="#64756a">${s.d}</text>`).join('')}<path d="M153 171 H166 M316 150 H329 M479 130 H492" stroke="#789984" stroke-width="2"/><text x="10" y="17" font-size="9" fill="#7b8d82">LINGKUP INTEGRASI MAKIN LUAS →</text></g></svg><p>FTA mengurangi hambatan internal; customs union menambah tarif eksternal bersama; pasar bersama membuka mobilitas faktor produksi; uni ekonomi menambah koordinasi kebijakan ekonomi.</p></div>`;
+    return `<div class="summary-visual-card"><h4>Tahapan integrasi ekonomi · semakin dalam ke kanan</h4><svg viewBox="0 0 650 220" role="img" aria-label="FTA, customs union, common market, economic union"><g font-family="Arial,sans-serif">${steps.map(s=>`<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="10" fill="${s.c}" stroke="#d8e2d8"/><text x="${s.x+s.w/2}" y="${s.y+25}" text-anchor="middle" font-size="11" font-weight="700" fill="${s.tc}">${s.n}</text><text x="${s.x+s.w/2}" y="${s.y+46}" text-anchor="middle" font-size="9" fill="#64756a">${s.d}</text>`).join('')}<path d="M153 171 H166 M316 150 H329 M479 130 H492" stroke="#789984" stroke-width="2"/><text x="10" y="17" font-size="9" fill="#7b8d82">LINGKUP INTEGRASI MAKIN LUAS →</text></g></svg><p>FTA mengurangi hambatan internal; customs union menambah tarif eksternal bersama; pasar bersama membuka mobilitas faktor produksi; uni ekonomi menambah koordinasi kebijakan ekonomi.</p></div>
+      <div class="world-map-module">
+        <div class="world-map-heading"><div><h4>Peta Dunia · Negara Maju dan Berkembang</h4><p>Klik negara untuk melihat kelompok ekonomi, GDP, GDP per kapita, populasi, dan usia harapan hidup.</p></div><span class="world-map-badge">PETA INTERAKTIF</span></div>
+        <div class="world-map-controls">
+          <label class="world-control-label" for="world-map-layer">Warna peta berdasarkan</label>
+          <select id="world-map-layer" class="world-map-select">
+            <option value="imf">Klasifikasi IMF: Advanced / Emerging & Developing</option>
+            <option value="wb">Kelompok pendapatan World Bank</option>
+          </select>
+          <label class="world-control-label" for="world-country-search">Cari negara</label>
+          <input id="world-country-search" class="world-map-search" type="search" list="world-country-options" placeholder="Misalnya: Germany, Indonesia, Japan..." autocomplete="off">
+          <datalist id="world-country-options"></datalist>
+        </div>
+        <div class="world-map-layout">
+          <div class="world-map-stage">
+            <div id="world-map-loading" class="world-map-loading">Memuat batas negara dunia...</div>
+            <svg id="world-map-svg" class="world-map-svg" viewBox="0 0 1000 500" role="img" aria-label="Peta dunia interaktif dengan batas negara. Klik negara untuk melihat informasi."></svg>
+            <div id="world-map-status" class="world-map-status">Menyiapkan peta dan data statistik...</div>
+          </div>
+          <aside id="world-country-panel" class="world-country-panel">
+            <div class="world-country-empty"><span class="world-country-globe">◎</span><b>Pilih sebuah negara</b><p>Pilih langsung pada peta atau gunakan kolom pencarian.</p></div>
+          </aside>
+        </div>
+        <div id="world-map-legend" class="world-map-legend"></div>
+        <div class="world-map-notes">
+          <p><b>Cara membaca:</b> kelompok IMF membedakan advanced economies dan emerging market and developing economies. Kelompok pendapatan World Bank membagi negara menjadi high, upper-middle, lower-middle, dan low income. Keduanya bukan klasifikasi yang sama.</p>
+          <p><b>Catatan indikator:</b> GDP dan GDP per kapita menggunakan US$ harga berlaku (current US$), bukan PPP. Setiap indikator menampilkan tahun terbaru yang tersedia, sehingga tahunnya dapat berbeda antarindikator dan antarnegara. GDP per kapita adalah rata-rata output per penduduk, bukan ukuran pemerataan atau pendapatan median.</p>
+          <p class="world-map-attribution">Batas negara: Natural Earth, GeoJSON Atlas (CC0). Statistik: World Bank, World Development Indicators. Klasifikasi advanced/emerging: IMF World Economic Outlook, daftar kelompok negara yang diperiksa untuk April 2026. Batas wilayah mengikuti dataset peta dan tidak dimaksudkan untuk menyatakan posisi atas sengketa batas.</p>
+          <div class="world-map-source-links"><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank Open Data</a><a href="https://www.imf.org/en/Publications/WEO" target="_blank" rel="noopener noreferrer">IMF World Economic Outlook</a><a href="https://github.com/BenPortner/geojson-atlas" target="_blank" rel="noopener noreferrer">Natural Earth GeoJSON</a></div>
+        </div>
+      </div>`;
+  }
+  const WORLD_GEOJSON_URL = 'https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/110m/ne_110m_admin_0_countries.geojson';
+  const WORLD_BANK_API = 'https://api.worldbank.org/v2';
+  const WORLD_INDICATORS = {
+    gdp: 'NY.GDP.MKTP.CD',
+    gdpPerCapita: 'NY.GDP.PCAP.CD',
+    population: 'SP.POP.TOTL',
+    life: 'SP.DYN.LE00.IN'
+  };
+  const IMF_ADVANCED = new Set('AND AUS AUT BEL CAN HRV CYP CZE DNK EST FIN FRA DEU GRC HKG ISL IRL ISR ITA JPN KOR LVA LIE LTU LUX MAC MLT NLD NZL NOR PRT PRI SMR SGP SVK SVN ESP SWE CHE TWN GBR USA'.split(' '));
+  const IMF_NOT_MONITORED = new Set(['CUB','PRK']);
+  const WB_CODE_ALIASES = {KOS:'XKX',KSV:'XKX'};
+  const worldMapState = {
+    geojson:null, geoPromise:null, data:null, dataPromise:null,
+    selectedIso:'DEU', layer:'imf', features:[], dataError:false
+  };
+  function worldFetchJson(url) {
+    return fetch(url).then(function(response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    });
+  }
+  function wbRows(payload) {
+    return Array.isArray(payload) && Array.isArray(payload[1]) ? payload[1] : [];
+  }
+  function loadWorldBankStatistics() {
+    if (worldMapState.dataPromise) return worldMapState.dataPromise;
+    worldMapState.dataPromise = Promise.all([
+      worldFetchJson(WORLD_BANK_API + '/country?format=json&per_page=400'),
+      worldFetchJson(WORLD_BANK_API + '/country/all/indicator/' + WORLD_INDICATORS.gdp + '?format=json&mrnev=1&per_page=1000'),
+      worldFetchJson(WORLD_BANK_API + '/country/all/indicator/' + WORLD_INDICATORS.gdpPerCapita + '?format=json&mrnev=1&per_page=1000'),
+      worldFetchJson(WORLD_BANK_API + '/country/all/indicator/' + WORLD_INDICATORS.population + '?format=json&mrnev=1&per_page=1000'),
+      worldFetchJson(WORLD_BANK_API + '/country/all/indicator/' + WORLD_INDICATORS.life + '?format=json&mrnev=1&per_page=1000')
+    ]).then(function(responses) {
+      const metadata = wbRows(responses[0]).filter(function(c) {
+        return c && c.id && c.region && c.region.id !== 'NA';
+      });
+      const countries = {};
+      metadata.forEach(function(c) { countries[c.id] = c; });
+      const metrics = {};
+      const metricNames = ['gdp','gdpPerCapita','population','life'];
+      metricNames.forEach(function(name,i) {
+        wbRows(responses[i+1]).forEach(function(row) {
+          const code = row && row.countryiso3code;
+          if (!code || row.value === null || row.value === undefined) return;
+          if (!metrics[code]) metrics[code] = {};
+          metrics[code][name] = {value:Number(row.value),year:String(row.date || '')};
+        });
+      });
+      worldMapState.data = {countries:countries,metrics:metrics};
+      worldMapState.dataError = false;
+      return worldMapState.data;
+    }).catch(function(error) {
+      worldMapState.dataError = true;
+      worldMapState.data = {countries:{},metrics:{}};
+      throw error;
+    });
+    return worldMapState.dataPromise;
+  }
+  function mapFeatureIso(feature) {
+    const p = feature.properties || {};
+    const code = p.ADM0_A3 && p.ADM0_A3 !== '-99' ? p.ADM0_A3 : (p.ISO_A3_EH && p.ISO_A3_EH !== '-99' ? p.ISO_A3_EH : p.ISO_A3);
+    return String(code || '').toUpperCase();
+  }
+  function mapFeatureName(feature) {
+    const p=feature.properties || {};
+    return p.ADMIN || p.NAME_EN || p.NAME || 'Wilayah tidak diketahui';
+  }
+  function mapProjection(point) {
+    const lon=Math.max(-180,Math.min(180,Number(point[0])));
+    const lat=Math.max(-89.5,Math.min(89.5,Number(point[1])));
+    return [((lon+180)/360)*1000,((90-lat)/180)*500];
+  }
+  function mapRingPath(ring) {
+    if (!Array.isArray(ring) || !ring.length) return '';
+    let d='';
+    ring.forEach(function(point,i) {
+      const xy=mapProjection(point);
+      d+=(i===0?'M':'L')+xy[0].toFixed(1)+','+xy[1].toFixed(1);
+    });
+    return d+'Z';
+  }
+  function mapGeometryPath(geometry) {
+    if (!geometry) return '';
+    let polygons=[];
+    if (geometry.type==='Polygon') polygons=[geometry.coordinates];
+    else if (geometry.type==='MultiPolygon') polygons=geometry.coordinates;
+    else return '';
+    return polygons.map(function(poly) {
+      return poly.map(mapRingPath).join('');
+    }).join('');
+  }
+  function getWorldBankCode(iso) {
+    return WB_CODE_ALIASES[iso] || iso;
+  }
+  function worldIncomeClass(iso) {
+    const meta=worldMapState.data && worldMapState.data.countries[getWorldBankCode(iso)];
+    const code=meta && meta.incomeLevel ? meta.incomeLevel.id : '';
+    if (code==='HIC') return 'wb-high';
+    if (code==='UMC') return 'wb-upper';
+    if (code==='LMC') return 'wb-lower';
+    if (code==='LIC') return 'wb-low';
+    return 'unclassified';
+  }
+  function worldMapClass(iso) {
+    if (worldMapState.layer==='imf') {
+      if (IMF_ADVANCED.has(iso)) return 'imf-advanced';
+      if (IMF_NOT_MONITORED.has(iso)) return 'unclassified';
+      return 'imf-emerging';
+    }
+    return worldIncomeClass(iso);
+  }
+  function worldMapLegend() {
+    const box=$('world-map-legend');
+    if (!box) return;
+    const items=worldMapState.layer==='imf'
+      ? [['imf-advanced','Advanced economy (IMF)'],['imf-emerging','Emerging & developing (IMF)'],['unclassified','Tidak diklasifikasikan']]
+      : [['wb-high','High income'],['wb-upper','Upper-middle income'],['wb-lower','Lower-middle income'],['wb-low','Low income'],['unclassified','Data tidak tersedia']];
+    box.innerHTML=items.map(function(item) {
+      return '<span class="world-legend-item"><i class="world-swatch '+item[0]+'"></i>'+item[1]+'</span>';
+    }).join('');
+  }
+  function drawWorldMap() {
+    const svg=$('world-map-svg');
+    if (!svg || !worldMapState.geojson) return;
+    const features=(worldMapState.geojson.features || []).filter(function(f) {
+      return f && f.geometry && mapFeatureName(f)!=='Antarctica';
+    });
+    worldMapState.features=features;
+    const paths=features.map(function(feature) {
+      const iso=mapFeatureIso(feature), name=mapFeatureName(feature), d=mapGeometryPath(feature.geometry);
+      if (!d) return '';
+      return '<path class="world-country '+worldMapClass(iso)+'" data-iso="'+clean(iso)+'" data-name="'+clean(name)+'" d="'+d+'" fill-rule="evenodd" tabindex="0" role="button" aria-label="Pilih '+clean(name)+'"><title>'+clean(name)+'</title></path>';
+    }).join('');
+    svg.innerHTML='<rect x="0" y="0" width="1000" height="500" class="world-ocean"/><g class="world-country-layer">'+paths+'</g>';
+    if (!svg.dataset.bound) {
+      svg.addEventListener('click',function(event) {
+        const target=event.target.closest('path[data-iso]');
+        if (target) selectWorldCountry(target.dataset.iso);
+      });
+      svg.addEventListener('keydown',function(event) {
+        const target=event.target.closest('path[data-iso]');
+        if (target && (event.key==='Enter' || event.key===' ')) {
+          event.preventDefault(); selectWorldCountry(target.dataset.iso);
+        }
+      });
+      svg.dataset.bound='1';
+    }
+    const loading=$('world-map-loading');
+    if (loading) loading.classList.add('hidden');
+    const status=$('world-map-status');
+    if (status) status.textContent=worldMapState.data ? 'Klik salah satu batas negara untuk membuka profil dan indikatornya.' : 'Batas negara siap. Sedang memuat statistik World Bank...';
+    worldMapLegend();
+    const options=$('world-country-options');
+    if (options) options.innerHTML=features.map(function(feature) {
+      return '<option value="'+clean(mapFeatureName(feature))+'"></option>';
+    }).join('');
+    updateWorldMapColours();
+    if (!worldMapState.selectedIso && features.some(function(f){return mapFeatureIso(f)==='DEU';})) {
+      worldMapState.selectedIso='DEU';
+    }
+    if (worldMapState.selectedIso) renderWorldCountryPanel(worldMapState.selectedIso);
+  }
+  function updateWorldMapColours() {
+    const svg=$('world-map-svg');
+    if (!svg) return;
+    svg.querySelectorAll('path[data-iso]').forEach(function(path) {
+      const iso=path.dataset.iso;
+      const base='world-country '+worldMapClass(iso);
+      path.setAttribute('class',base+(iso===worldMapState.selectedIso?' selected':''));
+    });
+  }
+  function selectWorldCountry(iso) {
+    worldMapState.selectedIso=iso;
+    updateWorldMapColours();
+    renderWorldCountryPanel(iso);
+  }
+  function formatWorldNumber(value,kind) {
+    if (value===null || value===undefined || !Number.isFinite(Number(value))) return 'Belum tersedia';
+    const n=Number(value);
+    if (kind==='money-total') return 'US$ '+new Intl.NumberFormat('id-ID',{notation:'compact',maximumFractionDigits:2}).format(n);
+    if (kind==='money-pc') return 'US$ '+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(n);
+    if (kind==='population') return new Intl.NumberFormat('id-ID',{notation:'compact',maximumFractionDigits:2}).format(n)+' jiwa';
+    if (kind==='life') return new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format(n)+' tahun';
+    return String(value);
+  }
+  function worldMetricCard(label,metric,kind) {
+    if (!metric) return '<div class="world-metric-card"><span>'+label+'</span><b>Belum tersedia</b><small>Tidak ada observasi terbaru pada sumber.</small></div>';
+    return '<div class="world-metric-card"><span>'+label+'</span><b>'+formatWorldNumber(metric.value,kind)+'</b><small>Tahun data: '+clean(metric.year)+'</small></div>';
+  }
+  function renderWorldCountryPanel(iso) {
+    const panel=$('world-country-panel');
+    if (!panel) return;
+    const feature=worldMapState.features.find(function(f){return mapFeatureIso(f)===iso;});
+    if (!feature) return;
+    const name=mapFeatureName(feature);
+    const wbCode=getWorldBankCode(iso);
+    const meta=worldMapState.data && worldMapState.data.countries[wbCode];
+    const metrics=worldMapState.data && worldMapState.data.metrics[wbCode] || {};
+    const imf=IMF_ADVANCED.has(iso) ? 'Advanced economy' : (IMF_NOT_MONITORED.has(iso) ? 'Tidak masuk klasifikasi IMF' : 'Emerging market & developing economy');
+    const income=meta && meta.incomeLevel && meta.incomeLevel.value ? meta.incomeLevel.value : 'Data klasifikasi pendapatan belum tersedia';
+    const region=meta && meta.region && meta.region.value ? meta.region.value : (feature.properties && feature.properties.CONTINENT) || 'Tidak tersedia';
+    const dataLoading=!worldMapState.data && !worldMapState.dataError;
+    const warning=worldMapState.dataError ? 'Data World Bank belum berhasil dimuat. Periksa koneksi internet, lalu muat ulang halaman.' : (dataLoading ? 'Sedang mengambil indikator terbaru dari World Bank...' : '');
+    panel.innerHTML='<div class="world-panel-kicker">PROFIL NEGARA</div><h5>'+clean(name)+'</h5><div class="world-panel-meta"><span>'+clean(iso)+'</span><span>'+clean(region)+'</span></div><div class="world-classification-row"><div><small>Klasifikasi IMF</small><b>'+clean(imf)+'</b></div><div><small>Kelompok pendapatan World Bank</small><b>'+clean(income)+'</b></div></div>'+(warning?'<div class="world-data-warning">'+clean(warning)+'</div>':'')+'<div class="world-metric-grid">'+worldMetricCard('GDP total',metrics.gdp,'money-total')+worldMetricCard('GDP per kapita',metrics.gdpPerCapita,'money-pc')+worldMetricCard('Jumlah penduduk',metrics.population,'population')+worldMetricCard('Usia harapan hidup',metrics.life,'life')+'</div><div class="world-panel-note">GDP dan GDP per kapita dinyatakan dalam US$ harga berlaku. Angka per kapita adalah rata-rata ekonomi per penduduk, bukan median pendapatan atau ukuran pemerataan.</div>';
+  }
+  function initWorldMap() {
+    const svg=$('world-map-svg');
+    if (!svg) return;
+    const layer=$('world-map-layer');
+    if (layer) {
+      layer.value=worldMapState.layer;
+      layer.addEventListener('change',function() {
+        worldMapState.layer=layer.value;
+        worldMapLegend(); updateWorldMapColours();
+      });
+    }
+    const search=$('world-country-search');
+    if (search) {
+      search.addEventListener('keydown',function(event) {
+        if (event.key!=='Enter') return;
+        event.preventDefault();
+        const query=search.value.trim().toLocaleLowerCase();
+        const found=worldMapState.features.find(function(f) {
+          const name=mapFeatureName(f).toLocaleLowerCase();
+          const iso=mapFeatureIso(f).toLocaleLowerCase();
+          return name===query || iso===query || name.indexOf(query)===0 || name.indexOf(query)>=0;
+        });
+        if (found) selectWorldCountry(mapFeatureIso(found));
+        else {
+          const status=$('world-map-status');
+          if (status) status.textContent='Negara tidak ditemukan. Coba nama resmi bahasa Inggris atau kode ISO tiga huruf.';
+        }
+      });
+    }
+    if (!worldMapState.geoPromise) {
+      worldMapState.geoPromise=worldFetchJson(WORLD_GEOJSON_URL).then(function(data) {
+        worldMapState.geojson=data; drawWorldMap(); return data;
+      }).catch(function(error) {
+        const status=$('world-map-status');
+        if (status) status.textContent='Peta tidak dapat dimuat: '+error.message+'. Muat ulang halaman setelah koneksi tersedia.';
+        const loading=$('world-map-loading');
+        if (loading) loading.classList.add('hidden');
+        throw error;
+      });
+    } else if (worldMapState.geojson) drawWorldMap();
+    if (!worldMapState.dataPromise) {
+      loadWorldBankStatistics().then(function() {
+        drawWorldMap();
+      }).catch(function() {
+        const status=$('world-map-status');
+        if (status) status.textContent='Batas negara tersedia, tetapi data statistik World Bank belum dapat diambil.';
+        if (worldMapState.selectedIso) renderWorldCountryPanel(worldMapState.selectedIso);
+      });
+    } else if (worldMapState.data) {
+      drawWorldMap();
+    } else if (worldMapState.selectedIso) {
+      renderWorldCountryPanel(worldMapState.selectedIso);
+    }
   }
   function summaryVisual(type) {
     const views={region:renderRegionVisual,christaller:renderKVisual,ipm:renderIPMVisual,industry:renderIndustryVisual,urban:renderUrbanVisual,'remote-sig':renderRemoteVisual,indonesia:renderIndonesiaVisual,trade:renderTradeVisual};
@@ -175,6 +464,7 @@
         <div class="summary-caution"><b>Perhatikan:</b> ${clean(t.caution)}</div>
       </article>`;
     }).join('');
+    if (matched.some(function(t){return t.id==='global-market';})) initWorldMap();
   }
   const state = {index: 0, answers: Array(questions.length).fill(null), submitted: Array(questions.length).fill(false), name: ''};
   const storageKey = 'geoready-xii-progress-v1';
