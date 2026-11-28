@@ -14,7 +14,10 @@ Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas
 - **Rangkuman Materi** dengan penjelasan konsep inti dan diagram visual: wilayah formal/fungsional, K=3/K=4/K=7 Christaller, IPM, Industri 4.0 vs Society 5.0, model struktur kota, penginderaan jauh, alur SIG, contoh interpretasi citra, posisi silang Indonesia, dan integrasi ekonomi.
 - Pencarian kata kunci, filter bab, dan chip "ingat cepat" yang dapat diklik.
 - Buku Saku dapat dibuka dari halaman utama maupun saat siswa mengerjakan kuis.
-- Tidak membutuhkan database, server, framework, atau API eksternal.
+- **Rangkuman Materi** dalam delapan topik, dengan penjelasan ringkas, 91 butir konsep, dan diagram visual.
+- Visual mencakup wilayah formal/fungsional, prinsip Christaller K=3/K=4/K=7, tiga model struktur kota, tiga dimensi IPM, Industri 4.0 vs Society 5.0, alur penginderaan jauh, alur SIG, posisi silang Indonesia, dan tahapan integrasi ekonomi.
+- Contoh citra satelit nyata dari NASA Earth Observatory untuk perbandingan true colour dan false colour.
+- Tidak membutuhkan database, server, framework, atau API untuk kuis dan rangkuman. Satu gambar referensi NASA dimuat dari situs NASA saat bagian citra dibuka.
 
 ## Menjalankan di komputer
 
@@ -41,7 +44,7 @@ Lalu buka `http://localhost:8000`.
 - Progress tersimpan hanya pada browser/perangkat yang sama melalui `localStorage`. Menghapus data browser dapat menghapus progress.
 - Tutor tidak dapat melihat rekap jawaban seluruh siswa secara terpusat. Untuk mengumpulkan hasil kelas, diperlukan backend atau integrasi formulir/database terpisah.
 - Penilaian memberi 1 poin jika jawaban satu soal tepat seluruhnya. Untuk pilihan ganda kompleks, siswa harus memilih seluruh kunci yang benar dan tidak memilih opsi yang salah. Tidak ada nilai parsial.
-- Website tidak memuat pustaka JavaScript, API, gambar, atau font eksternal.
+- Website tidak memuat pustaka JavaScript, framework, API, atau font eksternal. Satu contoh citra satelit dimuat dari NASA Earth Observatory dan memerlukan koneksi internet.
 - Buku Saku disusun dari cakupan silabus Geografi Kelas XII Semester 1 dan pola materi pada soal persiapan SAS yang diberikan. Sejumlah istilah pendukung dan penjelasan ringkas dipakai untuk membantu mengingat konsep. Kata kunci adalah petunjuk belajar, bukan rumus bahwa sebuah istilah selalu menghasilkan satu jawaban. Tetap baca konteks soal dan ikuti penekanan guru/buku teks yang digunakan di kelas.
 
 ## Struktur file
@@ -51,5 +54,6 @@ Lalu buka `http://localhost:8000`.
 - `app.js`: logika kuis, penilaian, navigasi, dan penyimpanan lokal.
 - `quiz-data.js`: 40 soal, kunci, dan pembahasan setiap opsi.
 - `buku-saku-data.js`: ringkasan kata kunci, konsep, penjelasan, dan jebakan konsep untuk buku saku.
+- `rangkuman-data.js`: ringkasan konsep dan pokok bahasan per bab untuk halaman Rangkuman Materi.
 - `rangkuman-data.js`: ringkasan materi per bab dan pokok bahasan berdasarkan silabus.
 
