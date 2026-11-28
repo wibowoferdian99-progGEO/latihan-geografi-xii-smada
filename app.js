@@ -150,8 +150,8 @@
         <div class="world-map-controls">
           <label class="world-control-label" for="world-map-layer">Warna peta berdasarkan</label>
           <select id="world-map-layer" class="world-map-select">
-            <option value="imf">Klasifikasi IMF: Advanced / Emerging & Developing</option>
-            <option value="wb">Kelompok pendapatan World Bank</option>
+            <option value="imf">Klasifikasi IMF: Negara Maju / Negara Berkembang</option>
+            <option value="wb">Kelompok pendapatan Bank Dunia</option>
           </select>
           <label class="world-control-label" for="world-country-search">Cari negara</label>
           <input id="world-country-search" class="world-map-search" type="search" list="world-country-options" placeholder="Misalnya: Jerman, Indonesia, Jepang..." autocomplete="off">
