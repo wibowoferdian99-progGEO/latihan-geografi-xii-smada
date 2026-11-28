@@ -105,3 +105,10 @@
  .world-map-svg{min-height:0;max-height:none}
  .world-map-status{font-size:9px;padding:9px 10px}
 }
+
+/* Remove the browser's rectangular SVG focus annotation on clicked countries.
+   Keyboard focus remains visible through a country-shaped stroke. */
+.world-country:focus{outline:none}
+.world-country:focus-visible{outline:none;stroke:#163e30;stroke-width:2.8;filter:brightness(.92)}
+.world-map-svg:focus{outline:none}
+.world-map-svg path.world-country{-webkit-tap-highlight-color:transparent}
