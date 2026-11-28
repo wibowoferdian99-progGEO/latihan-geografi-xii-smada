@@ -17,7 +17,7 @@ Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas
 - **Rangkuman Materi** dalam delapan topik, dengan penjelasan ringkas, 91 butir konsep, dan diagram visual.
 - Visual mencakup wilayah formal/fungsional, prinsip Christaller K=3/K=4/K=7, tiga model struktur kota, tiga dimensi IPM, Industri 4.0 vs Society 5.0, alur penginderaan jauh, alur SIG, posisi silang Indonesia, dan tahapan integrasi ekonomi.
 - Contoh citra satelit nyata dari NASA Earth Observatory untuk perbandingan true colour dan false colour.
-- Peta dunia interaktif pada materi negara maju dan berkembang. Batas negara dapat diklik, dicari berdasarkan nama, dan diwarnai menurut klasifikasi IMF atau kelompok pendapatan World Bank.
+- Peta dunia interaktif pada materi negara maju dan berkembang. Batas negara dapat diklik, dicari memakai nama Indonesia maupun nama internasional, serta diwarnai menurut klasifikasi IMF atau kelompok pendapatan Bank Dunia. Nama negara dan label peta ditampilkan dalam bahasa Indonesia dengan kode ISO sebagai pengenal data.
 - Panel profil negara menampilkan GDP total, GDP per kapita, jumlah penduduk, dan usia harapan hidup, masing-masing dengan tahun observasinya.
 - Batas negara menggunakan GeoJSON Natural Earth 1:110m dari GeoJSON Atlas (CC0). Indikator statistik diambil langsung dari World Bank Indicators API saat halaman peta dibuka.
 - Tidak membutuhkan database atau server milik sendiri. Peta batas negara, statistik World Bank, dan satu gambar referensi NASA dimuat melalui koneksi internet saat fitur terkait dibuka.
