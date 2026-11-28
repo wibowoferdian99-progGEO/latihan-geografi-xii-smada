@@ -68,12 +68,17 @@
     return `<polygon points="${hexPolygon(cx,cy,r)}" fill="${fill}" stroke="#fff" stroke-width="2"/><text x="${cx}" y="${cy+3}" fill="#355b46" text-anchor="middle" font-size="9" font-weight="700">${label}</text>`;
   }
   function renderKVisual() {
-    const settings=[{k:3,label:'Prinsip pasar',part:'⅓',formula:'1 + 6 × ⅓ = 3',color:'#d7e8d8'},{k:4,label:'Prinsip transportasi',part:'½',formula:'1 + 6 × ½ = 4',color:'#dce7f2'},{k:7,label:'Prinsip administrasi',part:'1',formula:'1 + 6 × 1 = 7',color:'#efe2ca'}];
+    const settings=[
+      {k:3,label:'Prinsip pasar',part:'⅓',formula:'1 + 6 × ⅓ = 3',color:'#d7e8d8',why:'Pusat-pusat kecil di sudut hexagon berada di pertemuan 3 wilayah pasar tingkat atas. Karena dibagi ke 3 pusat, tiap pusat hanya menghitung ⅓ dari tiap wilayah tetangga.'},
+      {k:4,label:'Prinsip transportasi',part:'½',formula:'1 + 6 × ½ = 4',color:'#dce7f2',why:'Pusat-pusat kecil di tengah sisi hexagon berada di batas 2 wilayah pelayanan. Karena dibagi ke 2 pusat, tiap pusat menghitung ½ dari tiap wilayah tetangga.'},
+      {k:7,label:'Prinsip administrasi',part:'1',formula:'1 + 6 × 1 = 7',color:'#efe2ca',why:'Wilayah pusat kecil seluruhnya berada di dalam satu wilayah administrasi yang lebih tinggi. Tidak dibagi dengan pusat lain, sehingga dihitung utuh: 1.'}
+    ];
     return `<div class="summary-visual-grid three">${settings.map(s=>{
       const cx=94,cy=68,r=24,off=[[0,-42],[37,-21],[37,21],[0,42],[-37,21],[-37,-21]];
       const cells=off.map(([dx,dy])=>kCell(cx+dx,cy+dy,r,s.color,s.part)).join('');
-      return `<div class="summary-visual-card"><h4>K = ${s.k} · ${s.label}</h4><svg viewBox="0 0 188 145" role="img" aria-label="Tessellasi K ${s.k}, pusat 1 dan enam sel tetangga dengan kontribusi ${s.part}">${cells}${kCell(cx,cy,r,'#245b4a','1')}<text x="94" y="139" class="summary-k-label" text-anchor="middle">pusat + enam tetangga</text></svg><div class="summary-k-formula">${s.formula}</div><div class="summary-k-note">Bagian wilayah tetangga yang dihitung</div></div>`;
-    }).join('')}</div>`;
+      return `<div class="summary-visual-card"><h4>K = ${s.k} · ${s.label}</h4><svg viewBox="0 0 188 145" role="img" aria-label="Tessellasi K ${s.k}, pusat 1 dan enam wilayah tetangga dengan kontribusi ${s.part}">${cells}${kCell(cx,cy,r,'#245b4a','1')}<text x="94" y="139" class="summary-k-label" text-anchor="middle">1 pusat + 6 tetangga</text></svg><div class="summary-k-formula">${s.formula}</div><div class="summary-k-note">${s.why}</div></div>`;
+    }).join('')}</div>
+    <div class="summary-note"><b>Mengapa pecahannya berbeda?</b> Pecahan menunjukkan seberapa besar bagian dari tiap pusat pelayanan kecil di sekitar yang masuk ke wilayah layanan pusat besar. Di titik sudut, satu pusat kecil dipakai bersama oleh 3 wilayah besar, jadi ⅓. Di tengah sisi, dipakai bersama oleh 2 wilayah besar, jadi ½. Pada prinsip administrasi, satu pusat kecil masuk sepenuhnya ke satu wilayah besar, jadi 1. Angka 1 pada rumus pertama selalu mewakili wilayah pusat itu sendiri.</div>`;
   }
   function renderRegionVisual() {
     return `<div class="summary-visual-grid two">
@@ -283,9 +288,16 @@
     const p=feature.properties || {};
     const iso2=String((p.ISO_A2 && p.ISO_A2!=='-99' ? p.ISO_A2 : (p.ISO_A2_EH || ''))).toUpperCase();
     if (COUNTRY_NAME_ID_OVERRIDES[iso2]) return COUNTRY_NAME_ID_OVERRIDES[iso2];
-    if (COUNTRY_NAME_DISPLAY && iso2 && iso2!=='-99') {
-      const localized=COUNTRY_NAME_DISPLAY.of(iso2);
-      if (localized && localized!==iso2) return localized;
+    if (iso2==='CN-TW' || p.ADM0_A3==='TWN' || p.ISO_A3==='TWN') return 'Taiwan';
+    // Intl.DisplayNames expects a two-letter region code here. Some map features
+    // use composite identifiers such as CN-TW, which otherwise throw RangeError.
+    if (COUNTRY_NAME_DISPLAY && /^[A-Z]{2}$/.test(iso2)) {
+      try {
+        const localized=COUNTRY_NAME_DISPLAY.of(iso2);
+        if (localized && localized!==iso2) return localized;
+      } catch (_error) {
+        // Fall back to the dataset's English name for an unknown region code.
+      }
     }
     return mapFeatureName(feature);
   }
