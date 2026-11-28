@@ -2,7 +2,58 @@
   'use strict';
   const questions = window.GEO_QUIZ || [];
   const $ = (id) => document.getElementById(id);
-  const screens = {home: $('home-screen'), quiz: $('quiz-screen'), result: $('result-screen')};
+  const screens = {home: $('home-screen'), guide: $('guide-screen'), quiz: $('quiz-screen'), result: $('result-screen')};
+  const guideTopics = window.GEO_GUIDE || [];
+  const guideQuickKeys = window.GEO_QUICKKEYS || [];
+  const guideState = {topic: 'all', query: '', returnScreen: 'home'};
+  function openGuide(from) {
+    guideState.returnScreen = from;
+    showScreen('guide');
+    renderGuide();
+  }
+  function renderGuide() {
+    const categoryBox = $('guide-categories');
+    const quickBox = $('guide-quickkeys');
+    const entryBox = $('guide-entries');
+    if (!categoryBox || !quickBox || !entryBox) return;
+    categoryBox.innerHTML = [{id:'all',title:'Semua materi'}, ...guideTopics.map(t=>({id:t.id,title:t.title}))].map(t =>
+      `<button type="button" class="guide-category ${guideState.topic===t.id?'active':''}" data-topic="${clean(t.id)}">${clean(t.title)}</button>`
+    ).join('');
+    categoryBox.querySelectorAll('[data-topic]').forEach(btn => btn.addEventListener('click', () => {
+      guideState.topic = btn.dataset.topic; renderGuide();
+    }));
+    if (!quickBox.dataset.ready) {
+      quickBox.innerHTML = guideQuickKeys.map((pair,i) =>
+        `<button type="button" class="quickkey-chip" data-search="${clean(pair[0])}"><span>${clean(pair[0])}</span><b>${clean(pair[1])} ↗</b></button>`
+      ).join('');
+      quickBox.querySelectorAll('[data-search]').forEach(btn => btn.addEventListener('click', () => {
+        $('guide-search').value = btn.dataset.search;
+        guideState.query = btn.dataset.search.toLowerCase();
+        guideState.topic = 'all'; renderGuide(); $('guide-search').focus();
+      }));
+      quickBox.dataset.ready = '1';
+    }
+    const query = guideState.query.trim().toLowerCase();
+    const matched = [];
+    guideTopics.forEach(topic => {
+      if (guideState.topic !== 'all' && guideState.topic !== topic.id) return;
+      topic.entries.forEach((entry,index) => {
+        const haystack = [topic.title,topic.subtitle,entry.cue,entry.answer,entry.detail,entry.trap].join(' ').toLowerCase();
+        if (!query || haystack.includes(query)) matched.push({topic,entry,index});
+      });
+    });
+    $('guide-result-count').textContent = `${matched.length} ringkasan ditemukan`;
+    $('guide-empty').classList.toggle('hidden', matched.length !== 0);
+    entryBox.innerHTML = matched.map(({topic,entry,index}) =>
+      `<article class="guide-entry">
+        <div class="guide-entry-top"><span class="guide-entry-topic">${clean(topic.title)}</span><span class="guide-entry-number">KONSEP ${String(index+1).padStart(2,'0')}</span></div>
+        <div class="guide-cue"><b>Jika soal menyebut:</b> ${clean(entry.cue)}</div>
+        <div class="guide-answer">${clean(entry.answer)}</div>
+        <div class="guide-detail">${clean(entry.detail)}</div>
+        <div class="guide-trap"><b>Jangan tertukar:</b> ${clean(entry.trap)}</div>
+      </article>`
+    ).join('');
+  }
   const state = {index: 0, answers: Array(questions.length).fill(null), submitted: Array(questions.length).fill(false), name: ''};
   const storageKey = 'geoready-xii-progress-v1';
   const clean = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -120,6 +171,25 @@
     clearProgress(); state.answers = Array(questions.length).fill(null); state.submitted = Array(questions.length).fill(false); state.index = 0; state.name = '';
     $('student-name').value = ''; showScreen('home');
   }
+  $('guide-btn').addEventListener('click', () => openGuide('home'));
+  $('top-guide-btn').addEventListener('click', () => openGuide(screens.quiz.classList.contains('hidden') ? 'home' : 'quiz'));
+  $('quiz-guide-btn').addEventListener('click', () => openGuide('quiz'));
+  $('guide-back-btn').addEventListener('click', () => {
+    showScreen(guideState.returnScreen);
+    if (guideState.returnScreen === 'quiz') renderQuestion();
+  });
+  $('guide-practice-btn').addEventListener('click', () => {
+    if (guideState.returnScreen === 'quiz') {
+      showScreen('quiz'); renderQuestion();
+    } else {
+      showScreen('home');
+      $('student-name').focus();
+    }
+  });
+  $('guide-search').addEventListener('input', (event) => {
+    guideState.query = event.target.value.toLowerCase();
+    renderGuide();
+  });
   $('start-btn').addEventListener('click', () => startQuiz(false));
   $('check-btn').addEventListener('click', submitAnswer);
   $('prev-btn').addEventListener('click', () => goTo(state.index-1));
