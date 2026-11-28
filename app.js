@@ -430,7 +430,7 @@
       if (event.pointerType==='mouse' && event.button!==0) return;
       const point=worldMapLocalPoint(event,svg);
       const hit=event.target && event.target.closest ? event.target.closest('path[data-iso]') : null;
-      worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point,iso:hit?hit.dataset.iso:null});
+      worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point,iso:hit?hit.dataset.iso:null,element:hit});
       if (svg.setPointerCapture) {
         try { svg.setPointerCapture(event.pointerId); } catch(_error) {}
       }
@@ -490,6 +490,8 @@
         !gesture.moved && worldMapState.activePointers.size===1);
       if (isSingleTap && pointer.iso) {
         selectWorldCountry(pointer.iso);
+        // Clear the browser's rectangular focus annotation after a pointer selection.
+        if (pointer.element && typeof pointer.element.blur==='function') pointer.element.blur();
         // The native click may be retargeted to the SVG because pointer capture is active.
         // Selection is already handled here, so suppress that follow-up click.
         worldMapState.ignoreClickUntil=Date.now()+350;
