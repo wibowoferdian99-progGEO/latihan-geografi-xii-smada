@@ -22,3 +22,65 @@
 @media(max-width:700px){.summary-heading{padding-top:8px}.summary-heading h1{font-size:43px}.summary-lead{font-size:12px}.summary-search-card{padding:15px}.summary-topic{padding:16px}.summary-topic h2{font-size:18px}.summary-points{grid-template-columns:1fr}.summary-visual-grid.two{grid-template-columns:1fr}.summary-visual-frame{padding:8px}.quiz-heading-actions{flex-direction:column;align-items:stretch}.quiz-heading-actions .btn{padding:9px 11px;font-size:9px}}
 
 .industry-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border-radius:10px;background:#f5f8f3}.industry-hub span{display:grid;place-items:center;min-height:42px;background:#e5eee5;border:1px solid #d5e3d4;border-radius:8px;color:#365f49;font-size:10px;font-weight:700}.industry-hub b{grid-column:1/-1;display:block;padding:11px 8px;text-align:center;border-radius:8px;background:#245b4a;color:#fff;font-size:10px}.industry-hub.society span:first-child,.industry-hub.society span:last-of-type{background:#f5eddf;border-color:#e8dcc4;color:#80633b}.satellite-mini-title{font-size:10px;font-weight:700;color:#315843;margin-bottom:7px}.summary-real-image{margin-top:12px;padding:13px;border:1px solid #dce7dd;background:#f6f9f5;border-radius:11px}.summary-real-image h4{font:700 11px Manrope,sans-serif;color:#315843;margin:0 0 9px}.summary-real-image img{display:block;width:min(100%,420px);max-height:480px;object-fit:contain;object-position:left center;border-radius:8px;background:#e7ece7}.summary-real-image p{font-size:10px;line-height:1.7;color:#69796e;margin:9px 0 0}.summary-real-image a{color:#315f47;text-decoration:underline;text-underline-offset:2px}
+
+
+/* Interactive world map: country development and income explorer */
+.world-map-module{margin-top:18px;border:1px solid #e1e8e0;border-radius:14px;background:#fff;padding:17px;box-shadow:0 6px 20px rgba(28,56,47,.025)}
+.world-map-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.world-map-heading h4{font:700 16px Manrope,sans-serif;color:#234638;margin:0 0 5px}
+.world-map-heading p{font-size:10px;line-height:1.6;color:#819087;margin:0;max-width:650px}
+.world-map-badge{flex-shrink:0;font:700 8px 'DM Sans',sans-serif;letter-spacing:.8px;color:#326249;background:#edf4ed;border:1px solid #dce9dc;border-radius:20px;padding:7px 9px}
+.world-map-controls{display:grid;grid-template-columns:minmax(210px,1fr) minmax(190px,.7fr);gap:7px 12px;align-items:center;padding:12px;background:#f7f9f6;border:1px solid #e6ece5;border-radius:10px;margin-bottom:12px}
+.world-control-label{font:700 9px 'DM Sans',sans-serif;color:#617368}
+.world-map-select,.world-map-search{width:100%;height:38px;border:1px solid #dce5dc;border-radius:8px;background:#fff;padding:0 10px;color:#3d5949;font:11px 'DM Sans',sans-serif;outline:none}
+.world-map-select:focus,.world-map-search:focus{border-color:#7da88a;box-shadow:0 0 0 3px #eaf2eb}
+.world-map-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(235px,.85fr);gap:11px;align-items:stretch}
+.world-map-stage{position:relative;min-width:0;background:#eaf1f1;border:1px solid #dce7e6;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.world-map-svg{display:block;width:100%;height:auto;min-height:210px;max-height:420px;background:#edf4f4;touch-action:manipulation}
+.world-ocean{fill:#edf4f4}
+.world-country{stroke:#fff;stroke-width:.75;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .14s,opacity .14s}
+.world-country:hover{stroke:#24483b;stroke-width:1.7;filter:brightness(.94)}
+.world-country.selected{stroke:#102f27;stroke-width:2.2;filter:brightness(.9)}
+.world-country.imf-advanced{fill:#4a946d}
+.world-country.imf-emerging{fill:#e2aa57}
+.world-country.wb-high{fill:#347b58}
+.world-country.wb-upper{fill:#6b9bbd}
+.world-country.wb-lower{fill:#e0b64f}
+.world-country.wb-low{fill:#c97962}
+.world-country.unclassified{fill:#c7ceca}
+.world-map-loading{padding:55px 15px 12px;text-align:center;color:#73857a;font-size:11px}
+.world-map-status{padding:8px 11px;background:#f7faf7;border-top:1px solid #dce7e6;color:#7d8b82;font-size:9px;line-height:1.5}
+.world-country-panel{background:#f8faf7;border:1px solid #e3eae2;border-radius:11px;padding:14px;min-width:0}
+.world-country-empty{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#86958a}
+.world-country-globe{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#eaf2e9;color:#3d7654;font-size:27px;margin-bottom:9px}
+.world-country-empty b{font:700 12px Manrope,sans-serif;color:#3c5b48}
+.world-country-empty p{font-size:10px;line-height:1.55;max-width:190px}
+.world-panel-kicker{font:700 8px 'DM Sans',sans-serif;color:#8a9a8e;letter-spacing:1.2px;margin-bottom:5px}
+.world-country-panel h5{font:800 22px/1.2 Manrope,sans-serif;color:#1d4535;margin:0 0 5px;overflow-wrap:anywhere}
+.world-panel-meta{display:flex;gap:7px;flex-wrap:wrap;color:#819087;font-size:9px;margin-bottom:12px}
+.world-panel-meta span{padding:4px 7px;background:#eef3ee;border-radius:20px}
+.world-classification-row{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 12px}
+.world-classification-row>div{padding:8px 9px;background:#fff;border:1px solid #e9eee8;border-radius:8px}
+.world-classification-row small,.world-classification-row b{display:block}
+.world-classification-row small{font-size:8px;color:#839187;margin-bottom:4px}
+.world-classification-row b{font-size:10px;color:#3e654d;line-height:1.35}
+.world-metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.world-metric-card{min-width:0;min-height:69px;padding:9px;background:#fff;border:1px solid #e6ece5;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.world-metric-card span{font-size:8px;line-height:1.3;color:#819087}
+.world-metric-card b{font:700 13px/1.2 Manrope,sans-serif;color:#254b39;overflow-wrap:anywhere}
+.world-metric-card small{font-size:8px;color:#a0aaa2}
+.world-panel-note{font-size:8px;line-height:1.55;color:#8b8068;background:#f7f2e8;border-radius:7px;padding:8px;margin-top:9px}
+.world-data-warning{font-size:9px;line-height:1.5;color:#8c633c;background:#f8f0e3;border:1px solid #eee1c7;border-radius:7px;padding:8px;margin-bottom:9px}
+.world-map-legend{display:flex;flex-wrap:wrap;gap:8px 13px;padding:11px 2px 2px}
+.world-legend-item{display:flex;gap:6px;align-items:center;color:#69796e;font-size:9px}
+.world-swatch{width:12px;height:12px;border-radius:3px;display:inline-block}
+.world-swatch.imf-advanced{background:#4a946d}.world-swatch.imf-emerging{background:#e2aa57}
+.world-swatch.wb-high{background:#347b58}.world-swatch.wb-upper{background:#6b9bbd}.world-swatch.wb-lower{background:#e0b64f}.world-swatch.wb-low{background:#c97962}.world-swatch.unclassified{background:#c7ceca}
+.world-map-notes{margin-top:12px;padding-top:11px;border-top:1px solid #edf0eb}
+.world-map-notes p{font-size:9px;line-height:1.65;color:#78867d;margin:0 0 7px}
+.world-map-notes b{color:#526d5b}
+.world-map-attribution{color:#929b94!important;font-size:8px!important}
+.world-map-source-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:7px}
+.world-map-source-links a{font-size:9px;color:#376a4d;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:820px){.world-map-layout{grid-template-columns:1fr}.world-map-svg{max-height:none}.world-country-panel{min-height:0}.world-country-empty{min-height:120px}.world-classification-row{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.world-map-module{padding:11px}.world-map-heading{flex-direction:column}.world-map-heading h4{font-size:14px}.world-map-controls{grid-template-columns:1fr;gap:6px}.world-map-select,.world-map-search{height:40px}.world-map-svg{min-height:150px}.world-classification-row{grid-template-columns:1fr 1fr}.world-country-panel{padding:11px}.world-country-panel h5{font-size:20px}.world-map-legend{gap:7px 10px}.world-map-source-links{gap:7px 11px}}
