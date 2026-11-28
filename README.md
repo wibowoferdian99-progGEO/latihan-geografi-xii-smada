@@ -10,7 +10,8 @@ Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas
 - Setiap opsi menampilkan penjelasan, termasuk alasan mengapa distraktor tidak tepat.
 - Navigasi soal, progress, skor akhir, serta fitur meninjau jawaban.
 - Progres tersimpan pada browser/perangkat yang digunakan.
-- **Buku Saku Geografi** dengan 100 kartu ringkasan dalam tujuh kategori silabus.
+- **Buku Saku Geografi** dengan 100 kartu kata kunci dalam tujuh kategori silabus.
+- **Rangkuman Materi** dengan penjelasan konsep inti dan diagram visual: wilayah formal/fungsional, K=3/K=4/K=7 Christaller, IPM, Industri 4.0 vs Society 5.0, model struktur kota, penginderaan jauh, alur SIG, contoh interpretasi citra, posisi silang Indonesia, dan integrasi ekonomi.
 - Pencarian kata kunci, filter bab, dan chip "ingat cepat" yang dapat diklik.
 - Buku Saku dapat dibuka dari halaman utama maupun saat siswa mengerjakan kuis.
 - Tidak membutuhkan database, server, framework, atau API eksternal.
@@ -50,3 +51,5 @@ Lalu buka `http://localhost:8000`.
 - `app.js`: logika kuis, penilaian, navigasi, dan penyimpanan lokal.
 - `quiz-data.js`: 40 soal, kunci, dan pembahasan setiap opsi.
 - `buku-saku-data.js`: ringkasan kata kunci, konsep, penjelasan, dan jebakan konsep untuk buku saku.
+- `rangkuman-data.js`: ringkasan materi per bab dan pokok bahasan berdasarkan silabus.
+
