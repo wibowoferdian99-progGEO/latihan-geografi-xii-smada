@@ -84,3 +84,24 @@
 .world-map-source-links a{font-size:9px;color:#376a4d;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:820px){.world-map-layout{grid-template-columns:1fr}.world-map-svg{max-height:none}.world-country-panel{min-height:0}.world-country-empty{min-height:120px}.world-classification-row{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.world-map-module{padding:11px}.world-map-heading{flex-direction:column}.world-map-heading h4{font-size:14px}.world-map-controls{grid-template-columns:1fr;gap:6px}.world-map-select,.world-map-search{height:40px}.world-map-svg{min-height:150px}.world-classification-row{grid-template-columns:1fr 1fr}.world-country-panel{padding:11px}.world-country-panel h5{font-size:20px}.world-map-legend{gap:7px 10px}.world-map-source-links{gap:7px 11px}}
+
+
+/* Responsive zoom and pan controls for the interactive world map */
+.world-map-stage{position:relative;isolation:isolate}
+.world-map-toolbar{position:absolute;z-index:8;top:10px;right:10px;display:flex;align-items:center;gap:5px;padding:5px;background:rgba(255,255,255,.94);border:1px solid #dbe5dc;border-radius:10px;box-shadow:0 3px 12px rgba(34,62,48,.12);backdrop-filter:blur(7px)}
+.world-map-zoom-button{width:36px;height:36px;display:grid;place-items:center;border:1px solid #dbe5dc;border-radius:7px;background:#fff;color:#285941;font:700 21px/1 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation}
+.world-map-zoom-button:hover,.world-map-reset-button:hover{background:#edf4ed;border-color:#a9c6ad}
+.world-map-reset-button{height:36px;padding:0 9px;border:1px solid #dbe5dc;border-radius:7px;background:#fff;color:#496c54;font:600 9px 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation}
+.world-map-zoom-level{min-width:38px;text-align:center;color:#74847a;font:700 9px 'DM Sans',sans-serif;padding:0 3px}
+.world-map-svg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.world-map-svg:active{cursor:grabbing}
+.world-map-svg .world-country{vector-effect:non-scaling-stroke}
+.world-map-status{min-height:30px}
+@media(max-width:700px){
+ .world-map-toolbar{top:7px;right:7px;gap:4px;padding:4px}
+ .world-map-zoom-button{width:42px;height:42px;font-size:23px}
+ .world-map-reset-button{height:42px;padding:0 8px;font-size:9px}
+ .world-map-zoom-level{min-width:35px;font-size:9px}
+ .world-map-svg{min-height:0;max-height:none}
+ .world-map-status{font-size:9px;padding:9px 10px}
+}
