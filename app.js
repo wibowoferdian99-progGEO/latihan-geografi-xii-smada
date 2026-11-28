@@ -236,7 +236,9 @@
   }
   function mapFeatureIso(feature) {
     const p = feature.properties || {};
-    const code = p.ADM0_A3 && p.ADM0_A3 !== '-99' ? p.ADM0_A3 : (p.ISO_A3_EH && p.ISO_A3_EH !== '-99' ? p.ISO_A3_EH : p.ISO_A3);
+    const adm=String(p.ADM0_A3 || '');
+    const eh=String(p.ISO_A3_EH || '');
+    const code=adm && adm !== '-99' ? adm : (eh && eh !== '-99' ? eh : p.ISO_A3);
     return String(code || '').toUpperCase();
   }
   function mapFeatureName(feature) {
