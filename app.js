@@ -429,7 +429,8 @@
     svg.addEventListener('pointerdown',function(event) {
       if (event.pointerType==='mouse' && event.button!==0) return;
       const point=worldMapLocalPoint(event,svg);
-      worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point});
+      const hit=event.target && event.target.closest ? event.target.closest('path[data-iso]') : null;
+      worldMapState.activePointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:point,iso:hit?hit.dataset.iso:null});
       if (svg.setPointerCapture) {
         try { svg.setPointerCapture(event.pointerId); } catch(_error) {}
       }
@@ -447,6 +448,7 @@
       } else {
         worldMapState.gesture={
           mode:'pan',pointerId:event.pointerId,startX:point.x,startY:point.y,
+          startClientX:event.clientX,startClientY:event.clientY,
           originX:worldMapState.view.x,originY:worldMapState.view.y,moved:false
         };
       }
@@ -470,30 +472,45 @@
         gesture.moved=true;
         applyWorldMapTransform();
       } else if (worldMapState.activePointers.size===1 && gesture.mode==='pan' && worldMapState.view.scale>1.01) {
+        const clientDx=event.clientX-gesture.startClientX;
+        const clientDy=event.clientY-gesture.startClientY;
+        // Small hand jitter during a tap should not turn a country click into a pan.
+        if (!gesture.moved && Math.hypot(clientDx,clientDy)<7) return;
+        gesture.moved=true;
         const dx=record.point.x-gesture.startX, dy=record.point.y-gesture.startY;
-        if (Math.abs(dx)+Math.abs(dy)>3) gesture.moved=true;
         worldMapState.view.x=gesture.originX+dx;
         worldMapState.view.y=gesture.originY+dy;
         applyWorldMapTransform();
       }
     });
-    function finishPointer(event) {
+    function finishPointer(event,allowTap) {
       const gesture=worldMapState.gesture;
-      if (gesture && gesture.moved) worldMapState.ignoreClickUntil=Date.now()+280;
+      const pointer=worldMapState.activePointers.get(event.pointerId);
+      const isSingleTap=!!(allowTap && pointer && gesture && gesture.mode==='pan' &&
+        !gesture.moved && worldMapState.activePointers.size===1);
+      if (isSingleTap && pointer.iso) {
+        selectWorldCountry(pointer.iso);
+        // The native click may be retargeted to the SVG because pointer capture is active.
+        // Selection is already handled here, so suppress that follow-up click.
+        worldMapState.ignoreClickUntil=Date.now()+350;
+      } else if (gesture && gesture.moved) {
+        worldMapState.ignoreClickUntil=Date.now()+280;
+      }
       worldMapState.activePointers.delete(event.pointerId);
       if (worldMapState.activePointers.size===1) {
         const entry=Array.from(worldMapState.activePointers.entries())[0];
         const point=entry[1].point;
         worldMapState.gesture={
           mode:'pan',pointerId:entry[0],startX:point.x,startY:point.y,
+          startClientX:entry[1].clientX,startClientY:entry[1].clientY,
           originX:worldMapState.view.x,originY:worldMapState.view.y,moved:!!(gesture&&gesture.moved)
         };
       } else if (worldMapState.activePointers.size===0) {
         worldMapState.gesture=null;
       }
     }
-    svg.addEventListener('pointerup',finishPointer);
-    svg.addEventListener('pointercancel',finishPointer);
+    svg.addEventListener('pointerup',function(event){finishPointer(event,true);});
+    svg.addEventListener('pointercancel',function(event){finishPointer(event,false);});
     svg.addEventListener('click',function(event) {
       if (Date.now()<worldMapState.ignoreClickUntil) {
         event.preventDefault();
