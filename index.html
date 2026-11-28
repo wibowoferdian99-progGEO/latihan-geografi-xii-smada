@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Latihan interaktif prediksi Asesmen Akhir Semester Geografi Kelas XII.">
+  <title>GeoReady | Latihan Geografi Kelas XII</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="GeoReady beranda"><span class="brand-mark">G</span><span>Geo<span class="brand-light">Ready</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div>
+  </header>
+
+  <main class="shell">
+    <section id="home-screen" class="welcome-screen">
+      <div class="eyebrow"><span class="eyebrow-line"></span> GEOGRAFI · SEMESTER 1</div>
+      <div class="welcome-grid">
+        <div class="welcome-copy">
+          <h1>Uji pemahaman.<br><em>Jelajahi ruang.</em></h1>
+          <p class="lead">Latihan prediksi Asesmen Akhir Semester Geografi Kelas XII. Kerjakan soal, periksa jawaban, dan pahami alasan di balik setiap pilihan.</p>
+          <div class="feature-row">
+            <div class="feature"><span class="feature-icon">01</span><span><b>40 soal</b><small>5 kelompok materi</small></span></div>
+            <div class="feature"><span class="feature-icon">✓</span><span><b>Pembahasan opsi</b><small>Benar dan salah dijelaskan</small></span></div>
+            <div class="feature"><span class="feature-icon">↗</span><span><b>Interaktif</b><small>Nilai langsung dihitung</small></span></div>
+          </div>
+        </div>
+        <div class="start-card">
+          <div class="card-kicker">MULAI LATIHAN</div>
+          <div class="big-number">40<span> soal</span></div>
+          <div class="card-description">36 pilihan ganda sederhana<br>4 pilihan ganda kompleks</div>
+          <label for="student-name" class="field-label">Nama siswa <span>(opsional)</span></label>
+          <input id="student-name" class="name-input" type="text" maxlength="50" placeholder="Masukkan nama..." autocomplete="name">
+          <button id="start-btn" class="btn btn-primary btn-wide">Mulai mengerjakan <span aria-hidden="true">→</span></button>
+          <div class="privacy-note"><span>⌑</span> Progres tersimpan di perangkat ini, bukan dikirim ke server.</div>
+        </div>
+      </div>
+      <div class="chapter-strip">
+        <div class="strip-title">CAKUPAN MATERI</div>
+        <div class="chapter-pills"><span>01 · Wilayah & tata ruang</span><span>02 · Pembangunan & kesejahteraan</span><span>03 · Desa & kota</span><span>04 · Penginderaan jauh & SIG</span><span>05 · Kerja sama antarnegara</span></div>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="quiz-screen hidden" aria-label="Area kuis">
+      <div class="quiz-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> LATIHAN BERLANGSUNG</div><h2>Asesmen Geografi <span>Kelas XII</span></h2></div>
+        <button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span id="progress-text">Soal 1 dari 40</span><span id="answered-text">0 terjawab</span></div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="quiz-layout">
+        <aside class="question-nav" aria-label="Navigasi nomor soal">
+          <div class="nav-head"><b>Navigasi soal</b><span id="nav-count">0/40</span></div>
+          <div id="question-grid" class="question-grid"></div>
+          <div class="nav-legend"><span><i class="legend-current"></i> Aktif</span><span><i class="legend-done"></i> Terjawab</span></div>
+          <div class="nav-note">Pilih nomor untuk berpindah soal.</div>
+        </aside>
+
+        <section class="question-panel">
+          <div class="question-meta"><span id="question-chapter" class="chapter-tag"></span><span id="question-type" class="type-tag"></span></div>
+          <div class="question-number" id="question-number">PERTANYAAN 01</div>
+          <h3 id="question-text" class="question-text"></h3>
+          <div id="instruction" class="instruction"></div>
+          <div id="options-list" class="options-list"></div>
+          <div id="answer-feedback" class="answer-feedback hidden" aria-live="polite"></div>
+          <div class="question-actions">
+            <button id="prev-btn" class="btn btn-ghost">← Sebelumnya</button>
+            <div class="action-right"><button id="check-btn" class="btn btn-primary">Periksa jawaban <span>✓</span></button><button id="next-btn" class="btn btn-dark">Berikutnya <span>→</span></button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="result-screen" class="result-screen hidden">
+      <div class="eyebrow"><span class="eyebrow-line"></span> HASIL LATIHAN</div>
+      <div class="result-hero">
+        <div class="result-copy"><h2>Latihan selesai,<br><em>terus bertumbuh.</em></h2><p id="result-greeting">Berikut ringkasan hasil pengerjaanmu.</p></div>
+        <div class="score-orb"><div><strong id="score-value">0</strong><span>/ 40</span></div><small>SKOR</small></div>
+      </div>
+      <div class="result-stats">
+        <div class="stat-card"><span class="stat-icon correct-icon">✓</span><strong id="correct-count">0</strong><small>Benar</small></div>
+        <div class="stat-card"><span class="stat-icon wrong-icon">×</span><strong id="wrong-count">0</strong><small>Belum tepat</small></div>
+        <div class="stat-card"><span class="stat-icon empty-icon">–</span><strong id="empty-count">0</strong><small>Tidak dijawab</small></div>
+        <div class="stat-card"><span class="stat-icon percent-icon">%</span><strong id="percent-value">0%</strong><small>Ketepatan</small></div>
+      </div>
+      <div class="result-bottom">
+        <div class="review-card"><div class="review-head"><div><div class="card-kicker">EVALUASI</div><h3>Periksa kembali jawaban</h3></div><span class="review-icon">↘</span></div><p>Pembahasan setiap opsi tetap tersedia. Buka nomor soal untuk melihat jawaban yang benar dan alasan tiap pilihan.</p><button id="review-btn" class="btn btn-primary">Tinjau pembahasan <span>→</span></button></div>
+        <div class="result-actions"><button id="restart-btn" class="btn btn-outline">Ulangi latihan</button><p>Nilai dihitung 1 poin per soal. Soal kompleks mendapat poin jika seluruh pilihan benar dipilih dan tidak ada pilihan yang keliru.</p></div>
+      </div>
+    </section>
+    <footer class="footer"><span>GEO<span class="brand-light">READY</span> · MEDIA LATIHAN GEOGRAFI</span><span>Disusun untuk pembelajaran mandiri · Kelas XII</span></footer>
+  </main>
+  <script src="quiz-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
