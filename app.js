@@ -172,7 +172,14 @@
     $('student-name').value = ''; showScreen('home');
   }
   $('guide-btn').addEventListener('click', () => openGuide('home'));
-  $('top-guide-btn').addEventListener('click', () => openGuide(screens.quiz.classList.contains('hidden') ? 'home' : 'quiz'));
+  $('top-guide-btn').addEventListener('click', () => {
+    if (!screens.guide.classList.contains('hidden')) {
+      showScreen(guideState.returnScreen);
+      if (guideState.returnScreen === 'quiz') renderQuestion();
+    } else {
+      openGuide(screens.quiz.classList.contains('hidden') ? 'home' : 'quiz');
+    }
+  });
   $('quiz-guide-btn').addEventListener('click', () => openGuide('quiz'));
   $('guide-back-btn').addEventListener('click', () => {
     showScreen(guideState.returnScreen);
