@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123c35">
-  <meta name="description" content="Latihan interaktif prediksi Asesmen Akhir Semester Geografi Kelas XII.">
-  <title>GeoReady | Latihan Geografi Kelas XII</title>
+  <meta name="description" content="Bahan materi dan latihan PAS Geografi Kelas XII Edulab Cabang Madiun: rangkuman visual, peta IPM, 70 pilihan ganda, dan 10 soal esai.">
+  <title>GeoReady | Bahan Materi dan Latihan PAS Geografi Kelas XII Edulab Madiun</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="GeoReady beranda"><span class="brand-mark">G</span><span>Geo<span class="brand-light">Ready</span></span></a>
-    <div class="top-actions"><button id="top-guide-btn" class="top-guide-link" type="button">Buku Saku</button><button id="top-summary-btn" class="top-guide-link" type="button">Rangkuman Materi</button><div class="top-meta"><span class="live-dot"></span><span>LATIHAN SAS · KELAS XII</span></div></div>
+    <div class="top-actions"><button id="top-guide-btn" class="top-guide-link" type="button">Buku Saku</button><button id="top-summary-btn" class="top-guide-link" type="button">Rangkuman Materi</button><button id="top-essay-btn" class="top-guide-link" type="button">Soal Esai</button><div class="top-meta"><span class="live-dot"></span><span>EDULAB MADIUN · KELAS XII</span></div></div>
   </header>
 
   <main class="shell">
@@ -20,23 +20,24 @@
       <div class="eyebrow"><span class="eyebrow-line"></span> GEOGRAFI · SEMESTER 1</div>
       <div class="welcome-grid">
         <div class="welcome-copy">
-          <h1>Uji pemahaman.<br><em>Jelajahi ruang.</em></h1>
-          <p class="lead">Latihan prediksi Asesmen Akhir Semester Geografi Kelas XII. Kerjakan soal, periksa jawaban, dan pahami alasan di balik setiap pilihan.</p>
+          <h1>Bahan Materi dan Latihan soal PAS <em>Kelas XII Edulab Cabang Madiun</em></h1>
+          <p class="lead">Pusat persiapan PAS Geografi Semester 1. Pelajari konsep melalui rangkuman visual dan foto, jelajahi peta IPM dunia, lalu uji pemahaman dengan 70 pilihan ganda dan 10 soal esai.</p>
           <div class="feature-row">
-            <div class="feature"><span class="feature-icon">01</span><span><b>40 soal</b><small>5 kelompok materi</small></span></div>
-            <div class="feature"><span class="feature-icon">✓</span><span><b>Pembahasan opsi</b><small>Benar dan salah dijelaskan</small></span></div>
-            <div class="feature"><span class="feature-icon">↗</span><span><b>Interaktif</b><small>Nilai langsung dihitung</small></span></div>
+            <div class="feature"><span class="feature-icon">70</span><span><b>70 pilihan ganda</b><small>66 sederhana · 4 kompleks</small></span></div>
+            <div class="feature"><span class="feature-icon">10</span><span><b>10 soal esai</b><small>Dasar hingga studi kasus</small></span></div>
+            <div class="feature"><span class="feature-icon">↗</span><span><b>Materi visual</b><small>Foto asli, diagram, peta IPM</small></span></div>
           </div>
         </div>
         <div class="start-card">
-          <div class="card-kicker">MULAI LATIHAN</div>
-          <div class="big-number">40<span> soal</span></div>
-          <div class="card-description">36 pilihan ganda sederhana<br>4 pilihan ganda kompleks</div>
+          <div class="card-kicker">PAKET PERSIAPAN PAS</div>
+          <div class="big-number">70<span> soal pilihan ganda</span></div>
+          <div class="card-description">66 pilihan ganda sederhana · 4 kompleks<br><b>+ 10 soal esai</b> dengan pedoman penilaian</div>
           <label for="student-name" class="field-label">Nama siswa <span>(opsional)</span></label>
           <input id="student-name" class="name-input" type="text" maxlength="50" placeholder="Masukkan nama..." autocomplete="name">
           <button id="start-btn" class="btn btn-primary btn-wide">Mulai mengerjakan <span aria-hidden="true">→</span></button>
           <button id="guide-btn" class="btn btn-guide btn-wide" type="button"><span aria-hidden="true">▤</span> Buka Buku Saku Geografi</button>
           <button id="summary-btn" class="btn btn-summary btn-wide" type="button"><span aria-hidden="true">◫</span> Pelajari Rangkuman Materi</button>
+          <button id="essay-btn" class="btn btn-outline btn-wide" type="button"><span aria-hidden="true">✎</span> Kerjakan 10 Soal Esai</button>
           <div class="privacy-note"><span>⌑</span> Progres tersimpan di perangkat ini, bukan dikirim ke server.</div>
         </div>
       </div>
@@ -102,18 +103,61 @@
       <div class="summary-method-note"><b>Cara belajar:</b> baca penjelasan singkat, amati diagram, lalu tutup rangkuman dan coba jelaskan kembali konsep dengan kata-katamu sendiri. Setelah itu, uji pemahaman lewat latihan soal.</div>
     </section>
 
+    <section id="essay-screen" class="essay-screen hidden" aria-label="Latihan soal esai Geografi">
+      <div class="essay-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> LATIHAN URAIAN · KELAS XII</div>
+          <h1>Latihan <em>Esai.</em></h1>
+          <p class="essay-lead">Jawab dengan uraianmu sendiri. Simpan jawaban, lalu buka pedoman jawaban dan rubrik untuk mengevaluasi isi secara mandiri.</p>
+        </div>
+        <div class="essay-heading-actions">
+          <button id="essay-back-btn" class="btn btn-outline" type="button">← Kembali</button>
+          <button id="essay-practice-btn" class="btn btn-primary" type="button">Ke pilihan ganda →</button>
+        </div>
+      </div>
+      <div class="essay-progress-wrap">
+        <div><b id="essay-progress-text">Soal 1 dari 10</b><span id="essay-saved-count">0 jawaban tersimpan</span></div>
+        <div class="essay-progress-track"><div id="essay-progress-fill"></div></div>
+      </div>
+      <div class="essay-layout">
+        <aside class="essay-nav-card">
+          <div class="card-kicker">NAVIGASI ESAI</div>
+          <div id="essay-nav-grid" class="essay-nav-grid"></div>
+          <p>Nomor berwarna menandakan jawaban telah disimpan pada perangkat ini.</p>
+        </aside>
+        <article class="essay-question-card">
+          <div class="question-meta"><span id="essay-chapter" class="chapter-tag"></span><span id="essay-level" class="type-tag"></span></div>
+          <div id="essay-number" class="question-number">ESAI 01</div>
+          <h2 id="essay-title"></h2>
+          <p id="essay-prompt" class="essay-prompt"></p>
+          <label for="essay-answer" class="field-label">Jawaban siswa</label>
+          <textarea id="essay-answer" class="essay-answer" rows="9" placeholder="Tuliskan jawaban dengan kalimat sendiri. Susun argumen, gunakan istilah geografi yang tepat, dan sertakan contoh bila diperlukan."></textarea>
+          <div class="essay-actions">
+            <span id="essay-status" class="essay-status">Jawaban belum disimpan.</span>
+            <div><button id="essay-guide-btn" class="btn btn-outline" type="button">Lihat pedoman jawaban</button><button id="essay-save-btn" class="btn btn-primary" type="button">Simpan jawaban</button></div>
+          </div>
+          <div id="essay-guide-panel" class="essay-guide-panel hidden" aria-live="polite"></div>
+          <div class="essay-bottom-actions">
+            <button id="essay-prev-btn" class="btn btn-ghost" type="button">← Sebelumnya</button>
+            <button id="essay-next-btn" class="btn btn-dark" type="button">Berikutnya →</button>
+          </div>
+        </article>
+      </div>
+      <div class="essay-note"><b>Catatan penilaian:</b> esai tidak dinilai otomatis karena jawaban uraian dapat memiliki beberapa cara penyampaian. Gunakan pedoman dan empat kriteria rubrik untuk menilai kelengkapan jawabanmu.</div>
+    </section>
+
     <section id="quiz-screen" class="quiz-screen hidden" aria-label="Area kuis">
       <div class="quiz-heading">
         <div><div class="eyebrow"><span class="eyebrow-line"></span> LATIHAN BERLANGSUNG</div><h2>Asesmen Geografi <span>Kelas XII</span></h2></div>
-        <div class="quiz-heading-actions"><button id="quiz-guide-btn" class="btn btn-guide-small" type="button">Buku Saku</button><button id="quiz-summary-btn" class="btn btn-summary-small" type="button">Rangkuman</button><button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button></div>
+        <div class="quiz-heading-actions"><button id="quiz-guide-btn" class="btn btn-guide-small" type="button">Buku Saku</button><button id="quiz-summary-btn" class="btn btn-summary-small" type="button">Rangkuman</button><button id="quiz-essay-btn" class="btn btn-summary-small" type="button">Esai</button><button id="finish-btn" class="btn btn-outline">Akhiri latihan <span aria-hidden="true">↗</span></button></div>
       </div>
       <div class="progress-wrap">
-        <div class="progress-label"><span id="progress-text">Soal 1 dari 40</span><span id="answered-text">0 terjawab</span></div>
+        <div class="progress-label"><span id="progress-text">Soal 1 dari 70</span><span id="answered-text">0 terjawab</span></div>
         <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
       </div>
       <div class="quiz-layout">
         <aside class="question-nav" aria-label="Navigasi nomor soal">
-          <div class="nav-head"><b>Navigasi soal</b><span id="nav-count">0/40</span></div>
+          <div class="nav-head"><b>Navigasi soal</b><span id="nav-count">0/70</span></div>
           <div id="question-grid" class="question-grid"></div>
           <div class="nav-legend"><span><i class="legend-current"></i> Aktif</span><span><i class="legend-done"></i> Terjawab</span></div>
           <div class="nav-note">Pilih nomor untuk berpindah soal.</div>
@@ -138,7 +182,7 @@
       <div class="eyebrow"><span class="eyebrow-line"></span> HASIL LATIHAN</div>
       <div class="result-hero">
         <div class="result-copy"><h2>Latihan selesai,<br><em>terus bertumbuh.</em></h2><p id="result-greeting">Berikut ringkasan hasil pengerjaanmu.</p></div>
-        <div class="score-orb"><div><strong id="score-value">0</strong><span>/ 40</span></div><small>SKOR</small></div>
+        <div class="score-orb"><div><strong id="score-value">0</strong><span>/ 70</span></div><small>SKOR</small></div>
       </div>
       <div class="result-stats">
         <div class="stat-card"><span class="stat-icon correct-icon">✓</span><strong id="correct-count">0</strong><small>Benar</small></div>
@@ -151,11 +195,13 @@
         <div class="result-actions"><button id="restart-btn" class="btn btn-outline">Ulangi latihan</button><p>Nilai dihitung 1 poin per soal. Soal kompleks mendapat poin jika seluruh pilihan benar dipilih dan tidak ada pilihan yang keliru.</p></div>
       </div>
     </section>
-    <footer class="footer"><span>GEO<span class="brand-light">READY</span> · MEDIA LATIHAN GEOGRAFI</span><span>Disusun untuk pembelajaran mandiri · Kelas XII</span></footer>
+    <footer class="footer"><span>GEO<span class="brand-light">READY</span> · EDULAB CABANG MADIUN</span><span>Disusun untuk pembelajaran mandiri · Kelas XII</span></footer>
   </main>
   <script src="quiz-data.js"></script>
   <script src="buku-saku-data.js"></script>
   <script src="rangkuman-data.js"></script>
+  <script src="essay-data.js"></script>
+  <script src="ipm-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
