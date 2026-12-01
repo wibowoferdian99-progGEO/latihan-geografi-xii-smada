@@ -1173,6 +1173,21 @@
     clearProgress(); state.answers = Array(questions.length).fill(null); state.submitted = Array(questions.length).fill(false); state.index = 0; state.name = '';
     $('student-name').value = ''; showScreen('home');
   }
+  $('essay-btn').addEventListener('click', () => openEssay('home'));
+  $('top-essay-btn').addEventListener('click', () => {
+    if (!screens.essay.classList.contains('hidden')) returnFromEssay();
+    else openEssay(screens.quiz.classList.contains('hidden') ? 'home' : 'quiz');
+  });
+  $('quiz-essay-btn').addEventListener('click', () => openEssay('quiz'));
+  $('essay-back-btn').addEventListener('click', returnFromEssay);
+  $('essay-practice-btn').addEventListener('click', essayToPractice);
+  $('essay-save-btn').addEventListener('click', submitEssayDraft);
+  $('essay-guide-btn').addEventListener('click', toggleEssayGuide);
+  $('essay-prev-btn').addEventListener('click', () => navigateEssay(essayState.index-1));
+  $('essay-next-btn').addEventListener('click', () => {
+    if (essayState.index === essayQuestions.length-1) { captureEssayDraft(); saveEssayProgress(); showScreen('home'); }
+    else navigateEssay(essayState.index+1);
+  });
   $('summary-btn').addEventListener('click', () => openSummary('home'));
   $('top-summary-btn').addEventListener('click', () => {
     if (!screens.summary.classList.contains('hidden')) {
