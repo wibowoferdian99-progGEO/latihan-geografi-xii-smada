@@ -1897,39 +1897,41 @@ window.GEO_QUIZ = [
   {
     "id": 52,
     "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
-    "type": "single",
-    "question": "Pembangunan kawasan industri meningkatkan PDRB, tetapi mencemari sungai dan mengurangi akses air bersih warga. Evaluasi yang paling sesuai dengan paradigma pembangunan berkelanjutan adalah ....",
+    "type": "complex",
+    "question": "Pembangunan kawasan industri meningkatkan PDRB, tetapi mencemari sungai dan mengurangi akses air bersih warga. Pilih komponen evaluasi yang harus dipertimbangkan dalam paradigma pembangunan berkelanjutan.",
     "options": [
       {
         "key": "A",
-        "text": "mengukur keberhasilan hanya dari kenaikan PDRB",
-        "explanation": "Pertumbuhan ekonomi saja tidak menangkap biaya sosial dan lingkungan."
+        "text": "Pertumbuhan output, investasi, dan kesempatan kerja sebagai dimensi ekonomi",
+        "explanation": "Benar. Kinerja ekonomi tetap perlu diperhitungkan, termasuk output, investasi, dan kesempatan kerja."
       },
       {
         "key": "B",
-        "text": "mengabaikan pencemaran karena lapangan kerja bertambah",
-        "explanation": "Pembangunan berkelanjutan tidak membenarkan kerusakan lingkungan tanpa mitigasi."
+        "text": "Akses air bersih, kesehatan warga, dan pemerataan manfaat sebagai dimensi sosial",
+        "explanation": "Benar. Pembangunan harus memperhatikan kesejahteraan, akses layanan, dan distribusi manfaat."
       },
       {
         "key": "C",
-        "text": "menghentikan seluruh kegiatan ekonomi tanpa analisis",
-        "explanation": "Tindakan harus didasarkan pada evaluasi dampak, pengendalian, dan alternatif yang proporsional."
+        "text": "Kualitas air, beban pencemaran, dan daya dukung lingkungan sebagai dimensi lingkungan",
+        "explanation": "Benar. Dampak ekologis dan keberlanjutan sumber daya harus menjadi bagian evaluasi."
       },
       {
         "key": "D",
-        "text": "mengganti indikator sosial dengan indikator produksi",
-        "explanation": "Indikator sosial dan lingkungan tetap harus diperhitungkan."
+        "text": "Hanya pertumbuhan PDRB karena indikator ekonomi sudah cukup",
+        "explanation": "Tidak tepat. PDRB saja tidak menangkap dampak sosial dan lingkungan."
       },
       {
         "key": "E",
-        "text": "menilai keseimbangan aspek ekonomi, sosial, dan lingkungan",
-        "explanation": "Benar. Pembangunan berkelanjutan mengintegrasikan ketiga dimensi tersebut."
+        "text": "Mengabaikan eksternalitas pencemaran selama investasi bertambah",
+        "explanation": "Tidak tepat. Eksternalitas lingkungan harus dihitung dan dikelola."
       }
     ],
     "correct": [
-      "E"
+      "A",
+      "B",
+      "C"
     ],
-    "explanation": "Pembangunan berkelanjutan menyeimbangkan pertumbuhan ekonomi, kesejahteraan sosial, dan perlindungan lingkungan."
+    "explanation": "Pembangunan berkelanjutan menilai tiga dimensi yang saling terkait: ekonomi, sosial, dan lingkungan. Jawaban benar adalah A, B, dan C."
   },
   {
     "id": 53,
@@ -2230,39 +2232,41 @@ window.GEO_QUIZ = [
   {
     "id": 61,
     "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
-    "type": "single",
-    "question": "Dalam interpretasi citra, kawasan industri dikenali dari bangunan besar, atap lebar, pola blok teratur, dan kedekatannya dengan jalan arteri serta rel kereta. Unsur interpretasi yang paling jelas digunakan bersama adalah ....",
+    "type": "complex",
+    "question": "Ketika menafsirkan citra kawasan industri, unsur interpretasi citra yang dapat digunakan secara bersama untuk mengenali objek antara lain ....",
     "options": [
       {
         "key": "A",
-        "text": "rona dan bayangan saja",
-        "explanation": "Rona dan bayangan saja tidak cukup mengidentifikasi fungsi industri."
+        "text": "Ukuran dan bentuk bangunan atau kompleks industri",
+        "explanation": "Benar. Ukuran dan bentuk bangunan dapat membantu membedakan kawasan industri dari objek lain."
       },
       {
         "key": "B",
-        "text": "situs dan warna saja",
-        "explanation": "Situs membantu, tetapi pola, ukuran, bentuk, tekstur, dan asosiasi juga diperlukan."
+        "text": "Pola blok bangunan dan jaringan jalan internal",
+        "explanation": "Benar. Pola teratur, blok besar, dan akses jalan dapat menjadi petunjuk kawasan industri."
       },
       {
         "key": "C",
-        "text": "tekstur saja",
-        "explanation": "Tekstur merupakan satu unsur, bukan satu-satunya dasar identifikasi."
+        "text": "Situs dan asosiasi dengan jalan arteri, rel, atau terminal logistik",
+        "explanation": "Benar. Letak dan hubungan dengan fasilitas transportasi memperkuat interpretasi."
       },
       {
         "key": "D",
-        "text": "ukuran, bentuk, pola, situs, dan asosiasi",
-        "explanation": "Benar. Identifikasi objek lebih kuat ketika beberapa unsur interpretasi digabungkan."
+        "text": "Warna citra saja tanpa memperhatikan bentuk atau pola",
+        "explanation": "Tidak tepat. Warna dapat berubah karena sensor dan komposit band, sehingga tidak cukup digunakan sendirian."
       },
       {
         "key": "E",
-        "text": "orientasi dan skala peta",
-        "explanation": "Orientasi dan skala merupakan unsur peta, bukan unsur interpretasi citra."
+        "text": "Bayangan saja tanpa unsur interpretasi lainnya",
+        "explanation": "Tidak tepat. Bayangan hanya satu unsur dan tidak cukup untuk menentukan fungsi objek."
       }
     ],
     "correct": [
-      "D"
+      "A",
+      "B",
+      "C"
     ],
-    "explanation": "Objek dikenali secara lebih andal dengan menggabungkan ukuran, bentuk, pola, situs, tekstur, rona, warna, bayangan, dan asosiasi."
+    "explanation": "Interpretasi citra harus menggabungkan beberapa unsur. Untuk kawasan industri, ukuran/bentuk, pola, situs, dan asosiasi dapat dipakai bersama. Kunci jawaban A, B, dan C."
   },
   {
     "id": 62,
@@ -2563,38 +2567,40 @@ window.GEO_QUIZ = [
   {
     "id": 70,
     "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
-    "type": "single",
-    "question": "Sebuah negara memperluas akses pasar bebas, tetapi industri domestiknya belum produktif dan keterampilan tenaga kerja masih tertinggal. Strategi jangka panjang yang paling tepat adalah ....",
+    "type": "complex",
+    "question": "Sebuah industri alas kaki lokal menghadapi persaingan produk impor setelah hambatan perdagangan antarnegara dikurangi. Industri tersebut memiliki tenaga kerja berpengalaman, tetapi teknologi dan produktivitas tertinggal. Pilih strategi jangka panjang yang dapat meningkatkan daya saing tanpa hanya bergantung pada proteksi perdagangan.",
     "options": [
       {
         "key": "A",
-        "text": "menaikkan tarif seluruh barang impor tanpa evaluasi",
-        "explanation": "Perlindungan menyeluruh dapat mengurangi persaingan dan efisiensi jika tidak dirancang tepat."
+        "text": "Memodernisasi proses produksi dan mengadopsi teknologi yang meningkatkan efisiensi",
+        "explanation": "Benar. Teknologi dan proses yang lebih efisien dapat memperbaiki produktivitas, mutu, dan biaya produksi."
       },
       {
         "key": "B",
-        "text": "mengurangi anggaran pendidikan dan pelatihan",
-        "explanation": "Kualitas tenaga kerja justru perlu ditingkatkan."
+        "text": "Meningkatkan keterampilan tenaga kerja melalui upskilling dan pelatihan teknis",
+        "explanation": "Benar. Kualitas SDM penting untuk mengoperasikan teknologi dan meningkatkan produktivitas."
       },
       {
         "key": "C",
-        "text": "mengandalkan ekspor bahan mentah",
-        "explanation": "Ketergantungan pada bahan mentah membatasi nilai tambah dan ketahanan ekonomi."
+        "text": "Meningkatkan desain, kualitas, sertifikasi, merek, dan diversifikasi pasar",
+        "explanation": "Benar. Diferensiasi produk dan akses pasar yang lebih luas membantu bersaing."
       },
       {
         "key": "D",
-        "text": "menutup semua investasi asing",
-        "explanation": "Penolakan menyeluruh dapat mengurangi peluang teknologi dan modal."
+        "text": "Menutup seluruh perdagangan impor tanpa evaluasi",
+        "explanation": "Tidak tepat. Proteksi menyeluruh dapat mengurangi insentif peningkatan efisiensi dan tidak selalu berkelanjutan."
       },
       {
         "key": "E",
-        "text": "meningkatkan kualitas SDM, teknologi, produktivitas, dan nilai tambah industri",
-        "explanation": "Benar. Daya saing jangka panjang memerlukan produktivitas, inovasi, keterampilan, dan penguatan rantai nilai."
+        "text": "Mengandalkan ekspor bahan mentah dan mengurangi proses produksi bernilai tambah",
+        "explanation": "Tidak tepat. Strategi ini tidak memperkuat nilai tambah industri alas kaki lokal."
       }
     ],
     "correct": [
-      "E"
+      "A",
+      "B",
+      "C"
     ],
-    "explanation": "Daya saing dalam pasar bebas perlu dibangun melalui peningkatan produktivitas dan kualitas SDM serta pengembangan industri bernilai tambah."
+    "explanation": "Daya saing industri jangka panjang dibangun melalui peningkatan teknologi dan produktivitas, kualitas tenaga kerja, serta mutu dan nilai tambah produk. Kunci jawaban A, B, dan C."
   }
 ];
