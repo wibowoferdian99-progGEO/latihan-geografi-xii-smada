@@ -104,8 +104,8 @@
           <aside id="hdi-country-panel" class="hdi-country-panel"><div class="hdi-empty"><b>Pilih negara</b><p>Nilai HDI dan klasifikasi akan muncul di sini.</p></div></aside>
         </div>
         <div id="hdi-map-legend" class="hdi-map-legend"></div>
-        <div class="hdi-map-footnote">HDI UNDP berada pada skala 0–1 dan mengukur kesehatan, pendidikan, dan pendapatan nasional bruto per kapita. Nilai dapat memakai tahun observasi terakhir yang tersedia untuk setiap negara, paling baru sampai 2023. HDI dunia tidak identik secara metodologis dengan IPM BPS Indonesia.</div>
-        <div class="hdi-source"><a href="https://ourworldindata.org/grapher/human-development-index" target="_blank" rel="noopener noreferrer">Sumber data HDI: UNDP Human Development Report 2025, melalui Our World in Data</a></div>
+        <div class="hdi-map-footnote">Peta menggunakan nilai negara dalam UNDP Human Development Report 2025 dengan tahun referensi 2023, seri negara lengkap yang tersedia pada tabel unduhan HDRO saat materi ini disusun. HDI berada pada skala 0–1 dan mengukur kesehatan (angka harapan hidup), pendidikan (rata-rata dan harapan lama sekolah), serta standar hidup (GNI per kapita PPP). Laporan HDR 2026 dirilis pada 1 Desember 2026, tetapi tabel seri negara yang ditautkan pada pusat unduhan HDRO masih mencakup data hingga 2023. HDI dunia tidak identik secara metodologis dengan IPM BPS Indonesia.</div>
+        <div class="hdi-source"><a href="https://hdr.undp.org/data-center/human-development-index" target="_blank" rel="noopener noreferrer">Pusat data HDI UNDP</a> · <a href="https://ourworldindata.org/grapher/human-development-index" target="_blank" rel="noopener noreferrer">Seri HDI UNDP melalui Our World in Data</a></div>
       </div>
       <div class="ipm-top20">
         <div class="hdi-heading"><div><h4>20 Kabupaten/Kota dengan IPM Tertinggi di Indonesia</h4><p>Urutan berdasarkan nilai IPM BPS tahun 2025. Skala IPM Indonesia 0–100.</p></div><span class="hdi-date-badge">BPS · 2025</span></div>
@@ -170,6 +170,16 @@
   function ensureHDIGeoJSON() {
     if(hdiMapState.geojson)return Promise.resolve(hdiMapState.geojson);
     if(hdiMapState.geoPromise)return hdiMapState.geoPromise;
+    // Reuse the economic map's Natural Earth request when both maps are opened
+    // together. This avoids downloading the same detailed world geometry twice.
+    if(worldMapState.geojson) {
+      hdiMapState.geojson=worldMapState.geojson;
+      return Promise.resolve(hdiMapState.geojson);
+    }
+    if(worldMapState.geoPromise) {
+      hdiMapState.geoPromise=worldMapState.geoPromise.then(data=>(hdiMapState.geojson=data,data));
+      return hdiMapState.geoPromise;
+    }
     hdiMapState.geoPromise=worldFetchJson(WORLD_GEOJSON_URL).then(data=>(hdiMapState.geojson=data,data));
     return hdiMapState.geoPromise;
   }
@@ -968,8 +978,8 @@
         <div class="summary-caution"><b>Perhatikan:</b> ${clean(t.caution)}</div>
       </article>`;
     }).join('');
-    if (matched.some(function(t){return t.id==='development';})) initHDIMap();
     if (matched.some(function(t){return t.id==='global-market';})) initWorldMap();
+    if (matched.some(function(t){return t.id==='development';})) initHDIMap();
   }
   const essayStorageKey = 'geoready-xii-essay-progress-v1';
   const essayState = {
