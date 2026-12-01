@@ -2,7 +2,7 @@
   'use strict';
   const questions = window.GEO_QUIZ || [];
   const $ = (id) => document.getElementById(id);
-  const screens = {home: $('home-screen'), guide: $('guide-screen'), summary: $('summary-screen'), quiz: $('quiz-screen'), result: $('result-screen')};
+  const screens = {home: $('home-screen'), guide: $('guide-screen'), summary: $('summary-screen'), essay: $('essay-screen'), quiz: $('quiz-screen'), result: $('result-screen')};
   const guideTopics = window.GEO_GUIDE || [];
   const guideQuickKeys = window.GEO_QUICKKEYS || [];
   const guideState = {topic: 'all', query: '', returnScreen: 'home'};
@@ -55,6 +55,8 @@
     ).join('');
   }
   const summaryTopics = window.GEO_SUMMARY || [];
+  const essayQuestions = window.GEO_ESSAY || [];
+  const geoIPMData = window.GEO_IPM_DATA || {};
   const summaryState = {topic:'all', query:'', returnScreen:'home'};
   function openSummary(from) {
     summaryState.returnScreen = from;
@@ -88,7 +90,269 @@
   }
   function renderIPMVisual() {
     const blocks=[{x:10,title:'KESEHATAN',sub:'Umur harapan hidup',c:'#e4f0e5',tc:'#285b3d',icon:'♥'},{x:220,title:'PENDIDIKAN',sub:'HLS + RLS',c:'#e8edf5',tc:'#405c83',icon:'▤'},{x:430,title:'STANDAR HIDUP',sub:'Pengeluaran riil/kapita',c:'#f3eadb',tc:'#8a6838',icon:'↗'}];
-    return `<svg viewBox="0 0 640 190" role="img" aria-label="Tiga dimensi IPM: kesehatan, pendidikan, standar hidup layak"><g font-family="Arial,sans-serif">${blocks.map(b=>`<rect x="${b.x}" y="12" width="190" height="106" rx="13" fill="${b.c}" stroke="#d7e2d7"/><text x="${b.x+95}" y="43" text-anchor="middle" fill="${b.tc}" font-size="19" font-weight="700">${b.icon}</text><text x="${b.x+95}" y="70" text-anchor="middle" fill="#24483b" font-size="12" font-weight="700">${b.title}</text><text x="${b.x+95}" y="91" text-anchor="middle" fill="#66776a" font-size="10">${b.sub}</text>`).join('')}<path d="M105 119 V145 H320 M315 119 V145 M525 119 V145 H320 V154" fill="none" stroke="#9bb39e" stroke-width="2"/><rect x="250" y="154" width="140" height="28" rx="14" fill="#245b4a"/><text x="320" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">IPM</text></g></svg>`;
+    return `<div class="summary-visual-card"><h4>Tiga dimensi IPM Indonesia</h4><svg viewBox="0 0 640 190" role="img" aria-label="Tiga dimensi IPM: kesehatan, pendidikan, standar hidup layak"><g font-family="Arial,sans-serif">${blocks.map(b=>`<rect x="${b.x}" y="12" width="190" height="106" rx="13" fill="${b.c}" stroke="#d7e2d7"/><text x="${b.x+95}" y="43" text-anchor="middle" fill="${b.tc}" font-size="19" font-weight="700">${b.icon}</text><text x="${b.x+95}" y="70" text-anchor="middle" fill="#24483b" font-size="12" font-weight="700">${b.title}</text><text x="${b.x+95}" y="91" text-anchor="middle" fill="#66776a" font-size="10">${b.sub}</text>`).join('')}<path d="M105 119 V145 H320 M315 119 V145 M525 119 V145 H320 V154" fill="none" stroke="#9bb39e" stroke-width="2"/><rect x="250" y="154" width="140" height="28" rx="14" fill="#245b4a"/><text x="320" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">IPM</text></g></svg><p>IPM BPS Indonesia menggabungkan umur harapan hidup, harapan lama sekolah dan rata-rata lama sekolah, serta pengeluaran riil per kapita yang disesuaikan.</p></div>
+      <div class="hdi-explorer">
+        <div class="hdi-heading"><div><h4>Peta Dunia Interaktif · Human Development Index (HDI)</h4><p>Klik negara untuk melihat skor HDI dan kelompok pembangunan manusianya. Gunakan tombol zoom untuk layar kecil.</p></div><span class="hdi-date-badge">UNDP HDR 2025 · DATA 2023</span></div>
+        <div class="hdi-map-search"><label for="hdi-country-search">Cari negara</label><input id="hdi-country-search" type="search" list="hdi-country-options" placeholder="Contoh: Indonesia, Japan, Norway..." autocomplete="off"><datalist id="hdi-country-options"></datalist></div>
+        <div class="hdi-map-layout">
+          <div class="hdi-map-stage">
+            <div class="hdi-map-toolbar"><button id="hdi-zoom-in" type="button" aria-label="Perbesar peta">+</button><button id="hdi-zoom-out" type="button" aria-label="Perkecil peta">−</button><button id="hdi-zoom-reset" type="button">Seluruh dunia</button><span id="hdi-zoom-level">100%</span></div>
+            <div id="hdi-map-loading" class="hdi-map-loading">Memuat batas negara dan data HDI...</div>
+            <svg id="hdi-world-svg" viewBox="0 0 1000 500" role="img" aria-label="Peta dunia interaktif HDI. Klik negara untuk memilih, gunakan tombol plus minus atau pinch untuk zoom."></svg>
+            <div id="hdi-map-status" class="hdi-map-status">Menyiapkan peta HDI...</div>
+          </div>
+          <aside id="hdi-country-panel" class="hdi-country-panel"><div class="hdi-empty"><b>Pilih negara</b><p>Nilai HDI dan klasifikasi akan muncul di sini.</p></div></aside>
+        </div>
+        <div id="hdi-map-legend" class="hdi-map-legend"></div>
+        <div class="hdi-map-footnote">HDI UNDP berada pada skala 0–1 dan mengukur kesehatan, pendidikan, dan pendapatan nasional bruto per kapita. Nilai dapat memakai tahun observasi terakhir yang tersedia untuk setiap negara, paling baru sampai 2023. HDI dunia tidak identik secara metodologis dengan IPM BPS Indonesia.</div>
+        <div class="hdi-source"><a href="https://ourworldindata.org/grapher/human-development-index" target="_blank" rel="noopener noreferrer">Sumber data HDI: UNDP Human Development Report 2025, melalui Our World in Data</a></div>
+      </div>
+      <div class="ipm-top20">
+        <div class="hdi-heading"><div><h4>20 Kabupaten/Kota dengan IPM Tertinggi di Indonesia</h4><p>Urutan berdasarkan nilai IPM BPS tahun 2025. Skala IPM Indonesia 0–100.</p></div><span class="hdi-date-badge">BPS · 2025</span></div>
+        <div class="ipm-top20-table-wrap"><table class="ipm-top20-table"><thead><tr><th>Peringkat</th><th>Kabupaten/Kota</th><th>Provinsi</th><th>IPM</th></tr></thead><tbody>${(geoIPMData.top20||[]).map(row=>`<tr><td>${row.rank}</td><td>${clean(row.name)}</td><td>${clean(row.province)}</td><td><b>${Number(row.value).toFixed(2).replace('.',',')}</b></td></tr>`).join('')}</tbody></table></div>
+        <div class="ipm-top20-note">${clean(geoIPMData.methodology||'Daftar diurutkan dari data BPS.')}</div>
+        <div class="ipm-top20-sources">${(geoIPMData.sources||[]).map(source=>`<a href="${clean(source.url)}" target="_blank" rel="noopener noreferrer">${clean(source.label)}</a>`).join('')}</div>
+      </div>`;
+  }
+  const hdiMapState={
+    geojson:null,geoPromise:null,data:null,dataPromise:null,features:[],selectedIso:'IDN',
+    view:{scale:1,x:0,y:0},pointers:new Map(),gesture:null,ignoreClickUntil:0,bound:false
+  };
+  const HDI_CATEGORIES=[
+    {id:'very-high',label:'Sangat tinggi (≥ 0,800)',min:0.8,color:'#256a4d'},
+    {id:'high',label:'Tinggi (0,700–0,799)',min:0.7,color:'#71a58b'},
+    {id:'medium',label:'Menengah (0,550–0,699)',min:0.55,color:'#e2b45d'},
+    {id:'low',label:'Rendah (< 0,550)',min:0,color:'#c77967'},
+    {id:'no-data',label:'Data tidak tersedia',min:-1,color:'#c7cfca'}
+  ];
+  function hdiCsvRow(line) {
+    const cells=[];let current='',quoted=false;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(ch==='"' && quoted && line[i+1]==='"'){current+='"';i++;}
+      else if(ch==='"'){quoted=!quoted;}
+      else if(ch===','&&!quoted){cells.push(current);current='';}
+      else current+=ch;
+    }
+    cells.push(current);return cells;
+  }
+  function parseHDICsv(csv) {
+    const lines=String(csv||'').replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
+    if(lines.length<2)throw new Error('CSV HDI kosong');
+    const headers=hdiCsvRow(lines.shift()).map(v=>v.trim().toLowerCase());
+    const codeI=headers.findIndex(v=>v==='code'||v==='iso_code');
+    const yearI=headers.findIndex(v=>v==='year');
+    const valueI=headers.findIndex(v=>v==='hdi'||v==='human development index'||v.includes('human development index'));
+    const entityI=headers.findIndex(v=>v==='entity'||v==='country');
+    if(codeI<0||yearI<0||valueI<0)throw new Error('Kolom data HDI tidak dikenali: '+headers.join(', '));
+    const records={};
+    lines.forEach(line=>{
+      const cells=hdiCsvRow(line),code=(cells[codeI]||'').trim().toUpperCase(),year=Number(cells[yearI]),value=Number(cells[valueI]);
+      if(!/^[A-Z0-9]{3}$/.test(code)||!Number.isFinite(year)||year>2023||!Number.isFinite(value)||value<=0||value>1)return;
+      if(!records[code]||year>records[code].year)records[code]={value,year,name:entityI>=0?cells[entityI]:code};
+    });
+    if(!Object.keys(records).length)throw new Error('Tidak ada nilai HDI negara yang dapat dibaca');
+    return records;
+  }
+  function loadHDIData() {
+    if(hdiMapState.dataPromise)return hdiMapState.dataPromise;
+    const urls=[geoIPMData.world&&geoIPMData.world.csv,geoIPMData.world&&geoIPMData.world.fallbackCsv].filter(Boolean);
+    hdiMapState.dataPromise=(async()=>{
+      let lastError=null;
+      for(const url of urls){
+        try{const response=await fetch(url);if(!response.ok)throw new Error('HTTP '+response.status);const csv=await response.text();hdiMapState.data=parseHDICsv(csv);return hdiMapState.data;}
+        catch(error){lastError=error;}
+      }
+      throw lastError||new Error('Data HDI tidak dapat dimuat');
+    })();
+    return hdiMapState.dataPromise;
+  }
+  function ensureHDIGeoJSON() {
+    if(hdiMapState.geojson)return Promise.resolve(hdiMapState.geojson);
+    if(hdiMapState.geoPromise)return hdiMapState.geoPromise;
+    hdiMapState.geoPromise=worldFetchJson(WORLD_GEOJSON_URL).then(data=>(hdiMapState.geojson=data,data));
+    return hdiMapState.geoPromise;
+  }
+  function hdiCategory(value) {
+    if(!Number.isFinite(Number(value)))return 'no-data';
+    const n=Number(value);return n>=.8?'very-high':n>=.7?'high':n>=.55?'medium':'low';
+  }
+  function hdiNameForFeature(feature) {
+    return typeof mapFeatureNameId==='function'?mapFeatureNameId(feature):mapFeatureName(feature);
+  }
+  function hdiFormat(value) {
+    return Number(value).toLocaleString('id-ID',{minimumFractionDigits:3,maximumFractionDigits:3});
+  }
+  function hdiRenderPanel(iso) {
+    const panel=$('hdi-country-panel');if(!panel)return;
+    const feature=hdiMapState.features.find(f=>mapFeatureIso(f)===iso);
+    if(!feature)return;
+    const value=hdiMapState.data&&hdiMapState.data[iso];
+    const name=hdiNameForFeature(feature),category=hdiCategory(value&&value.value);
+    const label=(HDI_CATEGORIES.find(c=>c.id===category)||HDI_CATEGORIES[4]).label;
+    panel.innerHTML='<div class="hdi-panel-kicker">PROFIL PEMBANGUNAN MANUSIA</div><h5>'+clean(name)+'</h5><div class="hdi-panel-meta">'+clean(iso)+'</div>'+(value?'<div class="hdi-score">'+hdiFormat(value.value)+'</div><div class="hdi-category '+category+'">'+clean(label)+'</div><div class="hdi-year">Tahun observasi: '+clean(value.year)+'</div>':'<div class="hdi-no-value">Data HDI belum tersedia untuk negara ini pada dataset yang digunakan.</div>')+'<p>HDI merupakan indeks gabungan kesehatan, pendidikan, dan standar hidup. Nilai lebih dekat ke 1 menunjukkan capaian rata-rata yang lebih tinggi.</p>';
+  }
+  function hdiLegendMarkup() {
+    const target=$('hdi-map-legend');if(!target)return;
+    target.innerHTML=HDI_CATEGORIES.map(c=>'<span><i class="hdi-swatch '+c.id+'"></i>'+clean(c.label)+'</span>').join('');
+  }
+  function hdiPathClass(iso) {
+    const value=hdiMapState.data&&hdiMapState.data[iso];
+    return 'hdi-country '+hdiCategory(value&&value.value)+(iso===hdiMapState.selectedIso?' selected':'');
+  }
+  function hdiApplyTransform() {
+    const group=$('hdi-country-layer');if(!group)return;
+    const v=hdiMapState.view;
+    v.scale=Math.max(1,Math.min(18,v.scale));
+    v.x=Math.max(1000*(1-v.scale),Math.min(0,v.x));
+    v.y=Math.max(500*(1-v.scale),Math.min(0,v.y));
+    group.setAttribute('transform','translate('+v.x.toFixed(2)+' '+v.y.toFixed(2)+') scale('+v.scale.toFixed(4)+')');
+    const label=$('hdi-zoom-level');if(label)label.textContent=Math.round(v.scale*100)+'%';
+  }
+  function hdiZoomAt(factor,x,y) {
+    const v=hdiMapState.view,px=Number.isFinite(x)?x:500,py=Number.isFinite(y)?y:250;
+    const ax=(px-v.x)/v.scale,ay=(py-v.y)/v.scale;
+    v.scale=Math.max(1,Math.min(18,v.scale*factor));v.x=px-ax*v.scale;v.y=py-ay*v.scale;hdiApplyTransform();
+  }
+  function hdiResetZoom() {
+    hdiMapState.view={scale:1,x:0,y:0};hdiApplyTransform();
+  }
+  function hdiLocalPoint(event,svg) {
+    const r=svg.getBoundingClientRect();
+    return{x:(event.clientX-r.left)/Math.max(1,r.width)*1000,y:(event.clientY-r.top)/Math.max(1,r.height)*500};
+  }
+  function hdiZoomToFeature(feature) {
+    const g=feature&&feature.geometry;if(!g)return;
+    let minX=180,maxX=-180,minY=90,maxY=-90;
+    const visit=v=>{if(!Array.isArray(v))return;if(typeof v[0]==='number'&&typeof v[1]==='number'){minX=Math.min(minX,v[0]);maxX=Math.max(maxX,v[0]);minY=Math.min(minY,v[1]);maxY=Math.max(maxY,v[1]);return;}v.forEach(visit);};
+    visit(g.coordinates);if(minX>maxX)return;
+    const l=(minX+180)/360*1000,r=(maxX+180)/360*1000,t=(90-Math.max(-89.5,maxY))/180*500,b=(90-Math.min(89.5,minY))/180*500;
+    const w=Math.max(2,r-l),h=Math.max(2,b-t),scale=Math.max(2,Math.min(18,850/w,380/h));
+    hdiMapState.view={scale,x:500-(l+r)/2*scale,y:250-(t+b)/2*scale};hdiApplyTransform();
+  }
+  function hdiSelectCountry(iso) {
+    hdiMapState.selectedIso=iso;
+    const svg=$('hdi-world-svg');if(svg)svg.querySelectorAll('path[data-iso]').forEach(path=>path.setAttribute('class',hdiPathClass(path.dataset.iso)));
+    hdiRenderPanel(iso);
+  }
+  function hdiBindMap(svg) {
+    if(!svg||svg.dataset.bound)return;
+    svg.addEventListener('wheel',event=>{event.preventDefault();const p=hdiLocalPoint(event,svg);hdiZoomAt(event.deltaY<0?1.18:1/1.18,p.x,p.y);},{passive:false});
+    svg.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      const p=hdiLocalPoint(event,svg),hit=event.target&&event.target.closest?event.target.closest('path[data-iso]'):null;
+      hdiMapState.pointers.set(event.pointerId,{clientX:event.clientX,clientY:event.clientY,point:p});
+      if(hdiMapState.pointers.size>=2){
+        const pair=Array.from(hdiMapState.pointers.values()).slice(0,2),cx=(pair[0].point.x+pair[1].point.x)/2,cy=(pair[0].point.y+pair[1].point.y)/2;
+        const d=Math.hypot(pair[1].clientX-pair[0].clientX,pair[1].clientY-pair[0].clientY);
+        hdiMapState.gesture={mode:'pinch',distance:Math.max(1,d),scale:hdiMapState.view.scale,anchorX:(cx-hdiMapState.view.x)/hdiMapState.view.scale,anchorY:(cy-hdiMapState.view.y)/hdiMapState.view.scale,moved:false};
+        if(svg.setPointerCapture)hdiMapState.pointers.forEach((_v,id)=>{try{svg.setPointerCapture(id);}catch(_error){}});
+      }else{
+        hdiMapState.gesture={mode:'pan',startX:p.x,startY:p.y,startClientX:event.clientX,startClientY:event.clientY,originX:hdiMapState.view.x,originY:hdiMapState.view.y,moved:false};
+      }
+      if(hit)event.preventDefault();
+    });
+    svg.addEventListener('pointermove',event=>{
+      const rec=hdiMapState.pointers.get(event.pointerId),g=hdiMapState.gesture;if(!rec||!g)return;
+      rec.clientX=event.clientX;rec.clientY=event.clientY;rec.point=hdiLocalPoint(event,svg);
+      if(hdiMapState.pointers.size>=2&&g.mode==='pinch'){
+        const pair=Array.from(hdiMapState.pointers.values()).slice(0,2),cx=(pair[0].point.x+pair[1].point.x)/2,cy=(pair[0].point.y+pair[1].point.y)/2,d=Math.max(1,Math.hypot(pair[1].clientX-pair[0].clientX,pair[1].clientY-pair[0].clientY));
+        hdiMapState.view.scale=Math.max(1,Math.min(18,g.scale*d/g.distance));hdiMapState.view.x=cx-g.anchorX*hdiMapState.view.scale;hdiMapState.view.y=cy-g.anchorY*hdiMapState.view.scale;g.moved=true;hdiApplyTransform();
+      }else if(hdiMapState.pointers.size===1&&g.mode==='pan'&&hdiMapState.view.scale>1.01){
+        const dx=event.clientX-g.startClientX,dy=event.clientY-g.startClientY;
+        if(!g.moved&&Math.hypot(dx,dy)<7)return;
+        g.moved=true;if(svg.setPointerCapture){try{svg.setPointerCapture(event.pointerId);}catch(_error){}}
+        const p=rec.point;hdiMapState.view.x=g.originX+p.x-g.startX;hdiMapState.view.y=g.originY+p.y-g.startY;hdiApplyTransform();
+      }
+    });
+    function finish(event){
+      const g=hdiMapState.gesture;
+      if(g&&g.moved)hdiMapState.ignoreClickUntil=Date.now()+280;
+      hdiMapState.pointers.delete(event.pointerId);
+      if(hdiMapState.pointers.size===0)hdiMapState.gesture=null;
+    }
+    svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+    svg.addEventListener('click',event=>{
+      if(Date.now()<hdiMapState.ignoreClickUntil){event.preventDefault();event.stopPropagation();return;}
+      const target=event.target&&event.target.closest?event.target.closest('path[data-iso]'):null;
+      if(target)hdiSelectCountry(target.dataset.iso);
+    });
+    const plus=$('hdi-zoom-in'),minus=$('hdi-zoom-out'),reset=$('hdi-zoom-reset');
+    if(plus)plus.addEventListener('click',()=>hdiZoomAt(1.5,500,250));
+    if(minus)minus.addEventListener('click',()=>hdiZoomAt(1/1.5,500,250));
+    if(reset)reset.addEventListener('click',hdiResetZoom);
+    const search=$('hdi-country-search');
+    if(search)search.addEventListener('keydown',event=>{
+      if(event.key!=='Enter')return;event.preventDefault();
+      const query=search.value.trim().toLocaleLowerCase();
+      const feature=hdiMapState.features.find(f=>{
+        const nameId=hdiNameForFeature(f).toLocaleLowerCase(),nameEn=mapFeatureName(f).toLocaleLowerCase(),iso=mapFeatureIso(f).toLowerCase();
+        return nameId===query||nameEn===query||iso===query||nameId.includes(query)||nameEn.includes(query);
+      });
+      if(feature){hdiSelectCountry(mapFeatureIso(feature));hdiZoomToFeature(feature);}
+      else $('hdi-map-status').textContent='Negara tidak ditemukan. Coba nama Indonesia, nama internasional, atau kode ISO tiga huruf.';
+    });
+    svg.dataset.bound='1';
+  }
+  function drawHDIMap() {
+    const svg=$('hdi-world-svg');if(!svg||!hdiMapState.geojson||!hdiMapState.data)return;
+    hdiMapState.features=(hdiMapState.geojson.features||[]).filter(f=>f&&f.geometry&&mapFeatureName(f)!=='Antarctica');
+    const paths=hdiMapState.features.map(feature=>{
+      const iso=mapFeatureIso(feature),name=hdiNameForFeature(feature),value=hdiMapState.data[iso];
+      const label=value?name+' · HDI '+hdiFormat(value.value)+' ('+value.year+')':name+' · HDI belum tersedia';
+      return '<path class="'+hdiPathClass(iso)+'" data-iso="'+clean(iso)+'" d="'+mapGeometryPath(feature.geometry)+'" fill-rule="evenodd" aria-label="'+clean(label)+'"><title>'+clean(label)+'</title></path>';
+    }).join('');
+    svg.innerHTML='<rect width="1000" height="500" class="hdi-ocean"/><g id="hdi-country-layer">'+paths+'</g>';
+    if(!svg.dataset.bound)hdiBindMap(svg);
+    hdiApplyTransform();hdiLegendMarkup();
+    const options=$('hdi-country-options');
+    if(options)options.innerHTML=hdiMapState.features.map(f=>'<option value="'+clean(hdiNameForFeature(f))+'"></option><option value="'+clean(mapFeatureName(f))+'"></option>').join('');
+    const loading=$('hdi-map-loading');if(loading)loading.classList.add('hidden');
+    const count=Object.keys(hdiMapState.data).length;
+    $('hdi-map-status').textContent='Data HDI termuat untuk '+count+' entitas/negara. Klik negara untuk melihat profil.';
+    hdiRenderPanel(hdiMapState.selectedIso);
+  }
+  function initHDIMap() {
+    if(!$('hdi-world-svg'))return;
+    const status=$('hdi-map-status');
+    if(hdiMapState.geojson&&hdiMapState.data){drawHDIMap();return;}
+    Promise.all([ensureHDIGeoJSON(),loadHDIData()]).then(([geo,data])=>{
+      hdiMapState.geojson=geo;hdiMapState.data=data;drawHDIMap();
+    }).catch(error=>{
+      const loading=$('hdi-map-loading');if(loading)loading.classList.add('hidden');
+      if(status)status.textContent='Peta HDI belum dapat dimuat. Periksa koneksi internet atau coba muat ulang. ('+error.message+')';
+    });
+  }
+  function renderSummaryPhotoGallery(topicId) {
+    const photos={
+      wilayah:[
+        {title:'Pusat kegiatan perkotaan',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Jakarta_Skyline.jpeg?width=1000',alt:'Foto lanskap gedung bertingkat Jakarta',credit:'Applaused · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Jakarta_Skyline.jpeg'},
+        {title:'Lanskap persawahan',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces_in_Indonesia.jpg?width=1000',alt:'Foto terasering sawah di Indonesia',credit:'Pur Purwanto · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Indonesia.jpg'}
+      ],
+      development:[
+        {title:'Perluasan kawasan terbangun Shanghai',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sprawling_Shanghai_2016-07-20.jpg/800px-Sprawling_Shanghai_2016-07-20.jpg',alt:'Citra Landsat Shanghai dari ruang angkasa',credit:'USGS/NASA Landsat · Domain publik',url:'https://commons.wikimedia.org/wiki/File:Sprawling_Shanghai_2016-07-20.jpg'},
+        {title:'Lanskap perkotaan Jakarta',src:'https://commons.wikimedia.org/wiki/Special:FilePath/JakartaSkyline.jpg?width=1000',alt:'Foto skyline Jakarta menjelang senja',credit:'Georgi Kovachev · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:JakartaSkyline.jpg'}
+      ],
+      industry:[
+        {title:'Kawasan perkotaan dari citra Landsat',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sprawling_Shanghai_2016-07-20.jpg/800px-Sprawling_Shanghai_2016-07-20.jpg',alt:'Citra satelit Landsat Shanghai',credit:'USGS/NASA Landsat · Domain publik',url:'https://commons.wikimedia.org/wiki/File:Sprawling_Shanghai_2016-07-20.jpg'},
+        {title:'Pelabuhan dan logistik',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'}
+      ],
+      'village-city':[
+        {title:'Sawah terasering',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces_in_Indonesia.jpg?width=1000',alt:'Terasering sawah di Indonesia',credit:'Pur Purwanto · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Indonesia.jpg'},
+        {title:'Sawah siap tanam',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field_Indonesia.jpg?width=1000',alt:'Sawah di Indonesia siap ditanami',credit:'EkoSadewo · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rice_Field_Indonesia.jpg'}
+      ],
+      'remote-sig':[
+        {title:'Citra Landsat Shanghai',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sprawling_Shanghai_2016-07-20.jpg/800px-Sprawling_Shanghai_2016-07-20.jpg',alt:'Citra Landsat false colour Shanghai',credit:'USGS/NASA Landsat · Domain publik',url:'https://commons.wikimedia.org/wiki/File:Sprawling_Shanghai_2016-07-20.jpg'},
+        {title:'Foto udara bandara',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_Photo_of_Airport.jpg?width=1000',alt:'Foto udara landasan dan fasilitas bandara',credit:'Aviationism · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Aerial_Photo_of_Airport.jpg'},
+        {title:'Sawah terasering',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rice_terraces_in_Indonesia.jpg?width=1000',alt:'Foto terasering sawah Indonesia',credit:'Pur Purwanto · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Indonesia.jpg'}
+      ],
+      international:[
+        {title:'Pelabuhan Rotterdam dari udara',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam dan kawasan logistik',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'},
+        {title:'Terminal kontainer Manila',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg?width=1000',alt:'Foto udara terminal kontainer pelabuhan Manila',credit:'Patrick Roque · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg'}
+      ]
+    };
+    const items=photos[topicId]||photos.wilayah;
+    return '<div class="summary-photo-section"><div class="summary-photo-heading">Foto dan contoh kenampakan nyata</div><div class="summary-photo-grid">'+items.map(p=>'<figure class="summary-photo-card"><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+clean(p.src)+'" alt="'+clean(p.alt)+'" loading="lazy"></a><figcaption><b>'+clean(p.title)+'</b><small>'+clean(p.credit)+'</small><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer">Lihat sumber foto ↗</a></figcaption></figure>').join('')+'</div></div>';
   }
   function renderIndustryVisual() {
     return `<div class="summary-visual-grid two">
@@ -699,15 +963,101 @@
         <div class="summary-topic-header"><div><h2>${clean(t.title)}</h2><div class="summary-topic-subtitle">${clean(t.subtitle)}</div></div><span class="summary-topic-index">${String(originalIndex).padStart(2,'0')}</span></div>
         <p class="summary-intro">${clean(t.summary)}</p>
         <div class="summary-points">${t.points.map(([name,desc])=>`<div class="summary-point"><b>${clean(name)}</b><span>${clean(desc)}</span></div>`).join('')}</div>
-        <div class="summary-visual-section"><h3>${clean(t.visualTitle)}</h3><p>${clean(t.visualDesc)}</p><div class="summary-visual-frame">${summaryVisual(t.visual)}</div></div>
+        <div class="summary-visual-section"><h3>${clean(t.visualTitle)}</h3><p>${clean(t.visualDesc)}</p><div class="summary-visual-frame">${summaryVisual(t.visual)}</div>${renderSummaryPhotoGallery(t.id)}</div>
         <div class="summary-takeaway"><b>INTI YANG PERLU DIINGAT</b>${clean(t.takeaway)}</div>
         <div class="summary-caution"><b>Perhatikan:</b> ${clean(t.caution)}</div>
       </article>`;
     }).join('');
+    if (matched.some(function(t){return t.id==='development';})) initHDIMap();
     if (matched.some(function(t){return t.id==='global-market';})) initWorldMap();
   }
+  const essayStorageKey = 'geoready-xii-essay-progress-v1';
+  const essayState = {
+    index:0,
+    answers:Array(essayQuestions.length).fill(''),
+    guideOpen:false,
+    returnScreen:'home'
+  };
+  try {
+    const savedEssay=JSON.parse(localStorage.getItem(essayStorageKey)||'null');
+    if(savedEssay && Array.isArray(savedEssay.answers) && savedEssay.answers.length===essayQuestions.length) {
+      essayState.answers=savedEssay.answers.map(v=>typeof v==='string'?v:'');
+      essayState.index=Math.max(0,Math.min(essayQuestions.length-1,Number(savedEssay.index)||0));
+    }
+  } catch(_error) {}
+  function saveEssayProgress() {
+    try { localStorage.setItem(essayStorageKey,JSON.stringify({answers:essayState.answers,index:essayState.index})); }
+    catch(_error) {}
+  }
+  function essaySavedCount() {
+    return essayState.answers.filter(v=>String(v||'').trim().length>0).length;
+  }
+  function essayRubricMarkup(question) {
+    return '<div class="essay-guide-content"><div class="card-kicker">PEDOMAN JAWABAN</div><p>'+clean(question.guide)+'</p><h4>Rubrik evaluasi mandiri</h4><ul>'+question.rubric.map(item=>'<li>'+clean(item)+'</li>').join('')+'</ul><div class="essay-guide-footnote">Nilai diri sendiri dengan memeriksa apakah setiap kriteria sudah dijelaskan secara akurat dan didukung alasan/contoh.</div></div>';
+  }
+  function renderEssayQuestion() {
+    if(!essayQuestions.length)return;
+    const q=essayQuestions[essayState.index];
+    $('essay-chapter').textContent=q.chapter;
+    $('essay-level').textContent=q.level;
+    $('essay-number').textContent='ESAI '+String(q.id).padStart(2,'0')+' / 10';
+    $('essay-title').textContent=q.title;
+    $('essay-prompt').textContent=q.prompt;
+    $('essay-answer').value=essayState.answers[essayState.index]||'';
+    $('essay-progress-text').textContent='Soal '+(essayState.index+1)+' dari '+essayQuestions.length;
+    $('essay-saved-count').textContent=essaySavedCount()+' jawaban tersimpan';
+    $('essay-progress-fill').style.width=((essayState.index+1)/essayQuestions.length*100)+'%';
+    $('essay-nav-grid').innerHTML=essayQuestions.map((item,i)=>'<button type="button" class="essay-nav-btn '+(i===essayState.index?'current ':'')+(String(essayState.answers[i]||'').trim()?'saved':'')+'" data-essay-index="'+i+'" aria-label="Buka esai '+(i+1)+'">'+(i+1)+'</button>').join('');
+    $('essay-nav-grid').querySelectorAll('[data-essay-index]').forEach(btn=>btn.addEventListener('click',()=>{
+      captureEssayDraft(); saveEssayProgress();
+      essayState.index=Number(btn.dataset.essayIndex); essayState.guideOpen=false; renderEssayQuestion();
+    }));
+    $('essay-guide-panel').innerHTML=essayRubricMarkup(q);
+    $('essay-guide-panel').classList.toggle('hidden',!essayState.guideOpen);
+    $('essay-guide-btn').textContent=essayState.guideOpen?'Tutup pedoman jawaban':'Lihat pedoman jawaban';
+    $('essay-prev-btn').disabled=essayState.index===0;
+    $('essay-next-btn').textContent=essayState.index===essayQuestions.length-1?'Selesai':'Berikutnya →';
+    $('essay-status').textContent=String(essayState.answers[essayState.index]||'').trim()?'Jawaban tersimpan di perangkat ini.':'Jawaban belum disimpan.';
+    $('essay-answer').oninput=function(){essayState.answers[essayState.index]=this.value;$('essay-status').textContent='Perubahan belum disimpan.';};
+  }
+  function captureEssayDraft() {
+    const field=$('essay-answer');
+    if(field && essayState.index<essayState.answers.length)essayState.answers[essayState.index]=field.value;
+  }
+  function openEssay(from) {
+    essayState.returnScreen=from||'home';
+    showScreen('essay');
+    renderEssayQuestion();
+  }
+  function navigateEssay(nextIndex) {
+    captureEssayDraft(); saveEssayProgress();
+    essayState.index=Math.max(0,Math.min(essayQuestions.length-1,nextIndex));
+    essayState.guideOpen=false; renderEssayQuestion();
+  }
+  function submitEssayDraft() {
+    captureEssayDraft(); saveEssayProgress();
+    $('essay-status').textContent='Jawaban tersimpan di perangkat ini.';
+    $('essay-saved-count').textContent=essaySavedCount()+' jawaban tersimpan';
+    renderEssayQuestion();
+    $('essay-status').textContent='Jawaban tersimpan di perangkat ini.';
+  }
+  function toggleEssayGuide() {
+    captureEssayDraft();
+    essayState.guideOpen=!essayState.guideOpen;
+    renderEssayQuestion();
+  }
+  function returnFromEssay() {
+    captureEssayDraft(); saveEssayProgress();
+    showScreen(essayState.returnScreen);
+    if(essayState.returnScreen==='quiz')renderQuestion();
+  }
+  function essayToPractice() {
+    captureEssayDraft(); saveEssayProgress();
+    if(essayState.returnScreen==='quiz') {showScreen('quiz');renderQuestion();}
+    else startQuiz(false);
+  }
   const state = {index: 0, answers: Array(questions.length).fill(null), submitted: Array(questions.length).fill(false), name: ''};
-  const storageKey = 'geoready-xii-progress-v1';
+  const storageKey = 'geoready-xii-progress-v2';
   const clean = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const keyArray = (arr) => [...arr].sort().join('');
   const isCorrect = (q, selected) => keyArray(selected || []) === keyArray(q.correct);
