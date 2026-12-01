@@ -343,6 +343,10 @@
         {title:'Perluasan kawasan terbangun Shanghai',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sprawling_Shanghai_2016-07-20.jpg/800px-Sprawling_Shanghai_2016-07-20.jpg',alt:'Citra Landsat Shanghai dari ruang angkasa',credit:'USGS/NASA Landsat · Domain publik',url:'https://commons.wikimedia.org/wiki/File:Sprawling_Shanghai_2016-07-20.jpg'},
         {title:'Lanskap perkotaan Jakarta',src:'https://commons.wikimedia.org/wiki/Special:FilePath/JakartaSkyline.jpg?width=1000',alt:'Foto skyline Jakarta menjelang senja',credit:'Georgi Kovachev · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:JakartaSkyline.jpg'}
       ],
+      growth:[
+        {title:'Kawasan perkotaan dan pusat pertumbuhan',src:'https://commons.wikimedia.org/wiki/Special:FilePath/JakartaSkyline.jpg?width=1000',alt:'Foto skyline Jakarta menjelang senja',credit:'Georgi Kovachev · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:JakartaSkyline.jpg'},
+        {title:'Koridor pelabuhan dan kegiatan logistik',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'}
+      ],
       industry:[
         {title:'Kawasan perkotaan dari citra Landsat',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Sprawling_Shanghai_2016-07-20.jpg/800px-Sprawling_Shanghai_2016-07-20.jpg',alt:'Citra satelit Landsat Shanghai',credit:'USGS/NASA Landsat · Domain publik',url:'https://commons.wikimedia.org/wiki/File:Sprawling_Shanghai_2016-07-20.jpg'},
         {title:'Pelabuhan dan logistik',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'}
@@ -359,10 +363,14 @@
       international:[
         {title:'Pelabuhan Rotterdam dari udara',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam dan kawasan logistik',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'},
         {title:'Terminal kontainer Manila',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg?width=1000',alt:'Foto udara terminal kontainer pelabuhan Manila',credit:'Patrick Roque · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg'}
+      ],
+      'global-market':[
+        {title:'Terminal kontainer dan perdagangan internasional',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg?width=1000',alt:'Foto udara terminal kontainer Manila',credit:'Patrick Roque · Wikimedia Commons · CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Manila_Port%27s_International_Container_terminal.jpg'},
+        {title:'Pelabuhan Rotterdam dan jaringan logistik',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Rotterdam_port_aerial.jpg?width=1000',alt:'Foto udara pelabuhan Rotterdam',credit:'Andrzej Otrębski · Wikimedia Commons · CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Rotterdam_port_aerial.jpg'}
       ]
     };
     const items=photos[topicId]||photos.wilayah;
-    return '<div class="summary-photo-section"><div class="summary-photo-heading">Foto dan contoh kenampakan nyata</div><div class="summary-photo-grid">'+items.map(p=>'<figure class="summary-photo-card"><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+clean(p.src)+'" alt="'+clean(p.alt)+'" loading="lazy"></a><figcaption><b>'+clean(p.title)+'</b><small>'+clean(p.credit)+'</small><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer">Lihat sumber foto ↗</a></figcaption></figure>').join('')+'</div></div>';
+    return '<div class="summary-photo-section"><div class="summary-photo-heading">Foto dan contoh kenampakan nyata</div><div class="summary-photo-grid">'+items.map(p=>'<figure class="summary-photo-card"><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer"><img src="'+clean(p.src)+'" alt="'+clean(p.alt)+'" loading="lazy"></a><figcaption><b>'+clean(p.title)+'</b><small>'+clean(p.credit)+'</small><a href="'+clean(p.url)+'" target="_blank" rel="noopener noreferrer">Lihat sumber dan lisensi foto ↗</a></figcaption></figure>').join('')+'</div></div>';
   }
   function renderIndustryVisual() {
     return `<div class="summary-visual-grid two">
