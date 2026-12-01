@@ -1,65 +1,96 @@
-# GeoReady, Latihan Interaktif Geografi Kelas XII
+# GeoReady
+## Bahan Materi dan Latihan soal PAS Kelas XII Edulab Cabang Madiun
 
-Website kuis statis untuk latihan prediksi Asesmen Akhir Semester Geografi Kelas XII.
+GeoReady adalah media pembelajaran Geografi Kelas XII Semester 1 untuk membantu siswa mempersiapkan Penilaian Akhir Semester (PAS). Website menyediakan materi visual, Buku Saku kata kunci, peta interaktif, latihan pilihan ganda, dan latihan esai.
 
-## Fitur
+## Fitur pembelajaran
 
-- 40 soal, terdiri dari 36 pilihan ganda sederhana dan 4 pilihan ganda kompleks.
-- Siswa memilih opsi langsung pada tampilan web.
-- Setelah tombol **Periksa jawaban** ditekan, status benar atau salah ditampilkan.
-- Setiap opsi menampilkan penjelasan, termasuk alasan mengapa distraktor tidak tepat.
-- Navigasi soal, progress, skor akhir, serta fitur meninjau jawaban.
-- Progres tersimpan pada browser/perangkat yang digunakan.
-- **Buku Saku Geografi** dengan 100 kartu kata kunci dalam tujuh kategori silabus.
-- **Rangkuman Materi** dengan penjelasan konsep inti dan diagram visual: wilayah formal/fungsional, K=3/K=4/K=7 Christaller, IPM, Industri 4.0 vs Society 5.0, model struktur kota, penginderaan jauh, alur SIG, contoh interpretasi citra, posisi silang Indonesia, dan integrasi ekonomi.
-- Pencarian kata kunci, filter bab, dan chip "ingat cepat" yang dapat diklik.
-- Buku Saku dapat dibuka dari halaman utama maupun saat siswa mengerjakan kuis.
-- **Rangkuman Materi** dalam delapan topik, dengan penjelasan ringkas, 91 butir konsep, dan diagram visual.
-- Visual mencakup wilayah formal/fungsional, prinsip Christaller K=3/K=4/K=7, tiga model struktur kota, tiga dimensi IPM, Industri 4.0 vs Society 5.0, alur penginderaan jauh, alur SIG, posisi silang Indonesia, dan tahapan integrasi ekonomi.
-- Contoh citra satelit nyata dari NASA Earth Observatory untuk perbandingan true colour dan false colour.
-- Peta dunia interaktif pada materi negara maju dan berkembang. Batas negara dapat diklik, dicari memakai nama Indonesia maupun nama internasional, serta diwarnai menurut klasifikasi IMF atau kelompok pendapatan Bank Dunia. Nama negara dan label peta ditampilkan dalam bahasa Indonesia dengan kode ISO sebagai pengenal data.
-- Peta mendukung zoom melalui tombol +/−, roda mouse, gestur pinch dua jari pada HP, dan geser/pan ketika diperbesar. Pencarian negara otomatis memusatkan serta memperbesar lokasi negara tersebut.
-- Panel profil negara menampilkan PDB total, PDB per kapita, jumlah penduduk, dan usia harapan hidup, masing-masing dengan tahun observasinya.
-- Batas negara menggunakan GeoJSON Natural Earth 1:50m dari GeoJSON Atlas (CC0), lebih rinci daripada skala 1:110m. Indikator statistik diambil langsung dari World Bank Indicators API saat halaman peta dibuka.
-- Tidak membutuhkan database atau server milik sendiri. Peta batas negara, statistik World Bank, dan satu gambar referensi NASA dimuat melalui koneksi internet saat fitur terkait dibuka.
+* **70 soal pilihan ganda**, terdiri dari 66 soal sederhana dan 4 soal pilihan ganda kompleks. Tingkat kesulitan bercampur antara pengenalan konsep dan studi kasus.
+* Setiap opsi pilihan ganda memiliki penjelasan, termasuk alasan opsi benar maupun alasan distraktor kurang tepat.
+* **10 soal esai**, terdiri dari 3 soal dasar dan 7 soal studi kasus. Siswa dapat mengetik dan menyimpan jawaban di perangkat, lalu membuka pedoman jawaban serta rubrik evaluasi mandiri.
+* **Buku Saku Geografi**, berisi kartu kata kunci dan konsep untuk membantu mengenali istilah yang sering muncul pada soal.
+* **Rangkuman Materi** dalam delapan kelompok topik, dilengkapi penjelasan, diagram, foto, contoh citra, dan catatan konsep.
+* **Peta Dunia Interaktif HDI**, dapat diperbesar atau diperkecil dengan tombol, scroll mouse, gestur pinch, dan geser peta. Klik negara untuk melihat nilai HDI dan tahun observasi.
+* **Peringkat 20 kabupaten/kota dengan IPM tertinggi di Indonesia**, berdasarkan angka BPS tahun 2025 yang disusun dari nilai kabupaten/kota.
+* Peta ekonomi dunia yang sudah ada tetap tersedia, dengan klasifikasi IMF dan kelompok pendapatan Bank Dunia, serta profil PDB, populasi, dan usia harapan hidup.
 
-## Menjalankan di komputer
+## Cakupan visual dan materi
 
-Buka `index.html` pada browser modern. Untuk pengalaman yang lebih konsisten, Anda juga dapat menjalankan server lokal sederhana dari folder ini:
+Materi visual meliputi wilayah formal dan fungsional, teori tempat sentral Christaller K=3/K=4/K=7, tiga model struktur ruang kota, tiga dimensi IPM, Revolusi Industri 4.0 dan Society 5.0, penginderaan jauh, unsur interpretasi citra, alur SIG, posisi silang Indonesia, dan tahapan integrasi ekonomi.
+
+Foto asli digunakan sebagai pelengkap ilustrasi. Foto Wikimedia Commons ditampilkan bersama nama pencipta dan tautan ke halaman sumber yang mencantumkan lisensi. Beberapa foto menggunakan Creative Commons Attribution ShareAlike 4.0, sebagian menggunakan Creative Commons Attribution ShareAlike 3.0. Citra Landsat NASA/USGS yang digunakan merupakan materi domain publik. Periksa halaman sumber masing-masing foto sebelum penggunaan ulang di luar media pembelajaran ini.
+
+## Sumber data dan cara membaca
+
+### Peta HDI dunia
+
+Peta HDI menggunakan seri negara UNDP Human Development Report 2025 yang disediakan melalui Our World in Data. Tahun referensi negara yang digunakan adalah **2023**, yaitu seri negara lengkap yang tersedia pada tabel unduhan HDRO ketika materi ini disusun. Human Development Report 2026 dirilis pada 1 Desember 2026, tetapi halaman unduhan statistik HDRO yang diperiksa masih menampilkan seri negara hingga 2023.
+
+HDI global menggunakan skala 0 sampai 1 dan menggabungkan tiga dimensi:
+* Kesehatan, diukur melalui angka harapan hidup saat lahir.
+* Pendidikan, diukur melalui rata-rata lama sekolah dan harapan lama sekolah.
+* Standar hidup, diukur melalui pendapatan nasional bruto per kapita dengan penyesuaian paritas daya beli.
+
+Kategori warna pada peta mengikuti kelompok HDI yang umum digunakan UNDP: sangat tinggi (0,800 ke atas), tinggi (0,700 sampai kurang dari 0,800), menengah (0,550 sampai kurang dari 0,700), dan rendah (di bawah 0,550). Negara yang tidak memiliki observasi pada seri yang digunakan ditampilkan sebagai data tidak tersedia.
+
+**HDI UNDP tidak sama persis dengan IPM BPS Indonesia.** Angka HDI dunia menggunakan skala 0 sampai 1 dan indikator pendapatan nasional bruto per kapita PPP. IPM BPS Indonesia menggunakan skala 0 sampai 100 serta indikator pengeluaran riil per kapita yang disesuaikan. Karena metode dan tahun referensinya berbeda, angka keduanya tidak boleh dibandingkan langsung tanpa penjelasan.
+
+Sumber:
+* [UNDP Human Development Report 2026](https://hdr.undp.org/content/human-development-report-2026)
+* [UNDP Human Development Data Center](https://hdr.undp.org/data-center/human-development-index)
+* [UNDP Documentation and Downloads](https://hdr.undp.org/data-center/documentation-and-downloads)
+* [Our World in Data, Human Development Index](https://ourworldindata.org/grapher/human-development-index)
+
+### Peringkat 20 kabupaten/kota Indonesia
+
+Daftar peringkat di website menggunakan nilai IPM kabupaten/kota tahun **2025** dari tabel statistik dan publikasi BPS. Nilai diurutkan dari tertinggi ke terendah. Daftar ini merupakan kompilasi pengurutan data BPS, bukan tabel peringkat nasional tersendiri yang diterbitkan sebagai daftar top 20 oleh BPS. Wilayah kota administrasi di DKI Jakarta tetap mengikuti nomenklatur tabel BPS.
+
+Sumber utama:
+* [BPS Indonesia, tabel IPM metode baru dengan UHH hasil Long Form SP2020](https://www.bps.go.id/id/statistics-table/2/MjIwNSMy/-metode-baru-indeks-pembangunan-manusia-umur-harapan-hidup-hasil-long-form-sp2020-.html)
+* [BPS Aceh, IPM kabupaten/kota 2025](https://aceh.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/indeks-pembangunan-manusia-menurut-kabupaten-kota-di-aceh--2014.html)
+* [BPS DI Yogyakarta, IPM kabupaten/kota 2025](https://yogyakarta.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/indeks-pembangunan-manusia-menurut-kabupaten-kota-di-provinsi-di-yogyakarta--2022.html)
+* [BPS DKI Jakarta, IPM kota administrasi 2025](https://jakarta.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/indeks-pembangunan-manusia-menurut-kabupaten-kota-di-dki-jakarta--2013.html)
+* [BPS Sulawesi Tenggara, IPM kabupaten/kota 2025](https://sultra.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/indeks-pembangunan-manusia-menurut-kabupaten-kota-di-provinsi-sulawesi-tenggara--2023.html)
+* [BPS Sulawesi Selatan, IPM kabupaten/kota 2025](https://sulsel.bps.go.id/id/statistics-table/3/V25GaFNHaExaMnhITm1sWmRrUlJZelJzYUc1SGR6MDkjMw%3D%3D/indeks-pembangunan-manusia-menurut-kabupaten-kota-di-provinsi-sulawesi-selatan--2022.html)
+* [BPS Bengkulu, IPM kabupaten/kota 2025](https://bengkulu.bps.go.id/id/statistics-table/2/NTM1IzI%3D/indeks-pembangunan-manusia-provinsi-bengkulu--2025.html)
+* [BPS Kota Madiun, rilis IPM 2025](https://madiunkota.bps.go.id/id/pressrelease/2025/12/01/253/indeks-pembangunan-manusia--ipm--kota-madiun-tahun-2025-mencapai-85-21-meningkat-0-61-poin-atau-0-72-persen-dibandingkan-tahun--sebelumnya.html)
+
+### Peta dan data lainnya
+
+* Batas negara dunia memakai Natural Earth 1:50m melalui [GeoJSON Atlas](https://github.com/BenPortner/geojson-atlas), lisensi CC0.
+* Data PDB, PDB per kapita, populasi, dan usia harapan hidup pada peta ekonomi memakai [World Bank Indicators API](https://data.worldbank.org/).
+* Foto dan citra ditautkan ke halaman sumber masing-masing. Kredit dan lisensi ditampilkan di bawah foto.
+
+## Privasi dan penyimpanan jawaban
+
+* Latihan pilihan ganda dinilai di browser. Jawaban dan progres disimpan pada browser/perangkat yang digunakan.
+* Jawaban esai disimpan pada browser/perangkat yang sama melalui localStorage. Jawaban esai tidak dikirim ke server.
+* Penilaian esai tidak dilakukan otomatis. Siswa menggunakan pedoman dan rubrik untuk evaluasi mandiri.
+* Tutor tidak dapat melihat rekap jawaban seluruh siswa secara terpusat. Untuk pengumpulan nilai kelas diperlukan integrasi backend atau formulir terpisah.
+
+Peta dunia, data indikator, dan foto eksternal memerlukan koneksi internet. Jika sumber eksternal tidak dapat diakses, bagian terkait dapat menampilkan pesan bahwa data belum berhasil dimuat.
+
+## Menjalankan secara lokal
+
+Buka `index.html` dengan browser modern. Untuk pengalaman lebih konsisten, jalankan server lokal dari folder proyek:
 
 ```bash
 python -m http.server 8000
 ```
 
-Lalu buka `http://localhost:8000`.
+Kemudian buka `http://localhost:8000`.
 
-## Menerbitkan dengan GitHub Pages
+## GitHub Pages
 
-1. Masuk ke GitHub dan buat repository baru, misalnya `latihan-geografi-xii`.
-2. Ekstrak ZIP proyek ini. Unggah **isi folder** proyek ke root repository. Pastikan `index.html`, `styles.css`, `app.js`, dan `quiz-data.js` berada pada tingkat teratas repository.
-3. Buka **Settings → Pages** pada repository.
-4. Pada bagian **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/(root)`, lalu klik **Save**.
-6. Tunggu proses deployment GitHub Pages selesai. URL situs akan muncul di halaman Pages, biasanya berbentuk `https://USERNAME.github.io/NAMA-REPOSITORY/`.
-
-## Catatan penting untuk tutor
-
-- Website ini sepenuhnya berjalan di browser. Tidak ada data siswa, nama, jawaban, atau nilai yang dikirim ke GitHub atau ke server lain.
-- Progress tersimpan hanya pada browser/perangkat yang sama melalui `localStorage`. Menghapus data browser dapat menghapus progress.
-- Tutor tidak dapat melihat rekap jawaban seluruh siswa secara terpusat. Untuk mengumpulkan hasil kelas, diperlukan backend atau integrasi formulir/database terpisah.
-- Penilaian memberi 1 poin jika jawaban satu soal tepat seluruhnya. Untuk pilihan ganda kompleks, siswa harus memilih seluruh kunci yang benar dan tidak memilih opsi yang salah. Tidak ada nilai parsial.
-- Website tidak menggunakan framework atau database. Peta dunia mengambil GeoJSON dari GeoJSON Atlas, statistik negara dari World Bank Indicators API, dan satu contoh citra satelit dari NASA Earth Observatory. Semua sumber tersebut memerlukan koneksi internet.
-- Buku Saku disusun dari cakupan silabus Geografi Kelas XII Semester 1 dan pola materi pada soal persiapan SAS yang diberikan. Sejumlah istilah pendukung dan penjelasan ringkas dipakai untuk membantu mengingat konsep. Kata kunci adalah petunjuk belajar, bukan rumus bahwa sebuah istilah selalu menghasilkan satu jawaban. Tetap baca konteks soal dan ikuti penekanan guru/buku teks yang digunakan di kelas.
+Repository ini menggunakan GitHub Pages dari branch `main` dan folder root `/(root)`. Setelah perubahan di-commit, GitHub Actions membangun dan menerbitkan website secara otomatis.
 
 ## Struktur file
 
-- `index.html`: struktur halaman dan komponen UI.
-- `styles.css`: desain responsif untuk desktop dan ponsel.
-- `app.js`: logika kuis, penilaian, navigasi, dan penyimpanan lokal.
-- `quiz-data.js`: 40 soal, kunci, dan pembahasan setiap opsi.
-- `buku-saku-data.js`: ringkasan kata kunci, konsep, penjelasan, dan jebakan konsep untuk buku saku.
-- `rangkuman-data.js`: ringkasan konsep dan pokok bahasan per bab untuk halaman Rangkuman Materi.
-- Peta dunia mengambil geometri dari `https://raw.githubusercontent.com/BenPortner/geojson-atlas/main/geojson/natural_earth/world/50m/ne_50m_admin_0_countries.geojson`.
-- Statistik negara menggunakan indikator World Bank: `NY.GDP.MKTP.CD`, `NY.GDP.PCAP.CD`, `SP.POP.TOTL`, dan `SP.DYN.LE00.IN`.
-- `rangkuman-data.js`: ringkasan materi per bab dan pokok bahasan berdasarkan silabus.
-
+* `index.html`: struktur halaman dan komponen UI.
+* `styles.css`: desain responsif untuk desktop dan ponsel.
+* `app.js`: logika kuis, peta interaktif, navigasi, dan penyimpanan lokal.
+* `quiz-data.js`: 70 soal pilihan ganda beserta kunci dan pembahasan tiap opsi.
+* `essay-data.js`: 10 soal esai, pedoman jawaban, dan rubrik evaluasi mandiri.
+* `buku-saku-data.js`: kartu kata kunci dan konsep.
+* `rangkuman-data.js`: rangkuman materi per bab dan visualisasi.
+* `ipm-data.js`: sumber data HDI dan daftar IPM top 20 kabupaten/kota Indonesia.
