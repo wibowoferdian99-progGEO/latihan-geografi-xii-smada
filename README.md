@@ -5,7 +5,7 @@ GeoReady adalah media pembelajaran Geografi Kelas XII Semester 1 untuk membantu 
 
 ## Fitur pembelajaran
 
-* **70 soal pilihan ganda**, terdiri dari 66 soal sederhana dan 4 soal pilihan ganda kompleks. Tingkat kesulitan bercampur antara pengenalan konsep dan studi kasus.
+* **70 soal pilihan ganda**, terdiri dari 63 soal sederhana dan 7 soal pilihan ganda kompleks. Tingkat kesulitan bercampur antara pengenalan konsep dan studi kasus.
 * Setiap opsi pilihan ganda memiliki penjelasan, termasuk alasan opsi benar maupun alasan distraktor kurang tepat.
 * **10 soal esai**, terdiri dari 3 soal dasar dan 7 soal studi kasus. Siswa dapat mengetik dan menyimpan jawaban di perangkat, lalu membuka pedoman jawaban serta rubrik evaluasi mandiri.
 * **Buku Saku Geografi**, berisi kartu kata kunci dan konsep untuk membantu mengenali istilah yang sering muncul pada soal.
