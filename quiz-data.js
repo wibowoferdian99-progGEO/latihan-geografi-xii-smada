@@ -1611,8 +1611,8 @@ window.GEO_QUIZ = [
       },
       {
         "key": "B",
-        "text": "threshold",
-        "explanation": "Threshold memang jumlah minimum konsumen, jadi pilihan ini sebenarnya tepat."
+        "text": "centrality",
+        "explanation": "Centrality menunjukkan tingkat kepentingan atau daya tarik suatu pusat pelayanan, bukan jumlah minimum konsumen agar layanan dapat bertahan."
       },
       {
         "key": "C",
