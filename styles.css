@@ -296,3 +296,25 @@
 .summary-photo-card figcaption small{font-size:8px;line-height:1.45;color:#8a978e}
 .summary-photo-card figcaption a{font-size:8px;color:#3d7552;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:650px){.summary-photo-grid{grid-template-columns:1fr}.summary-photo-card img{height:190px}}
+
+/* Keep the long Edulab PAS title legible without dominating the home screen. */
+.welcome-copy h1{
+  font-size:clamp(34px,3.5vw,48px);
+  line-height:1.12;
+  letter-spacing:-1.9px;
+  max-width:790px;
+}
+.welcome-copy h1 em{display:inline}
+.welcome-copy .lead{max-width:700px}
+.question-nav .question-grid{
+  max-height:390px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:2px 3px 2px 0;
+  scrollbar-width:thin;
+  scrollbar-color:#cbdacc transparent;
+}
+@media(max-width:700px){
+  .welcome-copy h1{font-size:clamp(33px,8.3vw,42px);letter-spacing:-1.6px;line-height:1.1}
+  .question-nav .question-grid{max-height:none;overflow:visible;grid-template-columns:repeat(10,minmax(0,1fr))}
+}
