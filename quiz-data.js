@@ -1486,5 +1486,1115 @@ window.GEO_QUIZ = [
       "E"
     ],
     "explanation": "ASEAN beranggotakan negara Asia Tenggara, Uni Eropa merupakan integrasi regional Eropa, WTO mengatur kerangka perdagangan multilateral, dan APEC merupakan forum kerja sama ekonomi Asia Pasifik. Pernyataan D salah karena APEC bukan organisasi khusus negara Eropa."
+  },
+  {
+    "id": 41,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Pemerintah membagi wilayah berdasarkan kesamaan curah hujan, jenis tanah, dan bentuk lahan untuk menyusun arahan komoditas pertanian. Dasar pengelompokan tersebut adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "wilayah fungsional karena ada arus komoditas",
+        "explanation": "Arus komoditas bukan dasar yang disebutkan. Soal menekankan kesamaan karakter fisik."
+      },
+      {
+        "key": "B",
+        "text": "wilayah formal karena keseragaman karakteristik",
+        "explanation": "Benar. Wilayah formal dibentuk oleh kesamaan ciri, termasuk iklim, tanah, dan bentuk lahan."
+      },
+      {
+        "key": "C",
+        "text": "wilayah nodal karena memiliki satu pusat",
+        "explanation": "Wilayah nodal memerlukan pusat dan wilayah belakang yang saling terhubung."
+      },
+      {
+        "key": "D",
+        "text": "wilayah metropolitan karena penduduknya padat",
+        "explanation": "Metropolitan berkaitan dengan kawasan perkotaan besar, bukan kesamaan kondisi fisik."
+      },
+      {
+        "key": "E",
+        "text": "hinterland karena menjadi pemasok kota",
+        "explanation": "Hinterland adalah daerah belakang suatu pusat, bukan klasifikasi berdasarkan homogenitas."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Kesamaan karakteristik fisik menunjukkan wilayah formal atau homogen."
+  },
+  {
+    "id": 42,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Sebuah RDTR menetapkan suatu persil sebagai zona perdagangan dan jasa. Seorang pemilik lahan hendak membangun pabrik yang berpotensi mengganggu fungsi kawasan tersebut. Prinsip yang harus diperiksa pertama kali adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "lokasi pusat kota terdekat",
+        "explanation": "Kedekatan dengan pusat kota tidak otomatis membuat kegiatan sesuai dengan zonasi."
+      },
+      {
+        "key": "B",
+        "text": "jumlah penduduk kecamatan",
+        "explanation": "Jumlah penduduk dapat menjadi data pendukung, tetapi bukan ketentuan utama kesesuaian pemanfaatan ruang."
+      },
+      {
+        "key": "C",
+        "text": "kesesuaian kegiatan dengan peruntukan zonasi",
+        "explanation": "Benar. Pemanfaatan ruang harus mengikuti ketentuan zonasi dan rencana tata ruang yang berlaku."
+      },
+      {
+        "key": "D",
+        "text": "keinginan pemilik lahan",
+        "explanation": "Hak atas lahan tidak berarti semua jenis kegiatan dapat dilakukan tanpa memperhatikan rencana ruang."
+      },
+      {
+        "key": "E",
+        "text": "harga tanah tertinggi",
+        "explanation": "Harga tanah merupakan pertimbangan ekonomi, bukan dasar legal kesesuaian pemanfaatan ruang."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "RDTR memuat rincian pemanfaatan ruang dan ketentuan zonasi. Kegiatan harus sesuai dengan peruntukan zona."
+  },
+  {
+    "id": 43,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Sebuah kota tumbuh cepat, tetapi tenaga kerja terampil dan modal dari desa sekitar berpindah ke kota tanpa menciptakan manfaat berarti di daerah asal. Fenomena ini disebut ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "trickle-down effect",
+        "explanation": "Trickle-down adalah penyebaran manfaat dari pusat ke wilayah sekitarnya."
+      },
+      {
+        "key": "B",
+        "text": "backwash effect",
+        "explanation": "Benar. Backwash effect terjadi ketika pusat pertumbuhan menarik sumber daya dari wilayah belakang sehingga ketimpangan dapat membesar."
+      },
+      {
+        "key": "C",
+        "text": "multiplier effect yang merata",
+        "explanation": "Efek pengganda menggambarkan dampak lanjutan aktivitas ekonomi, bukan pengurasan sumber daya dari pinggiran."
+      },
+      {
+        "key": "D",
+        "text": "komplementaritas",
+        "explanation": "Komplementaritas adalah hubungan saling melengkapi kebutuhan antardaerah."
+      },
+      {
+        "key": "E",
+        "text": "aglomerasi positif",
+        "explanation": "Aglomerasi adalah pemusatan kegiatan ekonomi, bukan istilah khusus untuk pengurasan sumber daya."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Penarikan modal dan tenaga kerja ke pusat yang melemahkan wilayah sekitar merupakan backwash effect."
+  },
+  {
+    "id": 44,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Dalam teori tempat sentral Christaller, sebuah pusat pelayanan tingkat tinggi dapat bertahan karena jumlah konsumen minimum di wilayah pasarnya mencukupi. Konsep jumlah konsumen minimum tersebut disebut ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "range",
+        "explanation": "Range adalah jarak maksimum yang bersedia ditempuh konsumen untuk memperoleh barang atau jasa."
+      },
+      {
+        "key": "B",
+        "text": "threshold",
+        "explanation": "Threshold memang jumlah minimum konsumen, jadi pilihan ini sebenarnya tepat."
+      },
+      {
+        "key": "C",
+        "text": "hinterland",
+        "explanation": "Hinterland adalah wilayah belakang yang dilayani oleh pusat kegiatan."
+      },
+      {
+        "key": "D",
+        "text": "ambang batas (threshold)",
+        "explanation": "Benar. Threshold adalah jumlah minimum permintaan atau konsumen agar suatu layanan dapat beroperasi secara ekonomis."
+      },
+      {
+        "key": "E",
+        "text": "hierarki",
+        "explanation": "Hierarki menunjukkan tingkat atau urutan pusat pelayanan, bukan jumlah minimum konsumen."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Threshold adalah ambang permintaan minimum agar barang atau jasa dapat tersedia secara berkelanjutan."
+  },
+  {
+    "id": 45,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Sebuah klinik spesialis hanya terdapat di kota besar. Warga dari daerah yang lebih jauh tetap datang karena layanan tersebut sulit ditemukan di tempat lain. Dalam teori tempat sentral, jarak maksimum yang bersedia ditempuh konsumen untuk memperoleh layanan disebut ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "range",
+        "explanation": "Benar. Range adalah jarak maksimum yang bersedia ditempuh konsumen untuk mendapatkan barang atau jasa."
+      },
+      {
+        "key": "B",
+        "text": "threshold",
+        "explanation": "Threshold adalah jumlah minimum konsumen agar layanan dapat bertahan."
+      },
+      {
+        "key": "C",
+        "text": "aksesibilitas relatif",
+        "explanation": "Aksesibilitas mengukur kemudahan mencapai lokasi, bukan jarak maksimum yang bersedia ditempuh."
+      },
+      {
+        "key": "D",
+        "text": "centrality",
+        "explanation": "Centrality menunjukkan tingkat kepentingan suatu pusat pelayanan."
+      },
+      {
+        "key": "E",
+        "text": "market share",
+        "explanation": "Market share adalah bagian pasar yang dikuasai penyedia barang atau jasa."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Range mengacu pada jangkauan jarak konsumen menuju suatu pusat pelayanan."
+  },
+  {
+    "id": 46,
+    "chapter": "Bab 1. Wilayah, Tata Ruang, dan Pengembangan Wilayah",
+    "type": "single",
+    "question": "Metode klasifikasi wilayah yang tepat untuk mengidentifikasi kawasan rawan longsor adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "mengelompokkan wilayah menurut jumlah penduduk saja",
+        "explanation": "Jumlah penduduk tidak cukup untuk menggambarkan bahaya longsor."
+      },
+      {
+        "key": "B",
+        "text": "menentukan wilayah berdasarkan kedekatan ke pusat perdagangan",
+        "explanation": "Kedekatan ke pusat perdagangan tidak mewakili faktor fisik penyebab longsor."
+      },
+      {
+        "key": "C",
+        "text": "menggunakan batas administrasi tanpa indikator fisik",
+        "explanation": "Batas administrasi dapat dipakai sebagai unit analisis, tetapi tidak cukup untuk menilai kerawanan."
+      },
+      {
+        "key": "D",
+        "text": "memilih wilayah dengan pendapatan tertinggi",
+        "explanation": "Pendapatan bukan indikator utama kerawanan longsor."
+      },
+      {
+        "key": "E",
+        "text": "menggabungkan kemiringan lereng, litologi, curah hujan, dan tutupan lahan",
+        "explanation": "Benar. Indikator fisik yang relevan perlu dipilih dan dianalisis untuk mengelompokkan tingkat kerawanan."
+      }
+    ],
+    "correct": [
+      "E"
+    ],
+    "explanation": "Klasifikasi wilayah harus menggunakan indikator yang sesuai tujuan. Kerawanan longsor terutama memerlukan indikator fisik dan lingkungan."
+  },
+  {
+    "id": 47,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Kabupaten A memiliki PDRB per kapita lebih tinggi daripada Kabupaten B, tetapi angka harapan hidup dan rata-rata lama sekolah di Kabupaten A lebih rendah. Kesimpulan yang paling tepat adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "Kabupaten A pasti memiliki IPM lebih tinggi",
+        "explanation": "IPM tidak ditentukan oleh pendapatan saja."
+      },
+      {
+        "key": "B",
+        "text": "PDRB per kapita sama dengan IPM",
+        "explanation": "PDRB per kapita adalah indikator ekonomi, sedangkan IPM merupakan indeks komposit tiga dimensi."
+      },
+      {
+        "key": "C",
+        "text": "peringkat IPM tidak dapat disimpulkan hanya dari PDRB per kapita",
+        "explanation": "Benar. Kesehatan, pendidikan, dan standar hidup sama-sama memengaruhi IPM."
+      },
+      {
+        "key": "D",
+        "text": "Kabupaten B pasti lebih miskin",
+        "explanation": "Informasi yang diberikan tidak cukup untuk menyimpulkan tingkat kemiskinan."
+      },
+      {
+        "key": "E",
+        "text": "harapan hidup tidak berpengaruh terhadap IPM",
+        "explanation": "Umur harapan hidup merupakan komponen dimensi kesehatan dalam IPM."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "IPM menggabungkan dimensi kesehatan, pendidikan, dan standar hidup layak sehingga tidak identik dengan pendapatan."
+  },
+  {
+    "id": 48,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Sebuah pemerintah kota menggunakan sensor lalu lintas, data GPS, dan analitik untuk mengatur lampu lalu lintas secara otomatis. Teknologi yang paling langsung menggambarkan praktik Industri 4.0 adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "IoT dan big data",
+        "explanation": "Benar. Sensor yang terhubung dan analisis data dalam skala besar merupakan ciri penting Industri 4.0."
+      },
+      {
+        "key": "B",
+        "text": "mesin uap dan tenaga mekanik",
+        "explanation": "Ini lebih dekat dengan Revolusi Industri 1.0."
+      },
+      {
+        "key": "C",
+        "text": "produksi massal dengan listrik saja",
+        "explanation": "Elektrifikasi dan lini produksi merupakan ciri utama Revolusi Industri 2.0."
+      },
+      {
+        "key": "D",
+        "text": "komputerisasi tanpa konektivitas",
+        "explanation": "Komputerisasi merupakan unsur Revolusi Industri 3.0, tetapi kasus ini menonjolkan perangkat yang saling terhubung."
+      },
+      {
+        "key": "E",
+        "text": "pertukaran barang secara barter",
+        "explanation": "Barter bukan teknologi digital Industri 4.0."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "IoT menghubungkan sensor/perangkat, sedangkan big data membantu analisis dan pengambilan keputusan."
+  },
+  {
+    "id": 49,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Sebuah sistem layanan publik menggunakan AI untuk menyaring permohonan bantuan sosial. Agar sesuai dengan semangat Society 5.0, kebijakan yang paling tepat adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "menyerahkan seluruh keputusan kepada algoritma",
+        "explanation": "Keputusan otomatis tanpa pengawasan berisiko mengabaikan konteks dan hak warga."
+      },
+      {
+        "key": "B",
+        "text": "mengumpulkan semua data pribadi tanpa batas",
+        "explanation": "Pengumpulan data harus proporsional, transparan, dan melindungi privasi."
+      },
+      {
+        "key": "C",
+        "text": "meniadakan petugas manusia dari seluruh proses",
+        "explanation": "Society 5.0 menempatkan manusia sebagai pusat, bukan menghapus peran manusia."
+      },
+      {
+        "key": "D",
+        "text": "menggunakan AI untuk membantu petugas dengan audit dan mekanisme keberatan",
+        "explanation": "Benar. Teknologi mendukung penyelesaian masalah manusia, dengan akuntabilitas dan pengawasan."
+      },
+      {
+        "key": "E",
+        "text": "menolak semua teknologi digital",
+        "explanation": "Society 5.0 justru memanfaatkan teknologi, tetapi diarahkan untuk kesejahteraan manusia."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Society 5.0 menekankan teknologi berpusat pada manusia, termasuk pengawasan, transparansi, dan perlindungan hak."
+  },
+  {
+    "id": 50,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Pemerintah desa mengadakan musyawarah, memetakan kebutuhan warga, lalu menyusun prioritas pembangunan berdasarkan aspirasi masyarakat. Pendekatan pembangunan yang dominan adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "top-down",
+        "explanation": "Top-down dimulai dari arahan dan keputusan tingkat atas."
+      },
+      {
+        "key": "B",
+        "text": "bottom-up",
+        "explanation": "Benar. Bottom-up berangkat dari kebutuhan dan aspirasi masyarakat setempat."
+      },
+      {
+        "key": "C",
+        "text": "sentralisasi penuh",
+        "explanation": "Sentralisasi memusatkan keputusan pada tingkat pemerintahan yang lebih tinggi."
+      },
+      {
+        "key": "D",
+        "text": "eksklusif sektoral",
+        "explanation": "Pendekatan sektoral saja tidak menggambarkan partisipasi warga dalam penentuan prioritas."
+      },
+      {
+        "key": "E",
+        "text": "market-driven murni",
+        "explanation": "Market-driven berangkat dari mekanisme pasar, bukan musyawarah kebutuhan publik."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Pendekatan bottom-up melibatkan masyarakat sebagai sumber identifikasi kebutuhan dan perumusan program."
+  },
+  {
+    "id": 51,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Pemerintah membangun rumah sakit, sekolah, serta jaringan air bersih di daerah tertinggal. Kebijakan tersebut paling langsung meningkatkan dimensi IPM ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "kesehatan dan pendidikan",
+        "explanation": "Benar. Rumah sakit memperkuat layanan kesehatan, sedangkan sekolah meningkatkan akses pendidikan."
+      },
+      {
+        "key": "B",
+        "text": "standar hidup saja",
+        "explanation": "Air bersih dan layanan dasar dapat mendukung kualitas hidup, tetapi rumah sakit dan sekolah langsung berkaitan dengan kesehatan dan pendidikan."
+      },
+      {
+        "key": "C",
+        "text": "ekspor dan investasi",
+        "explanation": "Ekspor dan investasi bukan dimensi dasar IPM."
+      },
+      {
+        "key": "D",
+        "text": "struktur ekonomi primer",
+        "explanation": "Struktur sektor ekonomi bukan komponen langsung IPM."
+      },
+      {
+        "key": "E",
+        "text": "kepadatan penduduk",
+        "explanation": "Kepadatan penduduk bukan dimensi pembentuk IPM."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Dimensi IPM terdiri atas kesehatan, pendidikan, dan standar hidup layak. Contoh pembangunan tersebut terutama memperkuat dua dimensi pertama."
+  },
+  {
+    "id": 52,
+    "chapter": "Bab 2. Pembangunan Wilayah, Revolusi Industri, dan Kesejahteraan",
+    "type": "single",
+    "question": "Pembangunan kawasan industri meningkatkan PDRB, tetapi mencemari sungai dan mengurangi akses air bersih warga. Evaluasi yang paling sesuai dengan paradigma pembangunan berkelanjutan adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "mengukur keberhasilan hanya dari kenaikan PDRB",
+        "explanation": "Pertumbuhan ekonomi saja tidak menangkap biaya sosial dan lingkungan."
+      },
+      {
+        "key": "B",
+        "text": "mengabaikan pencemaran karena lapangan kerja bertambah",
+        "explanation": "Pembangunan berkelanjutan tidak membenarkan kerusakan lingkungan tanpa mitigasi."
+      },
+      {
+        "key": "C",
+        "text": "menghentikan seluruh kegiatan ekonomi tanpa analisis",
+        "explanation": "Tindakan harus didasarkan pada evaluasi dampak, pengendalian, dan alternatif yang proporsional."
+      },
+      {
+        "key": "D",
+        "text": "mengganti indikator sosial dengan indikator produksi",
+        "explanation": "Indikator sosial dan lingkungan tetap harus diperhitungkan."
+      },
+      {
+        "key": "E",
+        "text": "menilai keseimbangan aspek ekonomi, sosial, dan lingkungan",
+        "explanation": "Benar. Pembangunan berkelanjutan mengintegrasikan ketiga dimensi tersebut."
+      }
+    ],
+    "correct": [
+      "E"
+    ],
+    "explanation": "Pembangunan berkelanjutan menyeimbangkan pertumbuhan ekonomi, kesejahteraan sosial, dan perlindungan lingkungan."
+  },
+  {
+    "id": 53,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Sebuah desa memiliki adat yang kuat, hubungan sosial akrab, sarana transportasi terbatas, dan kegiatan ekonomi yang masih sangat bergantung pada pertanian tradisional. Tahap perkembangan desa yang paling sesuai adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "swasembada",
+        "explanation": "Desa swasembada umumnya memiliki sarana, teknologi, dan diversifikasi kegiatan yang lebih maju."
+      },
+      {
+        "key": "B",
+        "text": "swakarya",
+        "explanation": "Desa swakarya merupakan tahap transisi menuju kemajuan."
+      },
+      {
+        "key": "C",
+        "text": "swadaya",
+        "explanation": "Benar. Desa swadaya memiliki karakter relatif tradisional, akses terbatas, dan kuatnya pola adat."
+      },
+      {
+        "key": "D",
+        "text": "metropolitan",
+        "explanation": "Metropolitan adalah kawasan perkotaan besar."
+      },
+      {
+        "key": "E",
+        "text": "suburban",
+        "explanation": "Suburban mengacu pada kawasan pinggiran kota."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Ciri tradisional, sarana terbatas, dan ketergantungan pada kegiatan agraris sesuai dengan desa swadaya."
+  },
+  {
+    "id": 54,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Permukiman desa tumbuh memanjang mengikuti tepi sungai karena sungai menjadi sumber air dan jalur mobilitas utama. Pola permukiman tersebut disebut ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "memusat",
+        "explanation": "Pola memusat mengelompok di sekitar satu titik, seperti sumber air atau fasilitas."
+      },
+      {
+        "key": "B",
+        "text": "tersebar",
+        "explanation": "Pola tersebar memiliki jarak antarrumah relatif berjauhan."
+      },
+      {
+        "key": "C",
+        "text": "radial",
+        "explanation": "Pola radial menyebar dari titik pusat ke beberapa arah."
+      },
+      {
+        "key": "D",
+        "text": "melingkar",
+        "explanation": "Pola melingkar mengitari suatu pusat."
+      },
+      {
+        "key": "E",
+        "text": "linear",
+        "explanation": "Benar. Pola linear memanjang mengikuti unsur geografis seperti sungai, pantai, jalan, atau lembah."
+      }
+    ],
+    "correct": [
+      "E"
+    ],
+    "explanation": "Pola linear terbentuk mengikuti koridor fisik atau jaringan transportasi."
+  },
+  {
+    "id": 55,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Desa menghasilkan beras, sedangkan kota menyediakan mesin penggilingan, lembaga keuangan, dan pasar. Hubungan saling melengkapi tersebut merupakan ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "komplementaritas",
+        "explanation": "Benar. Komplementaritas terjadi ketika dua wilayah memiliki perbedaan potensi dan saling membutuhkan."
+      },
+      {
+        "key": "B",
+        "text": "intervening opportunity",
+        "explanation": "Intervening opportunity adalah adanya alternatif lebih dekat yang mengurangi interaksi dengan tempat jauh."
+      },
+      {
+        "key": "C",
+        "text": "segregasi",
+        "explanation": "Segregasi adalah pemisahan kelompok atau fungsi ruang, bukan hubungan saling melengkapi."
+      },
+      {
+        "key": "D",
+        "text": "backwash effect",
+        "explanation": "Backwash effect adalah pengurasan sumber daya oleh pusat pertumbuhan."
+      },
+      {
+        "key": "E",
+        "text": "aglomerasi",
+        "explanation": "Aglomerasi adalah pemusatan aktivitas di satu kawasan."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Komplementaritas terjadi karena perbedaan potensi dan kebutuhan antardaerah."
+  },
+  {
+    "id": 56,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Penduduk Desa A lebih banyak berbelanja di Kota B daripada Kota C, meskipun Kota C lebih besar. Kota C memiliki pusat perbelanjaan yang lebih dekat dan menawarkan barang serupa. Faktor yang mengurangi interaksi dengan Kota B adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "transferabilitas",
+        "explanation": "Transferabilitas berkaitan dengan kemudahan perpindahan dan biaya transportasi."
+      },
+      {
+        "key": "B",
+        "text": "kesempatan antara (intervening opportunity)",
+        "explanation": "Benar. Adanya alternatif yang lebih dekat dan mampu memenuhi kebutuhan mengurangi kebutuhan menuju pusat yang lebih jauh."
+      },
+      {
+        "key": "C",
+        "text": "komplementaritas",
+        "explanation": "Komplementaritas menjelaskan saling melengkapi kebutuhan, bukan adanya alternatif perantara."
+      },
+      {
+        "key": "D",
+        "text": "urban sprawl",
+        "explanation": "Urban sprawl adalah perluasan kawasan terbangun ke pinggiran kota."
+      },
+      {
+        "key": "E",
+        "text": "threshold",
+        "explanation": "Threshold adalah jumlah minimum konsumen bagi suatu layanan."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Intervening opportunity menjelaskan mengapa alternatif yang lebih dekat dapat mengurangi arus menuju lokasi yang lebih jauh."
+  },
+  {
+    "id": 57,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Dua kota memiliki jumlah penduduk yang sama, tetapi jarak antarkota semakin jauh dan waktu tempuh meningkat. Berdasarkan model gravitasi, kecenderungan interaksi kedua kota akan ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "meningkat tanpa batas",
+        "explanation": "Jarak yang semakin besar biasanya menambah hambatan interaksi."
+      },
+      {
+        "key": "B",
+        "text": "tetap sama karena penduduknya sama",
+        "explanation": "Jarak juga menjadi faktor dalam model gravitasi."
+      },
+      {
+        "key": "C",
+        "text": "menjadi nol dalam semua keadaan",
+        "explanation": "Interaksi dapat berkurang, tetapi tidak selalu menjadi nol."
+      },
+      {
+        "key": "D",
+        "text": "menurun karena hambatan jarak bertambah",
+        "explanation": "Benar. Interaksi cenderung berbanding lurus dengan ukuran massa penduduk dan berbanding terbalik dengan hambatan jarak."
+      },
+      {
+        "key": "E",
+        "text": "berubah menjadi wilayah formal",
+        "explanation": "Model gravitasi tidak mengubah jenis klasifikasi wilayah."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Model gravitasi memperkirakan interaksi meningkat dengan massa penduduk dan menurun ketika jarak/hambatan bertambah."
+  },
+  {
+    "id": 58,
+    "chapter": "Bab 3. Interaksi Keruangan Desa dan Kota",
+    "type": "single",
+    "question": "Sebuah kota berkembang di sepanjang jalan utama dan jalur kereta api. Kawasan industri memanjang mengikuti koridor tersebut, sementara zona permukiman membentuk sektor-sektor. Model struktur kota yang sesuai adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "konsentris Burgess",
+        "explanation": "Model Burgess menggambarkan zona melingkar berpusat pada CBD."
+      },
+      {
+        "key": "B",
+        "text": "sektor Hoyt",
+        "explanation": "Benar. Model Hoyt menjelaskan pertumbuhan fungsi kota dalam bentuk sektor yang mengikuti koridor transportasi."
+      },
+      {
+        "key": "C",
+        "text": "inti berganda Harris-Ullman",
+        "explanation": "Model inti berganda menunjukkan banyak pusat kegiatan terpisah."
+      },
+      {
+        "key": "D",
+        "text": "kota taman Howard",
+        "explanation": "Konsep kota taman menekankan kota terencana dengan ruang hijau dan pembatasan pertumbuhan."
+      },
+      {
+        "key": "E",
+        "text": "wilayah nodal",
+        "explanation": "Wilayah nodal adalah konsep wilayah fungsional, bukan model sektor struktur internal kota."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Koridor transportasi yang mengarahkan pertumbuhan sektor-sektor merupakan ciri model Hoyt."
+  },
+  {
+    "id": 59,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Jarak dua titik pada peta adalah 4 cm. Skala peta 1:250.000. Jarak sebenarnya kedua titik tersebut adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 km",
+        "explanation": "Perhitungan 4 cm × 250.000 = 1.000.000 cm, yaitu 10 km."
+      },
+      {
+        "key": "B",
+        "text": "2,5 km",
+        "explanation": "Nilai ini tidak sesuai dengan hasil konversi."
+      },
+      {
+        "key": "C",
+        "text": "10 km",
+        "explanation": "Benar. 4 × 250.000 cm = 1.000.000 cm = 10.000 m = 10 km."
+      },
+      {
+        "key": "D",
+        "text": "25 km",
+        "explanation": "Nilai ini 2,5 kali lebih besar dari hasil yang benar."
+      },
+      {
+        "key": "E",
+        "text": "100 km",
+        "explanation": "Nilai ini terlalu besar karena terjadi kesalahan konversi satuan."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Jarak sebenarnya = jarak peta × penyebut skala. Pastikan konversi sentimeter ke kilometer dilakukan dengan benar."
+  },
+  {
+    "id": 60,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Pada citra inframerah dekat (NIR) dengan komposit warna semu yang umum, vegetasi sehat sering tampak merah karena ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "tanaman memantulkan cahaya merah tampak paling kuat",
+        "explanation": "Warna merah pada komposit tidak berarti objek sedang memantulkan kanal merah tampak paling kuat."
+      },
+      {
+        "key": "B",
+        "text": "vegetasi memantulkan energi inframerah dekat dengan kuat",
+        "explanation": "Benar. Pantulan NIR vegetasi sehat tinggi dan ketika kanal tersebut dipetakan ke warna merah, vegetasi tampak merah pada citra false colour."
+      },
+      {
+        "key": "C",
+        "text": "tanah selalu menyerap semua energi NIR",
+        "explanation": "Tanah memiliki respons spektral yang bervariasi dan bukan alasan utama tampilan merah vegetasi."
+      },
+      {
+        "key": "D",
+        "text": "sensor mengubah seluruh objek menjadi merah",
+        "explanation": "Sensor merekam respons spektral, sedangkan warna tampilan dipengaruhi kombinasi band."
+      },
+      {
+        "key": "E",
+        "text": "warna merah merupakan warna asli daun",
+        "explanation": "Pada citra false colour, merah adalah warna semu hasil komposit kanal."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Warna semu bergantung pada penempatan band. Vegetasi sehat memiliki pantulan NIR yang relatif tinggi."
+  },
+  {
+    "id": 61,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Dalam interpretasi citra, kawasan industri dikenali dari bangunan besar, atap lebar, pola blok teratur, dan kedekatannya dengan jalan arteri serta rel kereta. Unsur interpretasi yang paling jelas digunakan bersama adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "rona dan bayangan saja",
+        "explanation": "Rona dan bayangan saja tidak cukup mengidentifikasi fungsi industri."
+      },
+      {
+        "key": "B",
+        "text": "situs dan warna saja",
+        "explanation": "Situs membantu, tetapi pola, ukuran, bentuk, tekstur, dan asosiasi juga diperlukan."
+      },
+      {
+        "key": "C",
+        "text": "tekstur saja",
+        "explanation": "Tekstur merupakan satu unsur, bukan satu-satunya dasar identifikasi."
+      },
+      {
+        "key": "D",
+        "text": "ukuran, bentuk, pola, situs, dan asosiasi",
+        "explanation": "Benar. Identifikasi objek lebih kuat ketika beberapa unsur interpretasi digabungkan."
+      },
+      {
+        "key": "E",
+        "text": "orientasi dan skala peta",
+        "explanation": "Orientasi dan skala merupakan unsur peta, bukan unsur interpretasi citra."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "Objek dikenali secara lebih andal dengan menggabungkan ukuran, bentuk, pola, situs, tekstur, rona, warna, bayangan, dan asosiasi."
+  },
+  {
+    "id": 62,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Seorang analis menggabungkan peta kemiringan lereng, curah hujan, dan jenis tanah untuk menentukan zona prioritas mitigasi longsor. Operasi SIG yang digunakan untuk menumpangsusunkan beberapa layer adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "overlay",
+        "explanation": "Benar. Overlay menggabungkan beberapa layer untuk memperoleh informasi gabungan."
+      },
+      {
+        "key": "B",
+        "text": "buffer",
+        "explanation": "Buffer membuat zona berdasarkan jarak tertentu dari objek."
+      },
+      {
+        "key": "C",
+        "text": "geocoding",
+        "explanation": "Geocoding mengubah alamat menjadi koordinat geografis."
+      },
+      {
+        "key": "D",
+        "text": "network analysis",
+        "explanation": "Network analysis menganalisis jaringan dan rute."
+      },
+      {
+        "key": "E",
+        "text": "georeferencing",
+        "explanation": "Georeferencing memberi referensi koordinat pada data spasial."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Overlay digunakan untuk menggabungkan beberapa layer spasial dalam analisis kesesuaian atau kerawanan."
+  },
+  {
+    "id": 63,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Dinas kesehatan ingin mengetahui penduduk yang tinggal dalam radius 2 km dari puskesmas. Operasi SIG yang paling tepat adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "overlay",
+        "explanation": "Overlay menumpangsusunkan layer, tetapi bukan operasi utama untuk membentuk zona jarak."
+      },
+      {
+        "key": "B",
+        "text": "interpolasi",
+        "explanation": "Interpolasi memperkirakan nilai di lokasi yang tidak terukur."
+      },
+      {
+        "key": "C",
+        "text": "network analysis",
+        "explanation": "Analisis jaringan dapat menghitung jarak tempuh sepanjang jalan, tetapi pertanyaan menyebut radius geometris."
+      },
+      {
+        "key": "D",
+        "text": "digitasi",
+        "explanation": "Digitasi mengubah objek peta menjadi data digital."
+      },
+      {
+        "key": "E",
+        "text": "buffer",
+        "explanation": "Benar. Buffer membentuk zona dengan jarak tertentu di sekitar titik, garis, atau poligon."
+      }
+    ],
+    "correct": [
+      "E"
+    ],
+    "explanation": "Buffer menghasilkan zona jarak tetap dari fitur geografis. Bila yang dimaksud jarak tempuh melalui jalan, gunakan network analysis."
+  },
+  {
+    "id": 64,
+    "chapter": "Bab 4. Peta, Penginderaan Jauh, dan Sistem Informasi Geografis",
+    "type": "single",
+    "question": "Sebuah kota akan menentukan rute ambulans tercepat menuju rumah sakit melalui jaringan jalan. Analisis SIG yang paling sesuai adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "overlay",
+        "explanation": "Overlay menggabungkan layer, tetapi bukan operasi utama pencarian rute."
+      },
+      {
+        "key": "B",
+        "text": "buffer",
+        "explanation": "Buffer membuat zona jarak di sekitar objek."
+      },
+      {
+        "key": "C",
+        "text": "network analysis",
+        "explanation": "Benar. Network analysis digunakan untuk rute tercepat/terpendek, aksesibilitas, dan pelayanan jaringan."
+      },
+      {
+        "key": "D",
+        "text": "klasifikasi raster",
+        "explanation": "Klasifikasi raster mengelompokkan sel piksel berdasarkan nilai atau kelas."
+      },
+      {
+        "key": "E",
+        "text": "georeferencing",
+        "explanation": "Georeferencing menyelaraskan data ke sistem koordinat."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Network analysis mengevaluasi rute, waktu tempuh, dan keterhubungan pada jaringan transportasi."
+  },
+  {
+    "id": 65,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Indonesia dan Jepang menandatangani perjanjian kerja sama perdagangan dan investasi yang hanya melibatkan kedua negara. Bentuk kerja sama tersebut adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "multilateral",
+        "explanation": "Multilateral melibatkan lebih dari dua negara."
+      },
+      {
+        "key": "B",
+        "text": "bilateral",
+        "explanation": "Benar. Bilateral adalah kerja sama antara dua negara."
+      },
+      {
+        "key": "C",
+        "text": "regional",
+        "explanation": "Regional mengacu pada kerja sama dalam satu kawasan geografis."
+      },
+      {
+        "key": "D",
+        "text": "unilateral",
+        "explanation": "Unilateral merupakan tindakan sepihak oleh satu negara."
+      },
+      {
+        "key": "E",
+        "text": "global governance",
+        "explanation": "Global governance adalah tata kelola lintas negara yang lebih luas."
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": "Kerja sama yang melibatkan tepat dua negara disebut bilateral."
+  },
+  {
+    "id": 66,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Sebagai negara kepulauan yang berada di antara Samudra Hindia dan Samudra Pasifik serta Benua Asia dan Australia, Indonesia memiliki posisi silang yang strategis. Peluang paling langsung dari posisi ini adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "menjadi jalur konektivitas pelayaran dan perdagangan internasional",
+        "explanation": "Benar. Posisi silang meningkatkan peluang sebagai jalur pelayaran, perdagangan, logistik, dan kerja sama maritim."
+      },
+      {
+        "key": "B",
+        "text": "menghilangkan seluruh risiko keamanan perbatasan",
+        "explanation": "Posisi strategis justru memerlukan pengawasan dan pengelolaan keamanan."
+      },
+      {
+        "key": "C",
+        "text": "menjamin seluruh pulau memiliki pembangunan setara",
+        "explanation": "Konektivitas tidak otomatis menghasilkan pemerataan pembangunan."
+      },
+      {
+        "key": "D",
+        "text": "menghapus kebutuhan diplomasi luar negeri",
+        "explanation": "Letak strategis meningkatkan kebutuhan kerja sama dan diplomasi."
+      },
+      {
+        "key": "E",
+        "text": "membuat Indonesia tidak perlu mengembangkan pelabuhan",
+        "explanation": "Posisi strategis perlu didukung infrastruktur pelabuhan dan konektivitas."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Posisi silang memberi peluang konektivitas maritim dan perdagangan, tetapi manfaatnya membutuhkan infrastruktur dan tata kelola."
+  },
+  {
+    "id": 67,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Sebuah perjanjian perdagangan menghapus tarif antaranggota, tetapi setiap negara anggota tetap menentukan tarifnya sendiri terhadap negara di luar perjanjian. Bentuk integrasi ekonomi tersebut adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "customs union",
+        "explanation": "Customs union mensyaratkan tarif eksternal bersama."
+      },
+      {
+        "key": "B",
+        "text": "common market",
+        "explanation": "Common market mencakup integrasi lebih lanjut berupa mobilitas faktor produksi."
+      },
+      {
+        "key": "C",
+        "text": "economic union",
+        "explanation": "Economic union menambahkan koordinasi atau harmonisasi kebijakan ekonomi."
+      },
+      {
+        "key": "D",
+        "text": "free trade area (FTA)",
+        "explanation": "Benar. FTA mengurangi/menghapus hambatan perdagangan di antara anggota, tetapi tidak mewajibkan tarif eksternal bersama."
+      },
+      {
+        "key": "E",
+        "text": "monetary union",
+        "explanation": "Monetary union berkaitan dengan mata uang atau kebijakan moneter bersama."
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": "FTA membebaskan perdagangan internal, sementara tarif terhadap negara nonanggota tetap dapat berbeda."
+  },
+  {
+    "id": 68,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Negara-negara anggota sepakat menerapkan tarif eksternal yang sama untuk barang dari negara nonanggota, selain menghapus tarif perdagangan internal. Tahap integrasi ekonomi yang dimaksud adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "customs union",
+        "explanation": "Benar. Uni pabean menambahkan tarif eksternal bersama di atas perdagangan bebas internal."
+      },
+      {
+        "key": "B",
+        "text": "free trade area",
+        "explanation": "FTA tidak mewajibkan tarif eksternal bersama."
+      },
+      {
+        "key": "C",
+        "text": "common market",
+        "explanation": "Common market adalah tahap lebih lanjut yang menambahkan mobilitas faktor produksi."
+      },
+      {
+        "key": "D",
+        "text": "economic union",
+        "explanation": "Uni ekonomi menambahkan koordinasi kebijakan ekonomi."
+      },
+      {
+        "key": "E",
+        "text": "bilateral agreement",
+        "explanation": "Perjanjian bilateral hanya menunjukkan jumlah negara yang bekerja sama."
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": "Customs union atau uni pabean memiliki tarif eksternal bersama terhadap negara nonanggota."
+  },
+  {
+    "id": 69,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Dalam pasar bersama (common market), selain hambatan perdagangan barang dikurangi dan tarif eksternal diselaraskan, terdapat kebebasan ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "pembatasan arus tenaga kerja",
+        "explanation": "Pasar bersama justru mendorong mobilitas faktor produksi antaranggota."
+      },
+      {
+        "key": "B",
+        "text": "penggunaan mata uang dunia tunggal",
+        "explanation": "Mata uang tunggal lebih dekat dengan integrasi moneter, bukan syarat umum common market."
+      },
+      {
+        "key": "C",
+        "text": "mobilitas faktor produksi seperti tenaga kerja dan modal",
+        "explanation": "Benar. Common market memperluas integrasi dengan pergerakan tenaga kerja dan modal."
+      },
+      {
+        "key": "D",
+        "text": "penghapusan seluruh kebijakan nasional",
+        "explanation": "Pasar bersama tidak otomatis menghapus semua kebijakan nasional."
+      },
+      {
+        "key": "E",
+        "text": "perpindahan batas negara",
+        "explanation": "Integrasi pasar tidak mengubah batas kedaulatan negara."
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": "Common market menambah kebebasan mobilitas faktor produksi seperti tenaga kerja dan modal."
+  },
+  {
+    "id": 70,
+    "chapter": "Bab 5. Kerja Sama Antarnegara, Ketahanan Wilayah, dan Pasar Bebas",
+    "type": "single",
+    "question": "Sebuah negara memperluas akses pasar bebas, tetapi industri domestiknya belum produktif dan keterampilan tenaga kerja masih tertinggal. Strategi jangka panjang yang paling tepat adalah ....",
+    "options": [
+      {
+        "key": "A",
+        "text": "menaikkan tarif seluruh barang impor tanpa evaluasi",
+        "explanation": "Perlindungan menyeluruh dapat mengurangi persaingan dan efisiensi jika tidak dirancang tepat."
+      },
+      {
+        "key": "B",
+        "text": "mengurangi anggaran pendidikan dan pelatihan",
+        "explanation": "Kualitas tenaga kerja justru perlu ditingkatkan."
+      },
+      {
+        "key": "C",
+        "text": "mengandalkan ekspor bahan mentah",
+        "explanation": "Ketergantungan pada bahan mentah membatasi nilai tambah dan ketahanan ekonomi."
+      },
+      {
+        "key": "D",
+        "text": "menutup semua investasi asing",
+        "explanation": "Penolakan menyeluruh dapat mengurangi peluang teknologi dan modal."
+      },
+      {
+        "key": "E",
+        "text": "meningkatkan kualitas SDM, teknologi, produktivitas, dan nilai tambah industri",
+        "explanation": "Benar. Daya saing jangka panjang memerlukan produktivitas, inovasi, keterampilan, dan penguatan rantai nilai."
+      }
+    ],
+    "correct": [
+      "E"
+    ],
+    "explanation": "Daya saing dalam pasar bebas perlu dibangun melalui peningkatan produktivitas dan kualitas SDM serta pengembangan industri bernilai tambah."
   }
 ];
